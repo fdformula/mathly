@@ -24,26 +24,26 @@ pentagon, square, square-open, star, triangle-left, triangle-right, triangle-up,
 </ol>
 <p><a name=plotspecs></a>Shortcuts for specifications like <code>'--ro'</code>:</p>
 <table><tbody>
-<thead><tr><td>shortcut</td><td> &nbsp; <td>symbol</td></tr></thead>
-<tr><td><code>o</code></td><td> &nbsp; <td>circle</td></tr>
-<tr><td><code>*</code></td><td> &nbsp; <td>star</td></tr>
-<tr><td><code>x</code></td><td> &nbsp; <td>cross</td></tr>
-<tr><td><code>^</code></td><td> &nbsp; <td>triangle-up</td></tr>
-<tr><td><code>v</code></td><td> &nbsp; <td>triangle-down</td></tr>
-<tr><td><code>></code></td><td> &nbsp; <td>triagle-right</td></tr>
-<tr><td><code><</code></td><td> &nbsp; <td>triagle-left</td></tr>
+<thead><tr><td>Shortcut</td><td width=25><td>Symbol</td></tr></thead>
+<tr><td><code>o</code></td><td><td>circle</td></tr>
+<tr><td><code>*</code></td><td><td>star</td></tr>
+<tr><td><code>x</code></td><td><td>cross</td></tr>
+<tr><td><code>^</code></td><td><td>triangle-up</td></tr>
+<tr><td><code>v</code></td><td><td>triangle-down</td></tr>
+<tr><td><code>></code></td><td><td>triagle-right</td></tr>
+<tr><td><code><</code></td><td><td>triagle-left</td></tr>
 </tbody></table>
 <p></p>
 <table><tbody>
-<thead><tr><td>shortcut</td><td> &nbsp; <td>color</td></tr></thead>
-<tr><td><code>r</code></td><td> &nbsp; <td>red</td></tr>
-<tr><td><code>b</code></td><td> &nbsp; <td>blue</td></tr>
-<tr><td><code>g</code></td><td> &nbsp; <td>green</td></tr>
-<tr><td><code>c</code></td><td> &nbsp; <td>cyan</td></tr>
-<tr><td><code>m</code></td><td> &nbsp; <td>magenta</td></tr>
-<tr><td><code>y</code></td><td> &nbsp; <td>yellow</td></tr>
-<tr><td><code>k</code></td><td> &nbsp; <td>black</td></tr>
-<tr><td><code>w</code></td><td> &nbsp; <td>white</td></tr>
+<thead><tr><td>Shortcut</td><td width=25><td>Color</td></tr></thead>
+<tr><td><code>r</code></td><td><td>red</td></tr>
+<tr><td><code>b</code></td><td><td>blue</td></tr>
+<tr><td><code>g</code></td><td><td>green</td></tr>
+<tr><td><code>c</code></td><td><td>cyan</td></tr>
+<tr><td><code>m</code></td><td><td>magenta</td></tr>
+<tr><td><code>y</code></td><td><td>yellow</td></tr>
+<tr><td><code>k</code></td><td><td>black</td></tr>
+<tr><td><code>w</code></td><td><td>white</td></tr>
 </tbody></table>
 <p></p>
 <p>&#x2713; &nbsp; Filling specific regions? See <a href=#ff><code>examples</code></a>.</p>
@@ -140,8 +140,14 @@ X = linspace(-5, 5, 200)
 plot(X, cos(X), X, sin(X), '-rff') -- shade regions between two curves
 --<img src=plot7.png width=280>
 
-plot(x, cos(x), x, sin(x), '-rff', X, cos(X), X, sin(X))
+plot(x, cos(x), x, sin(x), '-rff', X, cos(X), '-g', X, sin(X), '-r')
 --<img src=plot8.png width=280>
+
+xa = linspace(-2.337, 0.779, 100)
+xb = linspace(0.779, 3.944, 100)
+X = linspace(-5, 5, 200)
+plot(xa, cos(xa), xa, sin(xa), '-bff', xb, cos(xb), xb, sin(xb), '-gff', X, cos(X), '-g', X, sin(X), '-r')
+--<img src=plot8b.png width=280>
 
 f = ff('@(x) sqrt(1 - x^2)')
 g = ff('@(x) 6 - (x - 2)^2')
