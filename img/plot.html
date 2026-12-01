@@ -11,7 +11,12 @@
 <div>
 <h2><a href=../mathly.html#m>MathLua: <code>plot(...)</code></a></h2>
 <p></p>
-<p>Plot the graph(s) of functions defined by data points, using specifications/options.</p>
+<p>Plot the graphs of functions. A function can be the name of a function such as <code>sin</code> and <code>log</code>,
+an <a href=../mathly.html#easyf>anonymous single-variable function defined in a string like <code>'@(x) x * cos(x^2)'</code></a>,
+a function defined by data points, i.e., a list of x values followed by a list of y values, or even <a href=gobjs.html>a graphics
+object such as <code>circle, polarcurve</code> and <code>text</code></a>. After such a function is optional settings/configurations
+of its graph. Functions are plotted in the order they appear. The one which comes later can overwrite previous ones plotted on the
+same figure.</p>
 <p>Some specifications:</p>
 <ol>
 <li>of a line, i.e., the graph of a function:<p><code>width</code> = 5</p><p><code>style</code> = <code>'-'</code> [solid, <code>':'</code> (dot), or <code>'--'</code> (dash)]</p>
