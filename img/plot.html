@@ -78,8 +78,10 @@ plot('@(x) x^2', {xrange={-6, 6}})
 --<img src=p2.png width=280>
 
 axisnotsquare()
-plot(sin, '-r',
+plot(sin, ':r',
      '@(x) x*sin(x)', {color='blue', width=4},
+      text(0.90, 0.95, 'A'),
+      point(1, 0.84, {symbol='circle', size=10, color='green'}),
      {xrange = {-0.2, pi + 0.1}, yrange = {-0.1, 2},
       layout = {title = 'Demo', xaxis = {title = 'x'}, yaxis = {title = 'y'},
                 width = 500, height = 400,
@@ -87,12 +89,6 @@ plot(sin, '-r',
 --<img src=p3.png width=280>
 
 shownotlegend()
-plot(x, y1, '--xr',
-     x, y2, ':g',
-     text(0.79, 0.71 - 0.08, 'A'),
-     point(0.79, 0.71, {symbol='circle', size=10, color='blue'}))
---<img src=p4.png width=280>
-
 plot(x, y1, x, y2, specs1, sin, '--r')
 --<img src=p5.png width=400>
 
