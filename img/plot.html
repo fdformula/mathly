@@ -77,10 +77,12 @@ plot(sin)
 plot('@(x) x^2', {xrange={-6, 6}})
 --<img src=p2.png width=280>
 
+axisnotsquare()
 plot(sin, '-r',
-     '@(x) x^2', {color='blue'},
-     {xrange = {-0.5, 1}},
-     {layout = {title = 'Demo', xaxis = {title = 'x'}, yaxis = {title = 'y'},
+     '@(x) x*sin(x)', {color='blue', width=4},
+     {xrange = {-0.2, pi + 0.1}, yrange = {-0.1, 2},
+      layout = {title = 'Demo', xaxis = {title = 'x'}, yaxis = {title = 'y'},
+                width = 500, height = 400,
                 margin = {l = 40, r = 40, t = 40, b = 40, pad = 40}}})
 --<img src=p3.png width=280>
 
