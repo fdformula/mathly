@@ -36,26 +36,6 @@ Note: The file `mathly.lua` can be compiled with `luac`. To use compiled modules
 package.path = "./?.luac;;"
 ```
 
-## Functions provided in Mathly
-
-`..` (or `horzcat`), `all`, `any`, `apply`, `cc`, `clc`, `clear`, `copy`, `corr`, `cross`, `demathlua` (or `demathly`), `det`, `diag`, `diff` (or `diff1`), `diff2`, `disp`, `display`, `dot`,
-`eval`, `expand`, `eye`, `factorial`, `ff`, `findroot`, `flatten`,  `fliplr`, `flipud`, `format`, `fzero`, `gcd`, `hasindex`, `help`, `input`, `integral`, `integral2`, `integral3`,
-`inv`, `isempty`, `isinteger`, `iseven`, `isodd`, `ismatrix`, `ismember`, `isvector`, `lagrangepoly`, `length`, `linsolve`, `linspace`, `lu`, `map`, `map1`, `match`, `mathlua` (`mlua`, or `mathly`), `max`, `mean`,
-`merge`, `min`, `namedargs`, `nchoosek`, `nck`, `newtonpoly`, `norm`, `npk`, `ones`, `polyfit`, `polynomial`, `polyval`, `powermod`, `printf`, `prod`, `qq`, `qr`, `rand`,
-`randi`, `randn`, `range`, `remake`, `repmat`, `reshape`, `reverse`, `round`, `rr`, `rref`, `save`, `seq`, `size`, `sleep`, `sort`, `sprintf`, `std`, `strcat`, `submatrix`, `subtable`,
-`sum`, `table1`, `tblcat`, `tic`, `toc`, `transpose`, `tt`, `unique`, `var`, `vectorangle`, `vertcat`, `who`, `zeros`; `bin2dec`, `oct2hex`, ...
-
-`plus`, `minus`, `times`, `divide`; `div`, `mod`; `eq`, `ge`, `gt`, `le`, `lt`
-
-`cat`, `isdir`, `isfile`, `iswindows`, `ls` (or `dir`), `mv`, `pwd`, `rm`
-
-`plot`; `plotparametriccurve2d`, `plotparametriccurve3d`, `plotpolarcurve`; `plot3d`, `plotparametricsurface`, `plotsphericalsurface`; `animate`, `manipulate`
-
-`arc`, `circle`, `contourplot`, `dotplot`, `line`, `parametriccurve2d`, `point`, `polarcurve`, `polygon`, `scatter`, `text`, `wedge`; `boxplot`, `freqpolygon`, `hist`, `hist1`,
-`histfreqpolygon`, `pareto`, `pie`; `directionfield` (or `slopefield`), `vectorfield2d` &lArr; All are graphics objects passed to `plot`.
-
-See `mathly.html`.
-
 ## Mathly objects and Lua tables
 
 1. A Mathly table is a simple Lua table registered as a Mathly object. E.g., `x = tt{1, 2, 3}` is such a table. It has the same structure as an ordinary Lua table `y = {1, 2, 3}`. The difference is that we can apply "vectorization" operations and matrix operations on `x` instead of `y`. For instance, `2 * x - 1` gives a new Mathly table, {1, 3, 5}. Here, `x[i]` gives the i-th element in the table.
