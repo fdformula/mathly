@@ -37,7 +37,7 @@ plot(x, y, 'ob', f, {xrange = {0, 5.5}})
 ```
 <p><img src="https://github.com/fdformula/mathly/blob/main/img/md/plot0.png" width="300"></p>
 
-## MathLua can do calculus - Plot a function together with its tangent line at a point.
+## MathLua can do calculus.
 ```Lua
 f = ff('@(x) x * cos(x)') -- f(x) = x cos(x)
 x0 = pi/2
