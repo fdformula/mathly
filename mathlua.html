@@ -58,7 +58,7 @@ y = x * <span class=f>sin</span>(x^2)         <span class=c>-- process data</spa
 
 <section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>Elementwise operations make it easy to process data.</div>
 <button class="copy-button" id="cBut1" onclick="copyCode('code0', 'cID0', 'ct0')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct0">Copy</span></button></div>
-<pre><code id="code0">x = <span class=f>tt</span>{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} <span class=c>-- enable elemntwise operations</span>
+<pre><code id="code0">x = <span class=f>tt</span>{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} <span class=c>-- enable elementwise operations</span>
 y = <span class=f>tt</span>{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
 n = <span class=f>length</span>(x)
 Sxy = <span class=f>sum</span>(x * y) <span class=c>-- elementwise operations: x * y, x * x, y * y</span>
