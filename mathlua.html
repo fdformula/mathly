@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lua Sample Code</title>
+<style>
+html {background-color: #FFFFFF;}
+*{box-sizing:border-box} body{margin:0;padding:50px 20px;background:#FFFFFF;color:#000000;font-family:Arial,Helvetica,sans-serif}
+.container{max-width:900px;margin:auto}
+.label{color:#38bdf8;font-size:14px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{margin:8px 0;font-size:38px}
+.description{color:#000000;margin-bottom:28px}
+.code-window{background:#0f172a;border:1px solid #1e293b;border-radius:16px;overflow:hidden;}
+.code-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#111827;border-bottom:1px solid #1e293b}
+.code-info{display:flex;color:#FFFFFF;align-items:center;gap:8px}
+
+.dot{width:12px;height:12px;border-radius:50%}
+.red{background:#f87171}
+.yellow{background:#fbbf24}
+.green{background:#34d399}
+
+.copy-button{display:flex;align-items:center;gap:7px;padding:8px 12px;background:#1e293b;color:#cbd5e1;border:1px solid #334155;border-radius:9px;cursor:pointer;font-size:14px;transition:.2s}
+.copy-button:hover{background:#334155;border-color:#38bdf8;color:white}
+.copy-button svg{width:18px;height:18px}
+.c{color:#64748b} /* comment */
+.k{color:#c084fc} /* keyword */
+.f{color:#38bdf8} /* function */
+.s{color:#86efac} /* string */
+.p{color:cyan} /* property */
+#copyText{min-width:50px}
+pre{margin:0;padding:24px;overflow-x:auto;color:#e2e8f0;font-family:Consolas,"Courier New",monospace;font-size:15px;line-height:1.7;tab-size:4}
+</style>
+</head>
+<body>
+<main class="container">
+<div class="label">Getting Started with MathLua</div>
+<h1>MathLua is a Tiny, Portable, Free but Powerful MATLAB and More</h1>
+<p class="description">The heart of MathLua is Mathly, a Lua module that turns Lua into a tiny, portable, free but powerful MATLAB and more.
+It provides commonly used MATLAB functions and convenient matrix operations as well. They make preparing, processing, and plotting data much
+easier and faster than working in most other programming languages.</p>
+
+<p class="description">No other packages are needed! The entire MathLua toolkit, including Lua interpreter, is less than 5 MB.
+Because it is super lightweight and fast, it can run fast even on old and slow devices.</p>
+
+<p class="description">MathLua is especially good for instructors and students of calculus, linear algebra, statistics, and numerical computing.
+Lua is so simple and natural a language that students without programming skills can understand most of Lua code.</p>
+
+<section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>MathLua makes it easy to prepare, process, and plot data.</div>
+<button class="copy-button" id="cBut2" onclick="copyCode('code1', 'cID1', 'ct1')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct1">Copy</span></button></div>
+<pre><code id="code1">x = <span class=f>linspace</span>(0, <span class=k>pi</span>, 200) <span class=c>-- prepare data</span>
+y = x * <span class=f>sin</span>(x^2)         <span class=c>-- process data</span>
+<span class=f>plot</span>(x, y, <span class=s>'-r'</span>)         <span class=c>-- plot data</span>
+</code></pre></section>
+<p></p>
+<img src=img/md/plot1.png width=280 />
+<p></p>
+
+<section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>Elementwise operations make it easy to process data.</div>
+<button class="copy-button" id="cBut1" onclick="copyCode('code0', 'cID0', 'ct0')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct0">Copy</span></button></div>
+<pre><code id="code0">x = <span class=f>tt</span>{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} <span class=c>-- enable elemntwise operations</span>
+y = <span class=f>tt</span>{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
+n = <span class=f>length</span>(x)
+Sxy = <span class=f>sum</span>(x * y) <span class=c>-- elementwise operations: x * y, x * x, y * y</span>
+Sxx = <span class=f>sum</span>(x * x)
+Syy = <span class=f>sum</span>(y * y)
+Sx  = <span class=f>sum</span>(x)
+Sy  = <span class=f>sum</span>(y)
+r = (n*Sxy - Sx * Sy) / <span class=f>sqrt</span>((n*Sxx - Sx^2) * (n*Syy - Sy^2))
+<span class=f>print</span>(r) <span class=c>-- 0.96086...</span>
+
+a1 = (n*Sxy - Sx * Sy) / (n*Sxx - Sx^2)
+a0 = (Sxx * Sy - Sxy * Sx) / (n*Sxx - Sx^2)
+<span class=k>function</span> <span class=f>f</span>(x) <span class=k>return</span> a1*x + a0 <span class=k>end</span>
+<span class=f>axisnotsquare</span>()
+<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, <span class=f>f</span>, {<span class=p>xrange</span> = {0, 5.5}})
+</code></pre></section>
+<p></p>
+<img src=img/md/plot0.png width=280 />
+<p></p>
+
+<section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>MathLua can do calculus - Plot a function together with its tangent line at a point.</div>
+<button class="copy-button" id="cBut3" onclick="copyCode('code2', 'cID2', 'ct2')" title="Copy MathLua code" aria-label="Copy MathLua code to clipboard"><svg id="cID2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct2">Copy</span></button></div>
+<pre><code id="code2">f = <span class=f>ff</span>(<span class=s>'@(x) x * cos(x)'</span>) <span class=c>-- f(x) = x cos(x)</span>
+x0 = pi/2
+slope = <span class=f>diff</span>(f, x0) <span class=c>-- slope of f(x) at x = x0</span>
+<span class=k>function</span> <span class=f>tangent_line</span>(x) <span class=k>return</span> f(x0) + slope * (x - x0) <span class=k>end</span>
+<span class=f>plot</span>(<span class=f>f</span>, <span class=s>'-r'</span>, <span class=f>tangent_line</span>, <span class=s>'--g'</span>)
+</code></pre></section>
+<p></p>
+<img src=img/md/plot2.png width=280 />
+<p></p>
+
+<section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>It is easy to implement animations.</div>
+<button class="copy-button" id="cBut4" onclick="copyCode('code3', 'cID3', 'ct3')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct3">Copy</span></button></div>
+<pre><code id="code3">fstr = <span class=s>'@(x) a * (x - h)^2 + k'</span> <span class=c>-- a, h, and k are each a control here</span>
+opts = {
+  a = {-3, 3, 0.02, <span class=p>default</span> = 3}, h = {-10, 10, 0.5, <span class=p>default</span> = 0}, k = {-90, 90, <span class=p>default</span> = 0},
+  <span class=p>xrange</span> = {-10, 10}, <span class=p>yrange</span> = {-100, 100},
+  <span class=p>layout</span> = {
+    <span class=p>width</span> = 600, <span class=p>height</span> = 400, <span class=p>square</span> = <span class=k>false</span>,
+    <span class=p>title</span> = <span class=s>"y = a (x - h)^2 + k"</span>
+  }
+}
+<span class=f>manipulate</span>(fstr, opts)
+</code></pre></section>
+<p></p>
+<a href=img/md/anim1.html target=_blank><img src=img/md/anim1.png width=280 title="Click this image to play animation" /></a>
+<p></p>
+
+</main>
+<script>
+async function copyCode(id, cid, ctID){const code=document.getElementById(id).innerText,copyText=document.getElementById(ctID),copyIcon=document.getElementById(cid);try{await navigator.clipboard.writeText(code);copyText.textContent='Copied!';copyIcon.innerHTML='<path d="M20 6 9 17l-5-5"></path>';setTimeout(()=>{copyText.textContent='Copy';copyIcon.innerHTML='<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>'},1600)}catch(e){console.error('Unable to copy code:',e);copyText.textContent='Copy failed'}}
+</script>
+</body>
+</html>
