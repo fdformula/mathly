@@ -35,6 +35,8 @@ function f(x) return a1*x + a0 end
 axisnotsquare()
 plot(x, y, 'ob', f, {xrange = {0, 5.5}})
 ```
+![https://github.com/fdformula/mathly/blob/main/img/md/plot0.png](https://github.com/fdformula/mathly/blob/main/img/md/plot0.png?raw=true)
+
 ## MathLua can do calculus - Plot a function together with its tangent line at a point.
 ```Lua
 f = ff('@(x) x * cos(x)') -- f(x) = x cos(x)
