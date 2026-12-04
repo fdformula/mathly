@@ -45,7 +45,7 @@ slope = diff(f, x0) -- slope of f(x) at x = x0
 function tangent_line(x) return f(x0) + slope * (x - x0) end
 plot(f, '-r', tangent_line, '--g')
 ```
-![https://github.com/fdformula/mathly/blob/main/img/md/plot2.png](https://github.com/fdformula/mathly/blob/main/img/md/plot2.png?raw=true)
+![https://github.com/fdformula/mathly/blob/main/img/md/anim1.html](https://github.com/fdformula/mathly/blob/main/img/md/plot2.png?raw=true)
 
 ## It is easy to implement animations.
 ```Lua
