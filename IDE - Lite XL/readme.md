@@ -30,7 +30,7 @@ MathLua included and integrated. Unzip it to C:\ (the root directory of the C dr
 `C:\mathlua`</em>.
 
 ### Linux Users
-Download the file, `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Run `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file`note.txt` for further steps.
+Download the file, `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Execute the command `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file `note.txt` for further steps.
 
 ### MacOS Users
 Download the file, `lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz`, if your Mac is Intel-based. Run
