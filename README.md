@@ -4,7 +4,7 @@ The heart of MathLua is Mathly, a Lua module that turns Lua into a tiny, portabl
 
 No other packages are needed! The entire MathLua toolkit, including Lua interpreter, is less than 5 MB. Because it is super lightweight and fast, it can run fast even on old and slow devices.
 
-MathLua is especially good for instructors and students of calculus, linear algebra, statistics, and numerical computing.
+MathLua is especially good for instructors and students of algebra, calculus, linear algebra, statistics, and numerical computing.
 
 ## MathLua makes it easy to prepare, process, and plot data.
 
