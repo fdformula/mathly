@@ -21,7 +21,7 @@ plot(x, y, '-r')         -- plot data
 x = tt{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} -- enable elementwise operations
 y = tt{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
 n = length(x)
-Sxy = sum(x * y) -- elementwise operations: x * y, x * x, y * y, 5 * sin(x^2)
+Sxy = sum(x * y) -- elementwise operations: x * y, x * x, y * y, x * sin(x^2) - 5
 Sxx = sum(x * x)
 Syy = sum(y * y)
 Sx  = sum(x)
