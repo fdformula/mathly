@@ -70,9 +70,9 @@ r = (n*Sxy - Sx * Sy) / <span class=f>sqrt</span>((n*Sxx - Sx^2) * (n*Syy - Sy^2
 
 a1 = (n*Sxy - Sx * Sy) / (n*Sxx - Sx^2)
 a0 = (Sxx * Sy - Sxy * Sx) / (n*Sxx - Sx^2)
-<span class=k>function</span> <span class=f>f</span>(x) <span class=k>return</span> a1*x + a0 <span class=k>end</span>
+<span class=k>function</span> f(x) <span class=k>return</span> a1*x + a0 <span class=k>end</span>
 <span class=f>axisnotsquare</span>()
-<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, <span class=f>f</span>, {<span class=p>xrange</span> = {0, 5.5}})
+<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, f, {<span class=p>xrange</span> = {0, 5.5}})
 </code></pre></section>
 <p></p>
 <img src=img/md/plot0.png width=280 />
