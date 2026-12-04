@@ -35,7 +35,7 @@ function f(x) return a1*x + a0 end
 axisnotsquare()
 plot(x, y, 'ob', f, {xrange = {0, 5.5}})
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/md/plot0.png" width="300"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="300"></p>
 
 ## MathLua can do calculus.
 ```Lua
