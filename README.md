@@ -1,4 +1,4 @@
-# MathLua is a Tiny, Portable, Free but Powerful MATLAB and More
+# MathLua - A Daily Computing Tool
 
 The heart of MathLua is Mathly, a Lua module that turns Lua into a tiny, portable, free but powerful MATLAB and more. It provides commonly used MATLAB functions and convenient matrix operations as well. They make preparing, processing, and plotting data much easier and faster than working in most other programming languages.
 
