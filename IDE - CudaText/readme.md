@@ -23,12 +23,17 @@ Other hotkeys? See `cudatext/hotkeys-for-mathlua.txt`.
 
 Only one interpreter is allowed at a time. To change an interpreter, you may enter the interpreter terminal, and press ctrl-c or execute commands like `os.exit()`, `exit`, `quit`, `exit()`, etc., to exit the present interpreter. Then, go to the very file in the editor and press F2 to start the associated interpreter.
 
-### Microsoft Windows users may download on this very page the file, `cudatext-for-mathlua-win-*.7z`. It includes the text editor, CudaText, with Lua 5.5.1 and
+### Microsoft Windows Users
+
+Download on this very page the file, `cudatext-for-mathlua-win-*.7z`.
+It includes the text editor, CudaText, with Lua 5.5.1 and
 MathLua included and integrated. Use [7-zip](https://www.7-zip.org/) to unzip it to C:\ (the root directory of the C drive). <em>Do not change the name of the folder,
 `C:\mathlua`</em>.
 
-&rArr; Linux users? Download, say, [cudatext-linux-gtk3-amd64-1.240.0.6.tar.xz](https://sourceforge.net/projects/cudatext/files/release/1.240.0.6/cudatext-linux-gtk3-amd64-1.240.0.6.tar.xz) and install it. Then, download on this page the file, [cudatext-for-mathlua-linux.tar.gz](https://github.com/fdformula/mathly/blob/main/IDE%20-%20CudaText/cudatext-for-mathlua-linux.tar.gz), execute the command: `tar xfz cudatext-for-mathlua-linux.tar.gz`, and refer to the included file, `cudatext-for-mathlua-linux/note.txt`, for further steps.
+### Linux Users
+Download, say, [cudatext-linux-gtk3-amd64-1.240.0.6.tar.xz](https://sourceforge.net/projects/cudatext/files/release/1.240.0.6/cudatext-linux-gtk3-amd64-1.240.0.6.tar.xz) and install it. Then, download on this page the file, [cudatext-for-mathlua-linux.tar.gz](https://github.com/fdformula/mathly/blob/main/IDE%20-%20CudaText/cudatext-for-mathlua-linux.tar.gz), execute the command: `tar xfz cudatext-for-mathlua-linux.tar.gz`, and refer to the included file, `cudatext-for-mathlua-linux/note.txt`, for further steps.
 
-&rArr; MacOS users? Download, say, [cudatext-macos-cocoa-amd64-1.240.0.6.zip](https://sourceforge.net/projects/cudatext/files/release/1.240.0.6/cudatext-macos-cocoa-amd64-1.240.0.6.zip) and install it. Then, download on this page the file, [cudatext-for-mathlua-macosx.tar.gz](https://github.com/fdformula/mathly/blob/main/IDE%20-%20CudaText/cudatext-for-mathlua-macos.tar.gz), expand it, and refer to the included file, `note.txt`, for other steps.
+### MacOS Users
+Download, say, [cudatext-macos-cocoa-amd64-1.240.0.6.zip](https://sourceforge.net/projects/cudatext/files/release/1.240.0.6/cudatext-macos-cocoa-amd64-1.240.0.6.zip) and install it. Then, download on this page the file, [cudatext-for-mathlua-macosx.tar.gz](https://github.com/fdformula/mathly/blob/main/IDE%20-%20CudaText/cudatext-for-mathlua-macos.tar.gz), expand it, and refer to the included file, `note.txt`, for other steps.
 
 `Note`: [Lite XL](https://github.com/fdformula/mathly/tree/main/IDE%20-%20Lite%20XL) is another very good "IDE" for MathLua.
