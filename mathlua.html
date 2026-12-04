@@ -80,14 +80,12 @@ a0 = (Sxx * Sy - Sxy * Sx) / (n*Sxx - Sx^2)
 
 <section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>MathLua can do calculus.</div>
 <button class="copy-button" id="cBut3" onclick="copyCode('code2', 'cID2', 'ct2')" title="Copy MathLua code" aria-label="Copy MathLua code to clipboard"><svg id="cID2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct2">Copy</span></button></div>
-<pre><code id="code2">f = <span class=f>ff</span>(<span class=s>'@(x) x * cos(x)'</span>) <span class=c>-- f(x) = x cos(x)</span>
-x0 = pi/2
-slope = <span class=f>diff</span>(f, x0) <span class=c>-- slope of f(x) at x = x0</span>
-<span class=k>function</span> <span class=f>tangent_line</span>(x) <span class=k>return</span> f(x0) + slope * (x - x0) <span class=k>end</span>
-<span class=f>plot</span>(<span class=f>f</span>, <span class=s>'-r'</span>, <span class=f>tangent_line</span>, <span class=s>'--g'</span>)
+<pre><code id="code2">f = <span class=f>ff</span>(<span class=s>'@(x) 0.5*x^2'</span>) <span class=c>-- f(x) = 0.5 x^2</span>
+x0 = 2
+<span class=f>plot</span>(f, <span class=s>'@(x) f(x0) + diff(f, x0)*(x - x0)'</span>)
 </code></pre></section>
 <p></p>
-<img src=img/md/plot2.png width=280 />
+<img src=img/dp.png width=280 />
 <p></p>
 
 <section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>It is easy to implement animations.</div>
