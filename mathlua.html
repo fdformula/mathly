@@ -57,25 +57,43 @@ y = x * <span class=f>sin</span>(x^2)         <span class=c>-- process data</spa
 
 <section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>Elementwise operations make it easy to process data.</div>
 <button class="copy-button" id="cBut1" onclick="copyCode('code0', 'cID0', 'ct0')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct0">Copy</span></button></div>
-<pre><code id="code0">x = <span class=f>tt</span>{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} <span class=c>-- enable elementwise operations</span>
-y = <span class=f>tt</span>{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
-n = <span class=f>length</span>(x)
+<pre><code id="code0">x = <span class=f>tt</span>{0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100} <span class=c>-- enable elementwise operations</span>
+y = <span class=f>tt</span>{1.94, 3.96, 5, 6.5, 8.07, 6.09, 9.14, 10.97, 11.21, 14.74, 18.28}
+
+n   = <span class=f>length</span>(x)
+Sx  = <span class=f>sum</span>(x)
+Sy  = <span class=f>sum</span>(y)
 Sxy = <span class=f>sum</span>(x * y) <span class=c>-- elementwise operations: x * y, x * x, y * y, x * sin(x^2) - 5</span>
 Sxx = <span class=f>sum</span>(x * x)
 Syy = <span class=f>sum</span>(y * y)
-Sx  = <span class=f>sum</span>(x)
-Sy  = <span class=f>sum</span>(y)
-r = (n*Sxy - Sx * Sy) / <span class=f>sqrt</span>((n*Sxx - Sx^2) * (n*Syy - Sy^2))
-<span class=f>print</span>(r) <span class=c>-- 0.96086...</span>
 
-a1 = (n*Sxy - Sx * Sy) / (n*Sxx - Sx^2)
-a0 = (Sxx * Sy - Sxy * Sx) / (n*Sxx - Sx^2)
+tmp = n*Sxx - Sx^2
+r = (n*Sxy - Sx*Sy) / <span class=f>sqrt</span>(tmp * (n*Syy - Sy^2))
+<span class=f>print</span>(r) <span class=c>-- 0.9569...</span>
+
+a1 = (n*Sxy - Sx*Sy) / tmp
+a0 = (Sxx*Sy - Sxy*Sx) / tmp
 <span class=k>function</span> f(x) <span class=k>return</span> a1*x + a0 <span class=k>end</span>
 <span class=f>axisnotsquare</span>()
-<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, f, {<span class=p>xrange</span> = {0, 5.5}})
+<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, f)
 </code></pre></section>
 <p></p>
-<img src=img/md/plot0.png width=280 />
+<img src=img/pf1.png width=280 />
+<p></p>
+
+<section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>Code can be much simpler if we know more about MathLua.</div>
+<button class="copy-button" id="cBut5" onclick="copyCode('code5', 'cID5', 'ct5')" title="Copy Lua code" aria-label="Copy Lua code to clipboard"><svg id="cID5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span id="ct5">Copy</span></button></div>
+<pre><code id="code5">x = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100}
+y = {1.94, 3.96, 5, 6.5, 8.07, 6.09, 9.14, 10.97, 11.21, 14.74, 18.28}
+
+s, coeffs = <span class=f>polyfit</span>(x, y, 1) <span class=c>-- linear least-squares regression</span>
+<span class=f>corr</span>(x, y) <span class=c>-- 0.9569...</span>
+
+<span class=f>axisnotsquare</span>()
+<span class=f>plot</span>(x, y, <span class=s>'ob'</span>, <span class=s>'@(x) '</span> .. s)
+</code></pre></section>
+<p></p>
+<img src=img/pf1.png width=280 />
 <p></p>
 
 <section class="code-window"><div class="code-header"><div class="code-info"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>MathLua can do calculus.</div>
