@@ -40,6 +40,19 @@ plot(x, y, 'ob', f)
 ```
 <p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="300"></p>
 
+## Code can be much simpler if we know more about MathLua.
+```Lua
+x = {0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100}
+y = {1.94, 3.96, 5, 6.5, 8.07, 6.09, 9.14, 10.97, 11.21, 14.74, 18.28}
+
+s, coeffs = polyfit(x, y, 1) -- linear least-squares regression
+corr(x, y) -- 0.9569...
+
+axisnotsquare()
+plot(x, y, 'ob', '@(x) ' .. s)
+```
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="300"></p>
+
 ## MathLua can do calculus.
 ```Lua
 f = ff('@(x) 0.5*x^2') -- f(x) = 0.5 x^2
