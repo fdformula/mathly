@@ -18,22 +18,25 @@ plot(x, y, '-r')         -- plot data
 ## Elementwise operations make it easy to process data.
 
 ```Lua
-x = tt{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} -- enable elementwise operations
-y = tt{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
-n = length(x)
+x = tt{0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100} -- enable elementwise operations
+y = tt{1.94, 3.96, 5, 6.5, 8.07, 6.09, 9.14, 10.97, 11.21, 14.74, 18.28}
+
+n   = length(x)
+Sx  = sum(x)
+Sy  = sum(y)
 Sxy = sum(x * y) -- elementwise operations: x * y, x * x, y * y, x * sin(x^2) - 5
 Sxx = sum(x * x)
 Syy = sum(y * y)
-Sx  = sum(x)
-Sy  = sum(y)
-r = (n*Sxy - Sx * Sy) / sqrt((n*Sxx - Sx^2) * (n*Syy - Sy^2))
-print(r) -- 0.96086...
 
-a1 = (n*Sxy - Sx * Sy) / (n*Sxx - Sx^2)
-a0 = (Sxx * Sy - Sxy * Sx) / (n*Sxx - Sx^2)
+tmp = n*Sxx - Sx^2
+r = (n*Sxy - Sx*Sy) / sqrt(tmp * (n*Syy - Sy^2))
+print(r) -- 0.9569...
+
+a1 = (n*Sxy - Sx*Sy) / tmp
+a0 = (Sxx*Sy - Sxy*Sx) / tmp
 function f(x) return a1*x + a0 end
 axisnotsquare()
-plot(x, y, 'ob', f, {xrange = {0, 5.5}})
+plot(x, y, 'ob', f)
 ```
 <p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="300"></p>
 
