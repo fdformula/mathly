@@ -61,3 +61,4 @@ opts = {
 manipulate(fstr, opts)
 ```
 <p><a href="https://fdformula.github.io/mathly/img/md/anim1.html" title="Click this image to play animation." target=_blank><img src="https://github.com/fdformula/mathly/blob/main/img/md/anim1.png" width="380"></a></p>
+<p>More animations? See <a href=https://fdformula.github.io/mathly/animations/index.html>Gallery of Math Animations</a></p>
