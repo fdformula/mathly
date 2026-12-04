@@ -24,14 +24,16 @@ Only one interpreter is allowed at a time. To change an interpreter, you may ent
 commands like `os.exit()`, `exit`, `quit`, `exit()`, etc., to exit the present interpreter. Then, go to the very file in the editor and
 press F2 to start the associated interpreter.
 
-&rArr; Microsoft Windows users may download on this very page the file, `lite-xl-*-for-mathlua-win.zip`. It includes the text editor, Lite XL, with Lua 5.5.1 and
+### Microsoft Windows Users
+Download on this very page the file, `lite-xl-*-for-mathlua-win.zip`. It includes the text editor, Lite XL, with Lua 5.5.1 and
 MathLua included and integrated. Unzip it to C:\ (the root directory of the C drive). <em>Do not change the name of the folder,
 `C:\mathlua`</em>.
 
-&rArr; Linux users may download the file, `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Run `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file,
-`lite-xl-2.1.8-for-mathlua-linux/note.txt`, for further steps.
+### Linux Users
+Download the file, `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Run `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file`note.txt` for further steps.
 
-&rArr; MacOS users may download the file, `lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz`, if your Mac is Intel-based. Run
+### MacOS Users
+Download the file, `lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz`, if your Mac is Intel-based. Run
 ```bash
 tar xfz lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz
 ```
