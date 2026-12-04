@@ -37,7 +37,7 @@ Download the file, `lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz`, if your Mac i
 ```bash
 tar xfz lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz
 ```
-and refer to the included file, `lite-xl-2.1.8-for-mathlua-macos_intel/note.txt`, for further steps. If your Mac is newer and uses M-series chips, you still need the file.
+and refer to the included file `note.txt`, for further steps. If your Mac is newer and uses M-series chips, you still need this file.
 You will first download [Lite XL](https://github.com/lite-xl/lite-xl) and install it. You will also need to install Lite XL Plugin Manager (`lpm`) and `lite-xl-terminal`
 as follows:
 
