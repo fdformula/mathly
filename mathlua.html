@@ -60,7 +60,7 @@ y = x * <span class=f>sin</span>(x^2)         <span class=c>-- process data</spa
 <pre><code id="code0">x = <span class=f>tt</span>{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} <span class=c>-- enable elementwise operations</span>
 y = <span class=f>tt</span>{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
 n = <span class=f>length</span>(x)
-Sxy = <span class=f>sum</span>(x * y) <span class=c>-- elementwise operations: x * y, x * x, y * y</span>
+Sxy = <span class=f>sum</span>(x * y) <span class=c>-- elementwise operations: x * y, x * x, y * y, x * sin(x^2) - 5</span>
 Sxx = <span class=f>sum</span>(x * x)
 Syy = <span class=f>sum</span>(y * y)
 Sx  = <span class=f>sum</span>(x)
