@@ -13,10 +13,7 @@ x = linspace(0, pi, 200) -- prepare data
 y = x * sin(x^2)         -- process data
 plot(x, y, '-r')         -- plot data
 ```
-![https://github.com/fdformula/mathly/blob/main/img/md/plot1.png](https://github.com/fdformula/mathly/blob/main/img/md/plot1.png?raw=true)
-<p align="center">
-  <img src="https://github.com/fdformula/mathly/blob/main/img/md/plot1.png" width="300">
-</p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/md/plot1.png" width="300"></p>
 
 ## Elementwise operations make it easy to process data.
 
