@@ -18,7 +18,7 @@ plot(x, y, '-r')         -- plot data
 ## Elementwise operations make it easy to process data.
 
 ```Lua
-x = tt{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} -- enable elemntwise operations
+x = tt{0.2, 1.1, 1.5, 2.3, 3.6, 4.2, 5.1} -- enable elementwise operations
 y = tt{-0.43, 1.31, 1.69, 2.38, 2.90, 3.12, 4.32}
 n = length(x)
 Sxy = sum(x * y) -- elementwise operations: x * y, x * x, y * y
