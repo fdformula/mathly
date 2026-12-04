@@ -2,7 +2,7 @@
 
 The heart of MathLua is Mathly, a Lua module that turns Lua into a tiny, portable, free but powerful MATLAB and more. It provides commonly used MATLAB functions and convenient matrix operations as well. They make preparing, processing, and plotting data much easier and faster than working in most other programming languages.
 
-No installation and no other packages are needed! The entire MathLua tool, including Lua interpreter, is less than 5 MB. Because it is super lightweight and fast, it can run fast even on old and slow devices.
+No other packages are needed! The entire MathLua tool, including Lua interpreter, is less than 5 MB. Because it is super lightweight and fast, it can run fast even on old and slow devices.
 
 MathLua is especially good for instructors and students of calculus, linear algebra, statistics, and numerical computing. Lua is so simple and natural a language that students without programming skills can understand most of Lua code.
 
