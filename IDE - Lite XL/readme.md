@@ -25,12 +25,12 @@ commands like `os.exit()`, `exit`, `quit`, `exit()`, etc., to exit the present i
 press F2 to start the associated interpreter.
 
 ### Microsoft Windows Users
-Download on this very page the file, `lite-xl-*-for-mathlua-win.zip`. It includes the text editor, Lite XL, with Lua 5.5.1 and
+Download on this very page the file `lite-xl-*-for-mathlua-win.zip`. It includes the text editor, Lite XL, with Lua 5.5.1 and
 MathLua included and integrated. Unzip it to C:\ (the root directory of the C drive). <em>Do not change the name of the folder,
 `C:\mathlua`</em>.
 
 ### Linux Users
-Download on this page the file, `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Execute the command `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file `note.txt` for further steps.
+Download on this page the file `lite-xl-2.1.8-for-mathlua-linux.tar.gz`. Execute the command `tar xfz lite-xl-2.1.8-for-mathlua-linux.tar.gz` and refer to the included file `note.txt` for further steps.
 
 ### MacOS Users
 Download on this page the file, `lite-xl-2.1.8-for-mathlua-macos_intel.tar.gz`, if your Mac is Intel-based. Run
