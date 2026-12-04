@@ -60,4 +60,4 @@ opts = {
 }
 manipulate(fstr, opts)
 ```
-![https://github.com/fdformula/mathly/blob/main/img/md/anim1.png](https://github.com/fdformula/mathly/blob/main/img/md/anim1.png?raw=true)
+![https://github.com/fdformula/mathly/blob/main/img/md/anim1.html](https://github.com/fdformula/mathly/blob/main/img/md/anim1.png?raw=true)
