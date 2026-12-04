@@ -23,7 +23,7 @@ Other hotkeys? See `cudatext/hotkeys-for-mathlua.txt`.
 
 Only one interpreter is allowed at a time. To change an interpreter, you may enter the interpreter terminal, and press ctrl-c or execute commands like `os.exit()`, `exit`, `quit`, `exit()`, etc., to exit the present interpreter. Then, go to the very file in the editor and press F2 to start the associated interpreter.
 
-&rArr; Microsoft Windows users may download on this very page the file, `cudatext-for-mathlua-win-*.7z`. It includes the text editor, CudaText, with Lua 5.5.1 and
+### Microsoft Windows users may download on this very page the file, `cudatext-for-mathlua-win-*.7z`. It includes the text editor, CudaText, with Lua 5.5.1 and
 MathLua included and integrated. Use [7-zip](https://www.7-zip.org/) to unzip it to C:\ (the root directory of the C drive). <em>Do not change the name of the folder,
 `C:\mathlua`</em>.
 
