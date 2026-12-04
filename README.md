@@ -13,7 +13,7 @@ x = linspace(0, pi, 200) -- prepare data
 y = x * sin(x^2)         -- process data
 plot(x, y, '-r')         -- plot data
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/md/plot1.png" width="300"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/plot_0.png" width="300"></p>
 
 ## Elementwise operations make it easy to process data.
 
@@ -74,7 +74,7 @@ opts = {
 }
 manipulate(fstr, opts)
 ```
-<p><a href="https://fdformula.github.io/mathly/img/md/anim1.html" title="Click this image to play animation." target=_blank><img src="https://github.com/fdformula/mathly/blob/main/img/md/anim1.png" width="380"></a></p>
+<p><a href="https://fdformula.github.io/mathly/img/anim1.html" title="Click this image to play animation." target=_blank><img src="https://github.com/fdformula/mathly/blob/main/img/anim1.png" width="380"></a></p>
 <p>More animations? See <a href=https://fdformula.github.io/mathly/animations/index.html target=_blank>Gallery of Math Animations</a></p>
 <p>MathLua manual? See <a href=https://fdformula.github.io/mathly target=_blank>https://fdformula.github.io/mathly</a></p>
 
