@@ -74,7 +74,7 @@ opts = {
 }
 manipulate(fstr, opts)
 ```
-<p><a href="https://fdformula.github.io/mathly/img/anim1.html" title="Click this image to play animation." target=_blank><img src="https://github.com/fdformula/mathly/blob/main/img/anim1.png" width="380"></a></p>
+<p><a href="https://fdformula.github.io/mathly/img/anim1.html" title="Click this image to play animation." target=_blank><img src="https://github.com/fdformula/mathly/blob/main/img/anim1.png" width="360"></a></p>
 <p>More animations? See <a href=https://fdformula.github.io/mathly/animations/index.html target=_blank>Gallery of Math Animations</a></p>
 <p>MathLua manual? See <a href=https://fdformula.github.io/mathly target=_blank>https://fdformula.github.io/mathly</a></p>
 
