@@ -3334,8 +3334,10 @@ end
 local function _anmt_mnplt(f, opts, anmtq)
 	_anmt_animateq, _anmt_act = anmtq, qq(anmtq, 'animate', 'manipulate')
 	local cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode = _anmt_parse_args(f, opts)
-	if type(tr[1]) == 'string' then tr[1] = _to_jscript_expr(tr[1]) end
-	if type(tr[2]) == 'string' then tr[2] = _to_jscript_expr(tr[2]) end
+	if type(tr) == 'table' then
+		if type(tr[1]) == 'string' then tr[1] = _to_jscript_expr(tr[1]) end
+		if type(tr[2]) == 'string' then tr[2] = _to_jscript_expr(tr[2]) end
+	end
 	_write_manipulate_html(tmp_plot_html_file, cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode, opts)
 	_open_plt_anmt_url()
 end
