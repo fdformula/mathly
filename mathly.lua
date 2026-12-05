@@ -2,18 +2,20 @@
 
 LUA MODULE
 
-	MathLua - Turning Lua into a Tiny, Free but Powerful MATLAB and More
+	MathLua - A Daily Computing Tool
 
 DESCRIPTION
 
-	With provided functions, it is much easier and faster to do math,
-	especially linear algebra, and plot graphs of functions.
+	This module turns Lua into a tiny, portable, free but powerful MATLAB and more.
+	It provides commonly used MATLAB functions and convenient matrix operations as
+	well. They make preparing, processing, and plotting data much easier and faster
+	than working in most other programming languages.
 
 	Part of modules dkjson.lua, http://dkolf.de/dkjson-lua, and plotly.lua,
 	https://github.com/kenloen/plotly.lua, is merged into this project
 	to reduce dependecies and make it easier for users to download and use
 	MathLua. Though some changes have been made, full credit belongs to
-	the original authors for whom I am grateful.
+	the original authors.
 
 FUNCTIONS PROVIDED IN THIS MODULE
 
