@@ -2721,21 +2721,20 @@ end
 local _anmt_fregex = '^%s*@%s*(%(%s*[%w,%s]*%))%s*(.+)%s*$' -- expr of a function
 local _anmt_animateq, _anmt_act = false, ''
 
-function _to_jscript_expr(expr)
-	local f = string.gsub
-	local s = f(expr, "%^", "**")
-	s = f(s, "asin", "_ArcS_")
-	s = f(s, "acos", "_ArcC_")
-	s = f(s, "atan", "_ArcT_")
-	s = f(s, "sin", "Math.sin")
-	s = f(s, "cos", "Math.cos")
-	s = f(s, "tan", "Math.tan")
-	s = f(s, "exp", "Math.exp")
-	s = f(s, "log", "Math.log")
-	s = f(s, "sqrt", "Math.sqrt")
-	s = f(s, "_ArcS_", "Math.asin")
-	s = f(s, "_ArcC_", "Math.acos")
-	s = f(s, "_ArcT_", "Math.atan")
+function _to_jscript_expr(s)
+	local p = {
+		{"%^", "**"}, {"asin", "ArcS"}, {"acos", "ArcC"}, {"atan", "ArcT"},
+		"abs", "sin", "cos", "tan", "exp", "log", "round", "sqrt",
+		{"phi", "1.6180339887499"}, {"eps", "Number.EPSILON"}, {"pi", "Math.PI"},
+		{"ArcS", "Math.asin"}, {"ArcC", "Math.acos"}, {"ArcT", "Math.atan"}
+	}
+	for i = 1, #p do
+		if type(p[i]) == 'table' then
+			s = string.gsub(s, p[i][1], p[i][2])
+		else
+			s = string.gsub(s, p[i], "Math." .. p[i])
+		end
+	end
 	return s
 end
 
@@ -3088,9 +3087,13 @@ var mthlySldrpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 
 	if not _anmt_animateq then file:write("p = 1;\n") end
 	if xexpr ~= nil then -- parametric eqs
-		s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); }\n",
-						tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
-						qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution))
+		if type(tr[1]) ~= 'string' and type(tr[2]) ~= 'string' then
+			s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); }\n",
+							tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
+							qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution))
+		else
+			s = ''
+		end
 	else
 		s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }",
 						tostring(xr[1]), tostring(xr[2]), qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
@@ -3117,6 +3120,20 @@ var mthlySldrpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	end
 	file:write("\nfunction mthlyUpdateTraces() {\n	mthlyTraces = [];\n") -- // mthlyTraces = new Array(); mthlyTraces.splice(0); ... no good
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
+
+	if type(tr[2]) == 'string' then
+		if type(tr[1]) == 'string' then
+			file:write(fmt(
+			"  t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n",
+			tr[1], tr[2], tr[1], tr[1], "(" .. tr[2] .. " - " .. tr[1] .. ") / " .. tostring(resolution)))
+		else
+			file:write(fmt(
+				"  t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); };\n",
+				tostring(tr[1]), tr[2], qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
+				qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), "(" .. tr[2] .. " - " .. tostring(tr[1]) .. ") / " .. tostring(resolution)))
+		end
+	end
+
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements, resolution)
 	if _anmt_animateq then file:write("	mthlyPlayButtnTxt();\n") end
 	file:write([[
@@ -3151,10 +3168,24 @@ var mthlyNewCs = [], mthlyOldCs = []])
 
 	if _anmt_animateq then
 		if xexpr ~= nil then -- parametric eqs
-			file:write(fmt(
-				"	t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
-				tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
-				qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution)))
+			if type(tr[1]) == 'string' and type(tr[2]) == 'string' then
+				file:write(fmt(
+					"	t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
+					tr[1], tr[2], tr[1], tr[1], '(' .. tr[2] .. ' - ' .. tr[1] .. ') / ' .. tostring(resolution)))
+			elseif type(tr[1]) == 'string' then
+				file:write(fmt(
+					"	t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
+					tr[1], tostring(tr[2]), tr[1], tr[1], '(' .. tostring(tr[2]) .. ' - ' .. tr[1] .. ') / ' .. tostring(resolution)))
+			elseif type(tr[2]) == 'string' then
+				file:write(fmt(
+					"	t = []; for (let i = %s; i <= p * (%s %s %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
+					tostring(tr[1]), tr[2], qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])), tostring(tr[1]), '(' .. tr[2] .. qq(tr[1] > 0, ' - ', ' + ') .. tostring(abs(tr[1])) .. ') / ' .. tostring(resolution)))
+			else
+				file:write(fmt(
+					"	t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
+					tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
+					qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution)))
+			end
 			file:write(fmt("	if (true) { const t = T; X = %s; Y = %s; };\n", jxexpr, jyexpr))
 		else
 			file:write(fmt(
@@ -3303,6 +3334,8 @@ end
 local function _anmt_mnplt(f, opts, anmtq)
 	_anmt_animateq, _anmt_act = anmtq, qq(anmtq, 'animate', 'manipulate')
 	local cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode = _anmt_parse_args(f, opts)
+	if type(tr[1]) == 'string' then tr[1] = _to_jscript_expr(tr[1]) end
+	if type(tr[2]) == 'string' then tr[2] = _to_jscript_expr(tr[2]) end
 	_write_manipulate_html(tmp_plot_html_file, cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode, opts)
 	_open_plt_anmt_url()
 end
