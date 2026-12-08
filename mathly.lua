@@ -2726,7 +2726,8 @@ local _anmt_animateq, _anmt_act = false, ''
 function _to_jscript_expr(s)
 	local p = {
 		{"%^", "**"}, {"asin", "ArcS"}, {"acos", "ArcC"}, {"atan", "ArcT"},
-		"abs", "sin", "cos", "tan", "exp", "log", "round", "sqrt",
+		"abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
+		"pow", "random", "round", "sqrt", "trunc",
 		{"phi", "1.6180339887499"}, {"eps", "Number.EPSILON"}, {"pi", "Math.PI"},
 		{"ArcS", "Math.asin"}, {"ArcC", "Math.acos"}, {"ArcT", "Math.atan"}
 	}
