@@ -100,7 +100,7 @@ function mthlyUpdateTraces() {
 	}
 	mthlyTraces.push({ x: [r*T], y: [r], mode: 'markers', marker: { color: 'orange', size: 4.000000  } });
 	mthlyTraces.push({ x: [X, r*T], y: [Y, r], mode: 'lines', line: { color: 'orange', width: 1  } });
-	mthlyTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'green', size: 6.000000  } });
+	mthlyTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 6.000000  } });
 	mthlyPlayButtnTxt();
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
