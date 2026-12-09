@@ -86,12 +86,12 @@ function mthlyUpdateTraces() {
   // ^^^^^ user's javascript ^^^^^
 
 	mthlyTraces.push({ x: x, y: x.map(x => a**2 + (2*a)*(x - a)), mode: 'lines', line: { simplify: false, color: 'orange' }, fill: 'none' });
-	mthlyTraces.push({ x: [a], y: [a**2], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
 	if (true) {
 		const t = [];
 		for (let i = -3; i <= 3; i += 0.012) { t.push(i); }
 		mthlyTraces.push({ x: t.map(t => t), y: t.map(t => t**2), mode: 'lines', line: { simplify: false, color: 'green', width: 2.000000  }, fill: 'none' });
 	}
+	mthlyTraces.push({ x: [a], y: [a**2], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
