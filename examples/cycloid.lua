@@ -6,6 +6,7 @@ opts = {
   color = 'green',
   layout = {width = 600, height = 300},
   enhancements = {
+    -- the order of objects matters. a later one can overwrite earlier ones.
     {x = '@(t) r*T + r*cos(t)', y = '@(t) r + r*sin(t)', t = {0, 2 * pi}, color = 'orange', width = 1},
     {x = 'r*T', y = 'r', point = true, color = 'orange', size = 4},
     {x = {'X', 'r*T'}, y = {'Y', 'r'}, line = true, color = 'orange', width = 1},
