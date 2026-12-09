@@ -21,8 +21,8 @@ opts = {
   javascript = jscode,
   layout = {width = 600, height = 400, square = false, title = '<h3>Exploring tangent lines: y = x<sup>2</sup></h3>'},
   enhancements = {
-    {x = 'a', y = 'a^2', point = true, size = 10, color = 'red'},
-    {x = '@(t) t', y = '@(t) t^2', t = {-3, 3}, width = 2, color = 'green'}
+    {x = '@(t) t', y = '@(t) t^2', t = {-3, 3}, width = 2, color = 'green'},
+    {x = 'a', y = 'a^2', point = true, size = 10, color = 'red'}
   }
 }
 manipulate('@(x) a^2 + (2*a)*(x - a)', opts)

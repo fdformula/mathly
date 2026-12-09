@@ -16,8 +16,8 @@ fstr = {'@(t) t', '@(t) fx0 + k * (t - x0)'} -- @(x) fx0 + k * (x - x0)'
 opts = {
   h = {-1.95, 0.87, 0.01, default = -0.79, label = 'Increment in x'}, controls = 'h',
   width = 1, color = 'grey',
-  xrange = {-1.5, 1.43}, yrange = {-0.1, 2.12},
-  layout = { width = 540, height = 640, square = true, title = "<h3>Animating a derivative</h3>" },
+  xrange = {-1.5, 1.5}, yrange = {-0.1, 2},
+  layout = { width = 540, height = 560, square = true, title = "<h3>Animating a derivative</h3>" },
   javascript = jscode,
   enhancements = {
     {x = '@(t) t', y = '@(t) t^2', color = 'orange', width = 2}, -- y = f(x)
@@ -26,8 +26,8 @@ opts = {
     {x = 'x0', y = 0, point = true, color = 'green', width = 8},
     {x = {'x0', 'x0'}, y = {0, 'fx0'}, line = true, color = 'green', width = 1},
     {x = 'x1', y = 'fx1', point = true, color = 'red', width = 8, style="symbol: 'circle-open'"},
-    {x = 'x1', y = 0, point = true, color = 'red', width = 8},
-    {x = {'x1', 'x1'}, y = {0, 'fx1'}, line = true, color = 'grey', width = 1}
+    {x = {'x1', 'x1'}, y = {0, 'fx1'}, line = true, color = 'grey', width = 1},
+    {x = 'x1', y = 0, point = true, color = 'red', width = 8}
   }
 }
 manipulate(fstr, opts)

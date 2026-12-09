@@ -9,7 +9,7 @@ opts = {
     {x = '@(t) r*T + r*cos(t)', y = '@(t) r + r*sin(t)', t = {0, 2 * pi}, color = 'orange', width = 1},
     {x = 'r*T', y = 'r', point = true, color = 'orange', size = 4},
     {x = {'X', 'r*T'}, y = {'Y', 'r'}, line = true, color = 'orange', width = 1},
-    {x = 'X', y = 'Y', point = true, color = 'green', size = 6}
+    {x = 'X', y = 'Y', point = true, color = 'red', size = 6}
   }
 }
 animate({'@(t) r * (t - sin(t)) + 0*p', '@(t) r * (1 - cos(t))'}, opts)
