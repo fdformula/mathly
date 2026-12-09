@@ -112,7 +112,6 @@ const mthlybMin = 0.2, mthlybMax = 9, mthlybStep = 0.1;
 function mthlyUpdateTraces() {
 	mthlyTraces = [];
 	mthlyTraces.push({ x: t.map(t => (a + b) * Math.cos(t) - b * Math.cos((a + b) / b * t)), y: t.map(t => (a + b) * Math.sin(t) - b * Math.sin((a + b) / b * t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
-	mthlyTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
 	if (true) {
 		const t = [];
 		for (let i = 0; i <= 6.3; i += 0.0126) { t.push(i); }
@@ -124,6 +123,7 @@ function mthlyUpdateTraces() {
 		mthlyTraces.push({ x: t.map(t => (a + b) * Math.cos(T) + b * Math.cos(t)), y: t.map(t => (a + b) * Math.sin(T) + b * Math.sin(t)), mode: 'lines', line: { simplify: false, color: 'green', width: 3.000000  }, fill: 'none' });
 	}
 	mthlyTraces.push({ x: [X, (a + b) * Math.cos(T)], y: [Y, (a + b) * Math.sin(T)], mode: 'lines', line: { color: 'green', width: 3  } });
+	mthlyTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
 	mthlyPlayButtnTxt();
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
