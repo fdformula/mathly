@@ -4,5 +4,6 @@ a{text-decoration:none;color:#000000;}
 pre{margin:0;padding:10px;overflow-x:auto;color:#000000;font-family:Consolas,"Courier New",monospace;font-size:17px;line-height:1.7;tab-size:4}
 code{font-family:Consolas,"Courier New",monospace;font-size:17px;}
 table{border:none;border-spacing:10;border-collapse:collapse;margin:38px;}
+td{text-align: left;}
 img{background-color:white;}
 *{box-sizing:border-box}
