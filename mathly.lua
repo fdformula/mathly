@@ -2901,12 +2901,17 @@ local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = 
 				if localtrq then
 					file:write(head .. "		const t = [];\n") -- local t
 					if type(obj.resolution) == 'number' then res = min({500, obj.resolution}) end
-					local step = tr1[3] or (tr1[2] - tr1[1]) / res
-					file:write(fmt("		%sfor (let i = %s; i <= %s; i += %s) { t.push(i); }\n", head, tostring(tr1[1]), tostring(tr1[2]), tostring(step)))
+					if tr1[3] then
+						file:write(fmt("		%slet stpx = %s;\n", head, tostring(tr1[3])))
+					else
+						file:write(fmt("		%slet stpx2 = %s, stpx1 = %s;\n", head, tostring(tr1[2]), tostring(tr1[1])))
+						file:write(fmt("		%slet stpx = (stpx2 - stpx1) / %s;\n", head, tostring(res)))
+					end
+					file:write(fmt("		%sif (stpx > 0.0001) { for (let i = %s; i <= %s; i += stpx) { t.push(i); }}\n", head, tostring(tr1[1]), tostring(tr1[2])))
 				end
 				trace = fmt("{ x: t.map(t => %s), y: t.map(t => %s), mode: 'lines', line: { simplify: false, color: '%s', width: %f %s }%s }",
 										obj.x, obj.y, color, obj.width or 3, style, _anmt_fill(obj.fill))
-				file:write(fmt("		%smthlyTraces.push(%s);\n%s	}\n", head, trace, head))
+				file:write(fmt("		%smthlyTraces.push(%s);\n	}\n", head, trace))
 			end
 		end
 	end
@@ -3239,11 +3244,13 @@ var mthlyNewCs = [], mthlyOldCs = []])
 ]])
 
 	for i = 1, #cs do -- slider event handlers
+		local evt = (type(opts.javascript_slider_events) == 'table' and opts.javascript_slider_events[cs[i]]) or ''
+		if evt ~= '' then evt = evt .. '; ' end
 		s = [[
 document.getElementById("mthlySldr%svalue").innerHTML = mthlySldr%s.value;
-mthlySldr%s.addEventListener("input", function() { document.getElementById("mthlySldr%svalue").innerHTML = mthlySldr%s.value; });
+mthlySldr%s.addEventListener("input", function() { %sdocument.getElementById("mthlySldr%svalue").innerHTML = mthlySldr%s.value; });
 ]]
-		file:write(fmt(s, cs[i], cs[i], cs[i], cs[i], cs[i]))
+		file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
 	end
 	file:write([[
 
@@ -3297,7 +3304,7 @@ function help(w)
 		'load', 'loadfile', 'next', 'pairs', 'pcall', 'print', 'rawequal', 'rawget', 'rawlen', 'rawset', 'require',
 		'select', 'setmetatable', 'tonumber', 'tostring', 'type', 'warn', 'xpcall', -- at beginning of the Index in lua5_5.html
 
-		'do', 'else', 'end', 'f', 'file', 'function', 'goto', 'if', 'io', 'math', 'os', 're', 'regex',
+		'do', 'else', 'end', 'f', 'file', 'function', 'goto', 'if', 'io', 'math', 'os', 'pattern', 're', 'regex',
 		'repeat', 'string', 'table', 'then', 'until', 'while'} -- extra anchors added in manual.html
 	local u = M .. '#math'
 	if not mathq then
