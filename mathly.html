@@ -230,10 +230,10 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <a name=pi></a><a name=e></a><a name=eps></a><a name=phi></a>
 <p>&#x2713; &nbsp; MathLua provides four commonly used constants:</p>
 <table><tbody>
-<tr><td><code>pi</code></td><td><code>= 3.141592653589793</code></td><td width=10></td><td>It is simply <code>math.pi</code>.</td></tr>
-<tr><td><code>e</code></td><td><code>= 2.718281828459045</code></td><td width=10></td><td>It is <code>math.exp(1)</code>.</td></tr>
-<tr><td><code>eps&nbsp;</code></td><td><code>= 2.220446049250313e-16</code></td><td width=10></td><td>It is the machine epsilon, i.e., the smallest difference between any two numbers.</td></tr>
-<tr><td><code>phi</code></td><td><code>= 1.618033988749895</code></td><td width=10></td><td>It is the golden ratio, <code>(1 + math.sqrt(5)) / 2</code>.</td></tr>
+<tr><td><code>pi</code></td><td width=250><code>= 3.141592653589793</code></td><td>It is simply <code>math.pi</code>.</td></tr>
+<tr><td><code>e</code></td><td><code>= 2.718281828459045</code></td><td>It is <code>math.exp(1)</code>.</td></tr>
+<tr><td><code>eps&nbsp;</code></td><td><code>= 2.220446049250313e-16</code></td><td>It is the machine epsilon, i.e., the smallest difference between any two numbers.</td></tr>
+<tr><td><code>phi</code></td><td><code>= 1.618033988749895</code></td><td>It is the golden ratio, <code>(1 + math.sqrt(5)) / 2</code>.</td></tr>
 </tbody>
 </table>
 <p></p>
@@ -276,160 +276,159 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 
 <table class="numberedRows">
 <tbody>
-<tr><td> </td><td width="25%"><a href=#all><code>all(x, f)</code></a></td><td width=1%> </td><td width=74%>Test if <code>f(x)</code> is true for every number in <code>x</code>.</td></tr>
-<tr><td> </td><td><a href=img/anim.html#animate><code>animate(fstr, opts)</code></a></td><td> </td><td>Animate the graph of function <code>f</code> with controls.</td></tr>
-<tr><td> </td><td><a href=#any><code>any(x, f)</code></a></td><td> </td><td>Test if there is any number in <code>x</code> such that <code>f(x)</code> is true.</td></tr>
-<tr><td> </td><td><a href=#apply><code>apply(f, ...)</code></a></td><td> </td><td>As with some other programming languages like <i>Mathematica</i>, call function <code>f</code> with the arguments.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>arc(r, center, angles, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot an arc of a circle.</td></tr>
-<tr><td> </td><td><a href=#bin2dec><code>bin2dec, hex2oct, oct2hex...</code></a></td><td> </td><td>Convert numbers from, say, binary to hexadecimal.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#boxplot><code>boxplot(x, names)</code></a></td><td> </td><td>Return a special graphics object for <code><a href=img/plot.html>plot</a></code> to plot a box plot (or box-and-whisker plot), where <code>x</code> is a table or a matrix of numbers. <code>names = {'name1', 'name2', ...}</code> is optional.</td></tr>
-<tr><td> </td><td><a href=#cat><code>cat(filename)</code></a></td><td> </td><td>Print the content of text file <code>filename</code> in Lua REPL.</td></tr>
-<tr><td> </td><td><a href=#cc><code>cc(x, I, irange)</code></a></td><td> </td><td>Convert table <code>x</code> into a column vector or return specified column(s) of a MathLua matrix...</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>circle(r, center, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a circle.</td></tr>
-<tr><td> </td><td><a name=clc></a><code>clc()</code></td><td> </td><td>Clear Lua console.</td></tr>
-<tr><td> </td><td><a name=clear></a><code>clear()</code></td><td> </td><td>Delete all user-defined variables and their values in memory and make it ready for a new task.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#contourplot><code>contourplot(f, xdata, ydata, style)</code></a></td><td> </td><td>Prepare a graphics object for <code>plot</code> to plot the contour map of function <code>f(x, y)</code>.</td></tr>
-<tr><td> </td><td><a href=#copy><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></td><td> </td><td>Make a deep copy of <code>x</code> if <code>B</code> is not provided; otherwise, copy to <code>A</code> from <code>B</code>.</td></tr>
-<tr><td> </td><td><a href=#corr><code>corr(x, y)</code></a></td><td> </td><td>Calculate linear correlation coefficient.</td></tr>
-<tr><td> </td><td><a href=#cross><code>cross(a, b)</code></a></td><td> </td><td>Calculate the cross/vector product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>}</code> and <code>b = {b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub>}</code>.</td></tr>
-<tr><td> </td><td><a href=#demathly><code>demathly(x)</code></a></td><td> </td><td>Force <code>x</code> not to be a MathLua matrix.</td></tr>
-<tr><td> </td><td><a name=det></a><code>det(A)</code></td><td> </td><td>Calculate the determinant of square matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a href=#diag><code>diag(A, ...)</code></a></td><td> </td><td>Return a column vector consisting of specified diagonal entries of MathLua matrix <code>A</code> or create a MathLua matrix with vector <code>A</code> as its diagonal entries.</td></tr>
-<tr><td> </td><td><a href=#diff><code>diff</code> (or <code>diff1</code>), <code>diff2</code></a></td><td> </td><td>Calculate numerically the first and second derivatives of <code>f(x)</code> at a point.</td></tr>
-<tr><td> </td><td><a href=#dir><code>dir(path, printq)</code></a></td><td> </td><td>List files in the folder <code>path</code> (the current directory by default).</td></tr>
-<tr><td> </td><td><a href=img/misc.html#directionfield><code>directionfield(f, xrange, yrange, scale)</code></a></td><td> </td><td>Exactly the same as <code>slopefield</code>.</td></tr>
-<tr><td> </td><td><a href=#disp><code>disp(x, ...)</code></a></td><td> </td><td>Print a MathLua matrix.</td></tr>
-<tr><td> </td><td><a href=#display><code>display(x, ...)</code></a></td><td> </td><td>Print a table of any type, including MathLua matrices, with structure.</td></tr>
-<tr><td> </td><td><a href=#dot><code>dot(a, b)</code></a></td><td> </td><td>Calculate the dot/inner product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>}</code> and <code>b = {b<sub>1</sub>, b<sub>2</sub>, ..., b<sub>n</sub>}</code>.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#dotplot><code>dotplot(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a dot plot.</td></tr>
-<tr><td> </td><td><a href=#div><code>eq, ge, gt, le, lt</code></a></td><td> </td><td>The names of relational operators <code>==, &gt;=, &gt;, &lt;=</code>, and <code>&lt;</code>, respectively.</td></tr>
-<tr><td> </td><td><a href=#eval><code>eval(str)</code></a></td><td> </td><td>Evaluate the expression in <code>str</code> and return the result.</td></tr>
-<tr><td> </td><td><a href=#expand><code>expand(A, m, n, v)</code></a></td><td> </td><td>Return an expanded/shrunk <code>mxn</code> MathLua matrix with value <code>v</code>'s added or entries dropped.</td></tr>
-<tr><td> </td><td><a name=eye></a><code>eye(n)</code></td><td> </td><td>Return a <code>nxn</code> identity MathLua matrix.</td></tr>
-<tr><td> </td><td><a name=factorial><code>factorial(n)</code></a></td><td> </td><td>Return a factorial of <code>n</code>, i.e., <code>n!</code></td></tr>
-<tr><td> </td><td><a href=#ff><code>ff(str)</code></a></td><td> </td><td>Convert a MATLAB-style anonymous function in a string to a Lua function.</td></tr>
-<tr><td> </td><td><a href=#findroot><code>findroot(func, interval, tolerance)</code></a></td><td> </td><td>Find the zero of a function on specified interval.</td></tr>
-<tr><td> </td><td><a href=#flatten><code>flatten(x)</code></a></td><td> </td><td>Remove the structure of <code>x</code> and return a table of all atomic elements in <code>x</code> in order.</td></tr>
-<tr><td> </td><td><a href=#fliplr><code>fliplr(A)</code></a></td><td> </td><td>Return a matrix with columns of matrix <code>A</code> reversed.</td></tr>
-<tr><td> </td><td><a href=#flipud><code>flipud(A)</code></a></td><td> </td><td>Return a matrix with rows of matrix <code>A</code> reversed.</td></tr>
-<tr><td> </td><td><a href=#format><code>format(fmt)</code></a></td><td> </td><td>Reset or specify the format of the output of <code>disp(...)</code>.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#freqpolygon><code>freqpolygon(x, nbins, style, xrange)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot frequency polygon, where <code>x</code> is a table of numbers.</td></tr>
-<tr><td> </td><td><a href=#findroot><code>fzero(func, interval, tolerance)</code></a></td><td> </td><td>Find the zero of a function on specified interval.</td></tr>
-<tr><td> </td><td><a href=#gcd><code>gcd(x, y)</code></a></td><td> </td><td>Return the greatest common divisor of <code>x</code> and <code>y</code>.</td></tr>
-<tr><td> </td><td><a href=#hasindex><code>hasindex(tbl, index)</code></a></td><td> </td><td>Check if table <code>tbl</code> contains <code>index</code>.</td></tr>
-<tr><td> </td><td><a href=#help><code>help(w)</code></a></td><td> </td><td>Open help on w in a web browser.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#hist><code>hist(x, nbins, style, xrange)</code></a></td><td> </td><td>Return a special graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram, where <code>x</code> is a table or a matrix of numbers and <code>nbins</code> is the number of bins (default: 10).</td></tr>
-<tr><td> </td><td><a href=img/stats.html#hist1><code>hist1(x, nbins, style, xrange)</code></a></td><td> </td><td>Return an ordinary graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram, where <code>x</code> is a table of numbers.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#histfreqpolygon><code>histfreqpolygon(x, nbins, style, xrange, style1)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram plus a frequency polygon, where <code>x</code> is a table of numbers.</td></tr>
-<tr><td> </td><td><a href=#horzcat><code>horzcat(A, B, ...)</code></a></td><td> </td><td>Concatenate matrices <code>A</code>, <code>B</code>, ... in order horizontally. Matrices must have the same number of rows.</td></tr>
-<tr><td> </td><td><a href=#input><code>input(prompt, s)</code></a></td><td> </td><td>Input from keyboard, return a string (if <code>s = 's'</code>); otherwise, evaluate the input expression, and return the result.</td></tr>
-<tr><td> </td><td><a href=#integral><code>integral(f, a, b)</code> or <code>integral(f, {a, b})</code></a></td><td> </td><td>Evaluate numerically the definite integral of <code>f(x)</code> on <code>[a, b]</code>.</td></tr>
-<tr><td> </td><td><a href=#integral2><code>integral2(f, {g1, g2}, {a, b})</code></a></td><td> </td><td>Evaluate numerically the double integral of <code>f(x, y)</code> over a region <code>{(x, y) | x&in;[a, b], y&in;[g1(x), g2(x)]}</code>.</td></tr>
-<tr><td> </td><td><a href=#integral3><code>integral3(f, {g1, g2}, {h1, h2}, {a, b})</code></a></td><td> </td><td>Evaluate numerically the triple integral of <code>f(x, y, z)</code> over a region <code>{(x, y, z) | x&in;[a, b], y&in;[h1(x), h2(x)], z&in;[g1(x, y), g2(x, y)]}</code>.</td></tr>
-<tr><td> </td><td><a href=#inv><code>inv(A)</code></a></td><td> </td><td>Return the inverse of square MathLua matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a name=isdir><code>isdir(f)</code></a></td><td> </td><td>Check if <code>f</code> is a directory/folder.</td></tr>
-<tr><td> </td><td><a name=isempty><code>isempty(t)</code></a></td><td> </td><td>Check if <code>t</code> is an empty table, the same as <code>next(t) == nil</code>.</td></tr>
-<tr><td> </td><td><a name=isfile><code>isfile(f)</code></a></td><td> </td><td>Check if <code>f</code> is a file.</td></tr>
-<tr><td> </td><td><a name=isinteger></a><code>isinteger(x)</code></td><td> </td><td>Check if <code>x</code> is an integer.</td></tr>
-<tr><td> </td><td><a name=iseven></a><code>iseven(x)</code></td><td> </td><td>Check if <code>x</code> is even.</td></tr>
-<tr><td> </td><td><a name=isodd></a><code>isodd(x)</code></td><td> </td><td>Check if <code>x</code> is odd.</td></tr>
-<tr><td> </td><td><a name=ismatrix></a><code>ismatrix(x)</code></td><td> </td><td>Check if <code>x</code> can be a MathLua matrix.</td></tr>
-<tr><td> </td><td><a href=#ismember><code>ismember(x, table)</code></a></td><td> </td><td>Check if <code>x</code> is a member of <code>table</code>.</td></tr>
-<tr><td> </td><td><a name=isvector></a><code>isvector(x)</code></td><td> </td><td>Check if <code>x</code> is a row/column vector of two or more numbers.</td></tr>
-<tr><td> </td><td><a href=#iswindows><code>iswindows()</code></a></td><td> </td><td>Check if the operating system is Microsoft Windows.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#lagrangepoly><code>lagrangepoly(...)</code></a></td><td> </td><td>Return the Lagrange interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
-<tr><td> </td><td><a name=length></a><code>length(x)</code></td><td> </td><td>Return the length of a table or string.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>line(point1, point2, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a straight line.</td></tr>
-<tr><td> </td><td><a href=#linsolve><code>linsolve(A, b, opt)</code></a></td><td> </td><td>Solve a linear system <code>Ax = b</code> and return the solution.</td></tr>
-<tr><td> </td><td><a href=#linspace><code>linspace(x, y, n)</code></a></td><td> </td><td>Return a table of <code>n</code> evenly spaced numbers starting at <code>x</code> and ending at <code>y</code>.</td></tr>
-<tr><td> </td><td><a href=#ls><code>ls(path, printq)</code></a></td><td> </td><td>List files in the folder <code>path</code> (the current directory by default).</td></tr>
-<tr><td> </td><td><a href=#lu><code>lu(A)</code></a></td><td> </td><td>Return <code>L</code> and <code>U</code> of LU factorization <code>A = LU</code>.</td></tr>
-<tr><td> </td><td><a href=img/anim.html#manipulate><code>manipulate(fstr, opts)</code></a></td><td> </td><td>Manipulate the graph of function <code>f</code> with controls.</td></tr>
-<tr><td> </td><td><a href=#map><code>map(f, tbl1, tbl2, ...)</code></a></td><td> </td><td>Apply recursively function <code>f</code> to each group of corresponding <u>atomic</u> elements in tables, <code>tbl1, tbl2, ...</code>, and return the result.</td></tr>
-<tr><td> </td><td><a href=#map1><code>map1(f, tbl1, tbl2, ...)</code></a></td><td> </td><td>Apply non-recursively function <code>f</code> to each group of corresponding elements in tables, <code>tbl1, tbl2, ...</code>.</td></tr>
-<tr><td> </td><td><a href=#match><code>match(tbl, f)</code></a></td><td> </td><td>Return elements of table <code>tbl</code> that satisfy specified conditions.</td></tr>
-<tr><td> </td><td><a href=#mathly><code>mathlua (mlua or mathly)</code></a></td><td> </td><td>Constructor of MathLua matrices.</td></tr>
-<tr><td> </td><td><a href=#max><code>max(x)</code></a></td><td> </td><td>If <code>x</code> is a table/array, return the largest of all elements of the table; if it is a matrix, ...</td></tr>
-<tr><td> </td><td><a href=#mean><code>mean(x)</code></a></td><td> </td><td>Return mean value of numbers in <code>x</code>.</td></tr>
-<tr><td> </td><td><a href=#merge><code>merge(t1, t2)</code></a></td><td> </td><td>Merge two tables of any structure into one.</td></tr>
-<tr><td> </td><td><a href=#min><code>min(x)</code></a></td><td> </td><td>If <code>x</code> is a table/array, return the smallest of all elements of the table; if it is a matrix, ...</td></tr>
-<tr><td> </td><td><a name=mv><code>mv(fname1, fname2)</code></a></td><td> </td><td>Rename file/folder <code>fname1</code> to <code>fname2</code>. Same as <code>os.rename</code>.</td></tr>
-<tr><td> </td><td><a href=#namedargs><code>namedargs(data, opts)</code></a></td><td> </td><td>Provide support for named arguments.</td></tr>
-<tr><td> </td><td><a href=#nck><code>nchoosek(n, k, permq)</code></a></td><td> </td><td>Return the number of combinations or permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
-<tr><td> </td><td><a href=#nck><code>nck(n, k)</code></a></td><td> </td><td>Return the number of combinations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#newtonpoly><code>newtonpoly(...)</code></a></td><td> </td><td>Return the Newton interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
-<tr><td> </td><td><a href=#norm><code>norm(x)</code></a></td><td> </td><td>Return the Euclidean norm of a row/column vector <code>x</code>.</td></tr>
-<tr><td> </td><td><a href=#nck><code>npk(n, k)</code></a></td><td> </td><td>Return the number of permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
-<tr><td> </td><td><a href=#ones><code>ones(m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1. If <code>m = 1</code>, return a table.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>parametriccurve2d({x(t), y(t)}, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a parametric curve.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#pareto><code>pareto(data, style, style1)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a pareto chart.</td></tr>
-<tr><td> </td><td><a href=img/stats.html#pie><code>pie(x, nbins, style, names, title)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a pie chart.</td></tr>
-<tr><td> </td><td><a href=img/plot.html><code>plot(x, y, ...)</code></a></td><td> </td><td>Plot the graph(s) of functions defined by data points <code>x</code> and <code>y</code> and ...</td></tr>
-<tr><td> </td><td><a href=img/3d.html#plot3d><code>plot3d(f, xrange, yrange, title, resolution)</code></a></td><td> </td><td>Plot the 3D graph of <code>z = f(x, y)</code>.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>plotparametriccurve2d({x(t), y(t)}, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Plot a 2D curve defined by <code>{x(t), y(t)}</code>.</td></tr>
-<tr><td> </td><td><a href=img/3d.html#plotparametriccurve3d><code>plotparametriccurve3d({x(t), y(t), z(t)}, trange, title, resolution, orientationq)</code></a></td><td> </td><td>Plot a 3D curve defined by <code>{x(t), y(t), z(t)}</code>.</td></tr>
-<tr><td> </td><td><a href=img/3d.html#plotparametricsurface><code>plotparametricsurface({x(u, v), y(u, v), z(u, v)}, urange, vrange, title, resolution, orientationq)</code></a></td><td> </td><td>Plot a surface defined by <code>x = x(u, v), y = y(u, v), z = z(u, v)</code>.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>plotpolarcurve(r, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Plot a polar curve defined by <code>r(θ)</code>.</td></tr>
-<tr><td> </td><td><a href=img/3d.html#plotsphericalsurface><code>plotsphericalsurface(rho, thetarange, phirange, title, resolution)</code></a></td><td> </td><td>Plot a spherical function.</td></tr>
-<tr><td> </td><td><a href=#div><code>plus, minus, times, divide, div, mod</code></a></td><td> </td><td>The names of operations <code>+, -, *, /, //</code>, and <code>%</code>, respectively.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>point(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a point.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>polarcurve(r(t), trange, style, resolution, orientationq)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a polar curve.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#polyfit><code>polyfit(...)</code></a></td><td> </td><td>Return a polynomial of specified degree that best fits given data in a least-squares sense, or the values of the polynomial at specified points.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>polygon(vertices, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a polygon.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#polynomial><code>polynomial(...)</code></a></td><td> </td><td>Return the polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#polyval><code>polyval(coefs, x)</code></a></td><td> </td><td>Evaluate at <code>x</code> the value of a polynomial of which the coefficients are specified in a table <code>coefs</code>.</td></tr>
-<tr><td> </td><td><a href=#powermod><code>powermod(b, n, m)</code></a></td><td> </td><td>Return the modular exponentiation <code>b<sup>n</sup> mod m</code>, i.e., the remainder of <code>b<sup>n</sup></code> divided by <code>m</code>.</td></tr>
-<tr><td> </td><td><a href=#printf><code>printf(...)</code></a></td><td> </td><td>Print formatted text like <code>printf</code> in C/C++.</td></tr>
-<tr><td> </td><td><a href=#prod><code>prod(A)</code></a></td><td> </td><td>If <code>A</code> is a table or MathLua row/column vector, return the product of its elements; if A is a <code>mxn</code> matrix, ...</td></tr>
-<tr><td> </td><td><a name=pwd><code>pwd()</code></a></td><td> </td><td>Return present working directory.</td></tr>
-<tr><td> </td><td><a href=#qq><code>qq(c, t, f)</code></a></td><td> </td><td>If <code>c</code> is true, return <code>t</code>; otherwise, return <code>f</code>.</td></tr>
-<tr><td> </td><td><a href=#qr><code>qr(A)</code></a></td><td> </td><td>Return <code>Q</code> and <code>R</code> of QR factorization <code>A = QR</code>.</td></tr>
-<tr><td> </td><td><a href=#rand><code>rand(m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> matrix of which each element is a random number in [0, 1]. If <code>m = 1</code>, return a table.</td></tr>
-<tr><td> </td><td><a href=#randi><code>randi(...)</code></a></td><td> </td><td>Return a matrix of which each element is a random integer in a specified range.</td></tr>
-<tr><td> </td><td><a href=#randn><code>randn(...)</code></a></td><td> </td><td>Return a matrix of normally distributed numbers.</td></tr>
-<tr><td> </td><td><a href=#range><code>range(x, y, step), seq(...)</code></a></td><td> </td><td>Return a sequence of numbers on <code>[x, y]</code>, starting at <code>x</code> with increment <code>step</code>.</td></tr>
-<tr><td> </td><td><a href=#remake><code>remake(A, opt)</code></a></td><td> </td><td>Generate a lower, upper, diagonal, symmetrical, or ...  matrix from matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a href=#repmat><code>repmat(A, m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> block matrix with each entry a copy of matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a href=#reshape><code>reshape(A, m, n)</code></a></td><td> </td><td>Rearrange existing elements in a table or MathLua matrix <code>A</code> and return a new <code>mxn</code> MathLua matrix.</td></tr>
-<tr><td> </td><td><a href=#reverse><code>reverse(tbl)</code></a></td><td> </td><td>Return a table with order of elements in table <code>tbl</code> reversed.</td></tr>
-<tr><td> </td><td><a name=rm><code>rm(fname)</code></a></td><td> </td><td>Remove a file. Same as <code>os.remove</code>.</td></tr>
-<tr><td> </td><td><a href=#round><code>round(x, n)</code></a></td><td> </td><td>Round <code>x</code> to <code>n</code> decimal places.</td></tr>
-<tr><td> </td><td><a href=#rr><code>rr(x, i, irange)</code></a></td><td> </td><td>Convert table <code>x</code> into a row vector or return specified row(s) of a MathLua matrix...</td></tr>
-<tr><td> </td><td><a href=#rref><code>rref(A, ...)</code></a></td><td> </td><td>Return the reduced row-echelon form of a MathLua matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a href=#save><code>save(datafile, ...)</code></a></td><td> </td><td>Save specified or all user-defined variables and their values to a Lua or MATLAB script file.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>scatter(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a scatter plot.</td></tr>
-<tr><td> </td><td><a href=#seq><code>seq(x, y, step), range(...)</code></a></td><td> </td><td>Return a sequence of numbers on <code>[x, y]</code>, starting at <code>x</code> with increment <code>step</code>.</td></tr>
-<tr><td> </td><td><a name=size></a><code>size(A)</code></td><td> </td><td>Return the dimensions of a MathLua matrix <code>A</code>.</td></tr>
-<tr><td> </td><td><a href=#sleep><code>sleep(n)</code></a></td><td> </td><td>Pause program execution for <code>n</code> seconds.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#slopefield><code>slopefield(f, xrange, yrange, scale)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot the slope field of <code>dy/dx = f(x, y)</code>.</td></tr>
-<tr><td> </td><td><a href=#sort><code>sort(tbl, compf)</code></a></td><td> </td><td>Sort table <code>tbl</code> and return the resulted table.</td></tr>
-<tr><td> </td><td><a href=#printf><code>sprintf(...)</code></a></td><td> </td><td>Return a formatted string, while <code>printf</code> prints one.</td></tr>
-<tr><td> </td><td><a href=#std><code>std(x, opt)</code></a></td><td> </td><td>Return the standard deviation of numbers in <code>x</code>.</td></tr>
-<tr><td> </td><td><a href=#strcat><code>strcat(...)</code></a></td><td> </td><td>Concatenate strings and return the resulted string.</td></tr>
-<tr><td> </td><td><a href=#submatrix><code>submatrix(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></td><td> </td><td>Return a MathLua matrix of <code>A</code> if <code>B</code> is not specified; otherwise, copy to the submatrix of <code>A</code> from <code>B</code>.</td></tr>
-<tr><td> </td><td><a href=#subtable><code>subtable(A, irange, B, irange1)</code></a></td><td> </td><td>Return a slice of table <code>A</code> if <code>B</code> is not provided; otherwise, set the slice with <code>B</code>.</td></tr>
-<tr><td> </td><td><a href=#sum><code>sum(A)</code></a></td><td> </td><td>If <code>A</code> is a table or MathLua row/column vector, return the sum of its elements; if A is a <code>mxn</code> matrix, ...</td></tr>
-<tr><td> </td><td><a href=#table1><code>table1(expr, opts)</code></a></td><td> </td><td>Generate a table or a table of tables. A wonderful <i>Mathematica</i> tool.</td></tr>
-<tr><td> </td><td><a href=#tblcat><code>tblcat(t<sub>1</sub>, t<sub>2</sub>, ...)</code></a></td><td> </td><td>Flatten and concatenate tables into a single table. Tables here may just be numbers, boolean values, or strings.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>text(x, y, txt, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to write a text string on a graph.</td></tr>
-<tr><td> </td><td><a href=#tic><code>tic()</code></a></td><td> </td><td>Start a wall-clock timer.</td></tr>
-<tr><td> </td><td><a href=#toc><code>toc</code></a></td><td> </td><td>Print or return elapsed time on a wall-clock timer.</td></tr>
-<tr><td> </td><td><a href=#cc><code>tt(x, irange)</code></a></td><td> </td><td>Convert a MathLua matrix to a table columnwisely or flatten any other table first and return a specified slice of the resulted table.</td></tr>
-<tr><td> </td><td><a href=#unique><code>unique(tbl)</code></a></td><td> </td><td>Return the same data as in table <code>tbl</code> but with no repetitions.</td></tr>
-<tr><td> </td><td><a href=#var><code>var(x, opt)</code></a></td><td> </td><td>Return the variance of numbers in <code>x</code>.</td></tr>
-<tr><td> </td><td><a href=img/misc.html#vectorfield2d><code>vectorfield2d(f, xrange, yrange, scale)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot the vector field of vector function <code>f(x, y)</code>.</td></tr>
-<tr><td> </td><td><a href=#vectorangle><code>vectorangle(a, b)</code></a></td><td> </td><td>Return the angle in radians between two vectors.</td></tr>
-<tr><td> </td><td><a href=#vertcat><code>vertcat(A, B, ...)</code></a></td><td> </td><td>Concatenate matrices <code>A</code>, <code>B</code>, ... in order vertically. Matrices must have the same number of columns.</td></tr>
-<tr><td> </td><td><a href=img/gobjs.html><code>wedge(r, center, angles, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a wedge of a disk.</td></tr>
-<tr><td> </td><td><a name=who></a><code>who()</code></td><td> </td><td>List all user-defined variables in the memory.</td></tr>
-<tr><td> </td><td><a href=#zeros><code>zeros</code></a></td><td> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0. If <code>m = 1</code>, return a table.<hr></td></tr>
-
-<tr><td> </td><td><a href=#axissquare><code>axissquare(), axisnotsquare()</code></a></td><td> </td><td>Force/stop a square axis aspect ratio. <b>Note</b>: This last group of functions are not valid for 3D graphs.</td></tr>
-<tr><td> </td><td><a href=#showaxes><code>showaxes(), shownotaxes()</code></a></td><td> </td><td>Show/hide axes</td></tr>
-<tr><td> </td><td><a href=#showxaxis><code>showxaxis(), shownotxaxis()</code></a></td><td> </td><td>Show/hide the <code>x</code>-axis</td></tr>
-<tr><td> </td><td><a href=#showyaxis><code>showyaxis(), shownotyaxis</code></a></td><td> </td><td>Show/hide the <code>y</code>-axis</td></tr>
-<tr><td> </td><td><a href=#showgridlines><code>showgridlines(), shownotgridlines()</code></a></td><td> </td><td>Show/hide gridlines</td></tr>
-<tr><td> </td><td><a href=#showlegend><code>showlegend(), shownotlegend()</code></a></td><td> </td><td>Show/hide the legend</td></tr>
+<tr><td width="25%"><a href=#all><code>all(x, f)</code></a></td><td width=1%> </td><td width=74%>Test if <code>f(x)</code> is true for every number in <code>x</code>.</td></tr>
+<tr><td><a href=img/anim.html#animate><code>animate(fstr, opts)</code></a></td><td> </td><td>Animate the graph of function <code>f</code> with controls.</td></tr>
+<tr><td><a href=#any><code>any(x, f)</code></a></td><td> </td><td>Test if there is any number in <code>x</code> such that <code>f(x)</code> is true.</td></tr>
+<tr><td><a href=#apply><code>apply(f, ...)</code></a></td><td> </td><td>As with some other programming languages like <i>Mathematica</i>, call function <code>f</code> with the arguments.</td></tr>
+<tr><td><a href=img/gobjs.html><code>arc(r, center, angles, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot an arc of a circle.</td></tr>
+<tr><td><a href=#bin2dec><code>bin2dec, hex2oct, oct2hex...</code></a></td><td> </td><td>Convert numbers from, say, binary to hexadecimal.</td></tr>
+<tr><td><a href=img/stats.html#boxplot><code>boxplot(x, names)</code></a></td><td> </td><td>Return a special graphics object for <code><a href=img/plot.html>plot</a></code> to plot a box plot (or box-and-whisker plot), where <code>x</code> is a table or a matrix of numbers. <code>names = {'name1', 'name2', ...}</code> is optional.</td></tr>
+<tr><td><a href=#cat><code>cat(filename)</code></a></td><td> </td><td>Print the content of text file <code>filename</code> in Lua REPL.</td></tr>
+<tr><td><a href=#cc><code>cc(x, I, irange)</code></a></td><td> </td><td>Convert table <code>x</code> into a column vector or return specified column(s) of a MathLua matrix...</td></tr>
+<tr><td><a href=img/gobjs.html><code>circle(r, center, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a circle.</td></tr>
+<tr><td><a name=clc></a><code>clc()</code></td><td> </td><td>Clear Lua console.</td></tr>
+<tr><td><a name=clear></a><code>clear()</code></td><td> </td><td>Delete all user-defined variables and their values in memory and make it ready for a new task.</td></tr>
+<tr><td><a href=img/misc.html#contourplot><code>contourplot(f, xdata, ydata, style)</code></a></td><td> </td><td>Prepare a graphics object for <code>plot</code> to plot the contour map of function <code>f(x, y)</code>.</td></tr>
+<tr><td><a href=#copy><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></td><td> </td><td>Make a deep copy of <code>x</code> if <code>B</code> is not provided; otherwise, copy to <code>A</code> from <code>B</code>.</td></tr>
+<tr><td><a href=#corr><code>corr(x, y)</code></a></td><td> </td><td>Calculate linear correlation coefficient.</td></tr>
+<tr><td><a href=#cross><code>cross(a, b)</code></a></td><td> </td><td>Calculate the cross/vector product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>}</code> and <code>b = {b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub>}</code>.</td></tr>
+<tr><td><a href=#demathly><code>demathly(x)</code></a></td><td> </td><td>Force <code>x</code> not to be a MathLua matrix.</td></tr>
+<tr><td><a name=det></a><code>det(A)</code></td><td> </td><td>Calculate the determinant of square matrix <code>A</code>.</td></tr>
+<tr><td><a href=#diag><code>diag(A, ...)</code></a></td><td> </td><td>Return a column vector consisting of specified diagonal entries of MathLua matrix <code>A</code> or create a MathLua matrix with vector <code>A</code> as its diagonal entries.</td></tr>
+<tr><td><a href=#diff><code>diff</code> (or <code>diff1</code>), <code>diff2</code></a></td><td> </td><td>Calculate numerically the first and second derivatives of <code>f(x)</code> at a point.</td></tr>
+<tr><td><a href=#dir><code>dir(path, printq)</code></a></td><td> </td><td>List files in the folder <code>path</code> (the current directory by default).</td></tr>
+<tr><td><a href=img/misc.html#directionfield><code>directionfield(f, xrange, yrange, scale)</code></a></td><td> </td><td>Exactly the same as <code>slopefield</code>.</td></tr>
+<tr><td><a href=#disp><code>disp(x, ...)</code></a></td><td> </td><td>Print a MathLua matrix.</td></tr>
+<tr><td><a href=#display><code>display(x, ...)</code></a></td><td> </td><td>Print a table of any type, including MathLua matrices, with structure.</td></tr>
+<tr><td><a href=#dot><code>dot(a, b)</code></a></td><td> </td><td>Calculate the dot/inner product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, ..., a<sub>n</sub>}</code> and <code>b = {b<sub>1</sub>, b<sub>2</sub>, ..., b<sub>n</sub>}</code>.</td></tr>
+<tr><td><a href=img/stats.html#dotplot><code>dotplot(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a dot plot.</td></tr>
+<tr><td><a href=#div><code>eq, ge, gt, le, lt</code></a></td><td> </td><td>The names of relational operators <code>==, &gt;=, &gt;, &lt;=</code>, and <code>&lt;</code>, respectively.</td></tr>
+<tr><td><a href=#eval><code>eval(str)</code></a></td><td> </td><td>Evaluate the expression in <code>str</code> and return the result.</td></tr>
+<tr><td><a href=#expand><code>expand(A, m, n, v)</code></a></td><td> </td><td>Return an expanded/shrunk <code>mxn</code> MathLua matrix with value <code>v</code>'s added or entries dropped.</td></tr>
+<tr><td><a name=eye></a><code>eye(n)</code></td><td> </td><td>Return a <code>nxn</code> identity MathLua matrix.</td></tr>
+<tr><td><a name=factorial><code>factorial(n)</code></a></td><td> </td><td>Return a factorial of <code>n</code>, i.e., <code>n!</code></td></tr>
+<tr><td><a href=#ff><code>ff(str)</code></a></td><td> </td><td>Convert a MATLAB-style anonymous function in a string to a Lua function.</td></tr>
+<tr><td><a href=#findroot><code>findroot(func, interval, tolerance)</code></a></td><td> </td><td>Find the zero of a function on specified interval.</td></tr>
+<tr><td><a href=#flatten><code>flatten(x)</code></a></td><td> </td><td>Remove the structure of <code>x</code> and return a table of all atomic elements in <code>x</code> in order.</td></tr>
+<tr><td><a href=#fliplr><code>fliplr(A)</code></a></td><td> </td><td>Return a matrix with columns of matrix <code>A</code> reversed.</td></tr>
+<tr><td><a href=#flipud><code>flipud(A)</code></a></td><td> </td><td>Return a matrix with rows of matrix <code>A</code> reversed.</td></tr>
+<tr><td><a href=#format><code>format(fmt)</code></a></td><td> </td><td>Reset or specify the format of the output of <code>disp(...)</code>.</td></tr>
+<tr><td><a href=img/stats.html#freqpolygon><code>freqpolygon(x, nbins, style, xrange)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot frequency polygon, where <code>x</code> is a table of numbers.</td></tr>
+<tr><td><a href=#findroot><code>fzero(func, interval, tolerance)</code></a></td><td> </td><td>Find the zero of a function on specified interval.</td></tr>
+<tr><td><a href=#gcd><code>gcd(x, y)</code></a></td><td> </td><td>Return the greatest common divisor of <code>x</code> and <code>y</code>.</td></tr>
+<tr><td><a href=#hasindex><code>hasindex(tbl, index)</code></a></td><td> </td><td>Check if table <code>tbl</code> contains <code>index</code>.</td></tr>
+<tr><td><a href=#help><code>help(w)</code></a></td><td> </td><td>Open help on w in a web browser.</td></tr>
+<tr><td><a href=img/stats.html#hist><code>hist(x, nbins, style, xrange)</code></a></td><td> </td><td>Return a special graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram, where <code>x</code> is a table or a matrix of numbers and <code>nbins</code> is the number of bins (default: 10).</td></tr>
+<tr><td><a href=img/stats.html#hist1><code>hist1(x, nbins, style, xrange)</code></a></td><td> </td><td>Return an ordinary graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram, where <code>x</code> is a table of numbers.</td></tr>
+<tr><td><a href=img/stats.html#histfreqpolygon><code>histfreqpolygon(x, nbins, style, xrange, style1)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a histogram plus a frequency polygon, where <code>x</code> is a table of numbers.</td></tr>
+<tr><td><a href=#horzcat><code>horzcat(A, B, ...)</code></a></td><td> </td><td>Concatenate matrices <code>A</code>, <code>B</code>, ... in order horizontally. Matrices must have the same number of rows.</td></tr>
+<tr><td><a href=#input><code>input(prompt, s)</code></a></td><td> </td><td>Input from keyboard, return a string (if <code>s = 's'</code>); otherwise, evaluate the input expression, and return the result.</td></tr>
+<tr><td><a href=#integral><code>integral(f, a, b)</code> or <code>integral(f, {a, b})</code></a></td><td> </td><td>Evaluate numerically the definite integral of <code>f(x)</code> on <code>[a, b]</code>.</td></tr>
+<tr><td><a href=#integral2><code>integral2(f, {g1, g2}, {a, b})</code></a></td><td> </td><td>Evaluate numerically the double integral of <code>f(x, y)</code> over a region <code>{(x, y) | x&in;[a, b], y&in;[g1(x), g2(x)]}</code>.</td></tr>
+<tr><td><a href=#integral3><code>integral3(f, {g1, g2}, {h1, h2}, {a, b})</code></a></td><td> </td><td>Evaluate numerically the triple integral of <code>f(x, y, z)</code> over a region <code>{(x, y, z) | x&in;[a, b], y&in;[h1(x), h2(x)], z&in;[g1(x, y), g2(x, y)]}</code>.</td></tr>
+<tr><td><a href=#inv><code>inv(A)</code></a></td><td> </td><td>Return the inverse of square MathLua matrix <code>A</code>.</td></tr>
+<tr><td><a name=isdir><code>isdir(f)</code></a></td><td> </td><td>Check if <code>f</code> is a directory/folder.</td></tr>
+<tr><td><a name=isempty><code>isempty(t)</code></a></td><td> </td><td>Check if <code>t</code> is an empty table, the same as <code>next(t) == nil</code>.</td></tr>
+<tr><td><a name=isfile><code>isfile(f)</code></a></td><td> </td><td>Check if <code>f</code> is a file.</td></tr>
+<tr><td><a name=isinteger></a><code>isinteger(x)</code></td><td> </td><td>Check if <code>x</code> is an integer.</td></tr>
+<tr><td><a name=iseven></a><code>iseven(x)</code></td><td> </td><td>Check if <code>x</code> is even.</td></tr>
+<tr><td><a name=isodd></a><code>isodd(x)</code></td><td> </td><td>Check if <code>x</code> is odd.</td></tr>
+<tr><td><a name=ismatrix></a><code>ismatrix(x)</code></td><td> </td><td>Check if <code>x</code> can be a MathLua matrix.</td></tr>
+<tr><td><a href=#ismember><code>ismember(x, table)</code></a></td><td> </td><td>Check if <code>x</code> is a member of <code>table</code>.</td></tr>
+<tr><td><a name=isvector></a><code>isvector(x)</code></td><td> </td><td>Check if <code>x</code> is a row/column vector of two or more numbers.</td></tr>
+<tr><td><a href=#iswindows><code>iswindows()</code></a></td><td> </td><td>Check if the operating system is Microsoft Windows.</td></tr>
+<tr><td><a href=img/misc.html#lagrangepoly><code>lagrangepoly(...)</code></a></td><td> </td><td>Return the Lagrange interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a name=length></a><code>length(x)</code></td><td> </td><td>Return the length of a table or string.</td></tr>
+<tr><td><a href=img/gobjs.html><code>line(point1, point2, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a straight line.</td></tr>
+<tr><td><a href=#linsolve><code>linsolve(A, b, opt)</code></a></td><td> </td><td>Solve a linear system <code>Ax = b</code> and return the solution.</td></tr>
+<tr><td><a href=#linspace><code>linspace(x, y, n)</code></a></td><td> </td><td>Return a table of <code>n</code> evenly spaced numbers starting at <code>x</code> and ending at <code>y</code>.</td></tr>
+<tr><td><a href=#ls><code>ls(path, printq)</code></a></td><td> </td><td>List files in the folder <code>path</code> (the current directory by default).</td></tr>
+<tr><td><a href=#lu><code>lu(A)</code></a></td><td> </td><td>Return <code>L</code> and <code>U</code> of LU factorization <code>A = LU</code>.</td></tr>
+<tr><td><a href=img/anim.html#manipulate><code>manipulate(fstr, opts)</code></a></td><td> </td><td>Manipulate the graph of function <code>f</code> with controls.</td></tr>
+<tr><td><a href=#map><code>map(f, tbl1, tbl2, ...)</code></a></td><td> </td><td>Apply recursively function <code>f</code> to each group of corresponding <u>atomic</u> elements in tables, <code>tbl1, tbl2, ...</code>, and return the result.</td></tr>
+<tr><td><a href=#map1><code>map1(f, tbl1, tbl2, ...)</code></a></td><td> </td><td>Apply non-recursively function <code>f</code> to each group of corresponding elements in tables, <code>tbl1, tbl2, ...</code>.</td></tr>
+<tr><td><a href=#match><code>match(tbl, f)</code></a></td><td> </td><td>Return elements of table <code>tbl</code> that satisfy specified conditions.</td></tr>
+<tr><td><a href=#mathly><code>mathlua (mlua or mathly)</code></a></td><td> </td><td>Constructor of MathLua matrices.</td></tr>
+<tr><td><a href=#max><code>max(x)</code></a></td><td> </td><td>If <code>x</code> is a table/array, return the largest of all elements of the table; if it is a matrix, ...</td></tr>
+<tr><td><a href=#mean><code>mean(x)</code></a></td><td> </td><td>Return mean value of numbers in <code>x</code>.</td></tr>
+<tr><td><a href=#merge><code>merge(t1, t2)</code></a></td><td> </td><td>Merge two tables of any structure into one.</td></tr>
+<tr><td><a href=#min><code>min(x)</code></a></td><td> </td><td>If <code>x</code> is a table/array, return the smallest of all elements of the table; if it is a matrix, ...</td></tr>
+<tr><td><a name=mv><code>mv(fname1, fname2)</code></a></td><td> </td><td>Rename file/folder <code>fname1</code> to <code>fname2</code>. Same as <code>os.rename</code>.</td></tr>
+<tr><td><a href=#namedargs><code>namedargs(data, opts)</code></a></td><td> </td><td>Provide support for named arguments.</td></tr>
+<tr><td><a href=#nck><code>nchoosek(n, k, permq)</code></a></td><td> </td><td>Return the number of combinations or permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
+<tr><td><a href=#nck><code>nck(n, k)</code></a></td><td> </td><td>Return the number of combinations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
+<tr><td><a href=img/misc.html#newtonpoly><code>newtonpoly(...)</code></a></td><td> </td><td>Return the Newton interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=#norm><code>norm(x)</code></a></td><td> </td><td>Return the Euclidean norm of a row/column vector <code>x</code>.</td></tr>
+<tr><td><a href=#nck><code>npk(n, k)</code></a></td><td> </td><td>Return the number of permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
+<tr><td><a href=#ones><code>ones(m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1. If <code>m = 1</code>, return a table.</td></tr>
+<tr><td><a href=img/gobjs.html><code>parametriccurve2d({x(t), y(t)}, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a parametric curve.</td></tr>
+<tr><td><a href=img/stats.html#pareto><code>pareto(data, style, style1)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a pareto chart.</td></tr>
+<tr><td><a href=img/stats.html#pie><code>pie(x, nbins, style, names, title)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a pie chart.</td></tr>
+<tr><td><a href=img/plot.html><code>plot(x, y, ...)</code></a></td><td> </td><td>Plot the graph(s) of functions defined by data points <code>x</code> and <code>y</code> and ...</td></tr>
+<tr><td><a href=img/3d.html#plot3d><code>plot3d(f, xrange, yrange, title, resolution)</code></a></td><td> </td><td>Plot the 3D graph of <code>z = f(x, y)</code>.</td></tr>
+<tr><td><a href=img/gobjs.html><code>plotparametriccurve2d({x(t), y(t)}, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Plot a 2D curve defined by <code>{x(t), y(t)}</code>.</td></tr>
+<tr><td><a href=img/3d.html#plotparametriccurve3d><code>plotparametriccurve3d({x(t), y(t), z(t)}, trange, title, resolution, orientationq)</code></a></td><td> </td><td>Plot a 3D curve defined by <code>{x(t), y(t), z(t)}</code>.</td></tr>
+<tr><td><a href=img/3d.html#plotparametricsurface><code>plotparametricsurface({x(u, v), y(u, v), z(u, v)}, urange, vrange, title, resolution, orientationq)</code></a></td><td> </td><td>Plot a surface defined by <code>x = x(u, v), y = y(u, v), z = z(u, v)</code>.</td></tr>
+<tr><td><a href=img/gobjs.html><code>plotpolarcurve(r, trange, style, resolution, orientationq)</code></a></td><td> </td><td>Plot a polar curve defined by <code>r(θ)</code>.</td></tr>
+<tr><td><a href=img/3d.html#plotsphericalsurface><code>plotsphericalsurface(rho, thetarange, phirange, title, resolution)</code></a></td><td> </td><td>Plot a spherical function.</td></tr>
+<tr><td><a href=#div><code>plus, minus, times, divide, div, mod</code></a></td><td> </td><td>The names of operations <code>+, -, *, /, //</code>, and <code>%</code>, respectively.</td></tr>
+<tr><td><a href=img/gobjs.html><code>point(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a point.</td></tr>
+<tr><td><a href=img/gobjs.html><code>polarcurve(r(t), trange, style, resolution, orientationq)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a polar curve.</td></tr>
+<tr><td><a href=img/misc.html#polyfit><code>polyfit(...)</code></a></td><td> </td><td>Return a polynomial of specified degree that best fits given data in a least-squares sense, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/gobjs.html><code>polygon(vertices, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a polygon.</td></tr>
+<tr><td><a href=img/misc.html#polynomial><code>polynomial(...)</code></a></td><td> </td><td>Return the polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/misc.html#polyval><code>polyval(coefs, x)</code></a></td><td> </td><td>Evaluate at <code>x</code> the value of a polynomial of which the coefficients are specified in a table <code>coefs</code>.</td></tr>
+<tr><td><a href=#powermod><code>powermod(b, n, m)</code></a></td><td> </td><td>Return the modular exponentiation <code>b<sup>n</sup> mod m</code>, i.e., the remainder of <code>b<sup>n</sup></code> divided by <code>m</code>.</td></tr>
+<tr><td><a href=#printf><code>printf(...)</code></a></td><td> </td><td>Print formatted text like <code>printf</code> in C/C++.</td></tr>
+<tr><td><a href=#prod><code>prod(A)</code></a></td><td> </td><td>If <code>A</code> is a table or MathLua row/column vector, return the product of its elements; if A is a <code>mxn</code> matrix, ...</td></tr>
+<tr><td><a name=pwd><code>pwd()</code></a></td><td> </td><td>Return present working directory.</td></tr>
+<tr><td><a href=#qq><code>qq(c, t, f)</code></a></td><td> </td><td>If <code>c</code> is true, return <code>t</code>; otherwise, return <code>f</code>.</td></tr>
+<tr><td><a href=#qr><code>qr(A)</code></a></td><td> </td><td>Return <code>Q</code> and <code>R</code> of QR factorization <code>A = QR</code>.</td></tr>
+<tr><td><a href=#rand><code>rand(m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> matrix of which each element is a random number in [0, 1]. If <code>m = 1</code>, return a table.</td></tr>
+<tr><td><a href=#randi><code>randi(...)</code></a></td><td> </td><td>Return a matrix of which each element is a random integer in a specified range.</td></tr>
+<tr><td><a href=#randn><code>randn(...)</code></a></td><td> </td><td>Return a matrix of normally distributed numbers.</td></tr>
+<tr><td><a href=#range><code>range(x, y, step), seq(...)</code></a></td><td> </td><td>Return a sequence of numbers on <code>[x, y]</code>, starting at <code>x</code> with increment <code>step</code>.</td></tr>
+<tr><td><a href=#remake><code>remake(A, opt)</code></a></td><td> </td><td>Generate a lower, upper, diagonal, symmetrical, or ...  matrix from matrix <code>A</code>.</td></tr>
+<tr><td><a href=#repmat><code>repmat(A, m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> block matrix with each entry a copy of matrix <code>A</code>.</td></tr>
+<tr><td><a href=#reshape><code>reshape(A, m, n)</code></a></td><td> </td><td>Rearrange existing elements in a table or MathLua matrix <code>A</code> and return a new <code>mxn</code> MathLua matrix.</td></tr>
+<tr><td><a href=#reverse><code>reverse(tbl)</code></a></td><td> </td><td>Return a table with order of elements in table <code>tbl</code> reversed.</td></tr>
+<tr><td><a name=rm><code>rm(fname)</code></a></td><td> </td><td>Remove a file. Same as <code>os.remove</code>.</td></tr>
+<tr><td><a href=#round><code>round(x, n)</code></a></td><td> </td><td>Round <code>x</code> to <code>n</code> decimal places.</td></tr>
+<tr><td><a href=#rr><code>rr(x, i, irange)</code></a></td><td> </td><td>Convert table <code>x</code> into a row vector or return specified row(s) of a MathLua matrix...</td></tr>
+<tr><td><a href=#rref><code>rref(A, ...)</code></a></td><td> </td><td>Return the reduced row-echelon form of a MathLua matrix <code>A</code>.</td></tr>
+<tr><td><a href=#save><code>save(datafile, ...)</code></a></td><td> </td><td>Save specified or all user-defined variables and their values to a Lua or MATLAB script file.</td></tr>
+<tr><td><a href=img/gobjs.html><code>scatter(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a scatter plot.</td></tr>
+<tr><td><a href=#seq><code>seq(x, y, step), range(...)</code></a></td><td> </td><td>Return a sequence of numbers on <code>[x, y]</code>, starting at <code>x</code> with increment <code>step</code>.</td></tr>
+<tr><td><a name=size></a><code>size(A)</code></td><td> </td><td>Return the dimensions of a MathLua matrix <code>A</code>.</td></tr>
+<tr><td><a href=#sleep><code>sleep(n)</code></a></td><td> </td><td>Pause program execution for <code>n</code> seconds.</td></tr>
+<tr><td><a href=img/misc.html#slopefield><code>slopefield(f, xrange, yrange, scale)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot the slope field of <code>dy/dx = f(x, y)</code>.</td></tr>
+<tr><td><a href=#sort><code>sort(tbl, compf)</code></a></td><td> </td><td>Sort table <code>tbl</code> and return the resulted table.</td></tr>
+<tr><td><a href=#printf><code>sprintf(...)</code></a></td><td> </td><td>Return a formatted string, while <code>printf</code> prints one.</td></tr>
+<tr><td><a href=#std><code>std(x, opt)</code></a></td><td> </td><td>Return the standard deviation of numbers in <code>x</code>.</td></tr>
+<tr><td><a href=#strcat><code>strcat(...)</code></a></td><td> </td><td>Concatenate strings and return the resulted string.</td></tr>
+<tr><td><a href=#submatrix><code>submatrix(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></td><td> </td><td>Return a MathLua matrix of <code>A</code> if <code>B</code> is not specified; otherwise, copy to the submatrix of <code>A</code> from <code>B</code>.</td></tr>
+<tr><td><a href=#subtable><code>subtable(A, irange, B, irange1)</code></a></td><td> </td><td>Return a slice of table <code>A</code> if <code>B</code> is not provided; otherwise, set the slice with <code>B</code>.</td></tr>
+<tr><td><a href=#sum><code>sum(A)</code></a></td><td> </td><td>If <code>A</code> is a table or MathLua row/column vector, return the sum of its elements; if A is a <code>mxn</code> matrix, ...</td></tr>
+<tr><td><a href=#table1><code>table1(expr, opts)</code></a></td><td> </td><td>Generate a table or a table of tables. A wonderful <i>Mathematica</i> tool.</td></tr>
+<tr><td><a href=#tblcat><code>tblcat(t<sub>1</sub>, t<sub>2</sub>, ...)</code></a></td><td> </td><td>Flatten and concatenate tables into a single table. Tables here may just be numbers, boolean values, or strings.</td></tr>
+<tr><td><a href=img/gobjs.html><code>text(x, y, txt, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to write a text string on a graph.</td></tr>
+<tr><td><a href=#tic><code>tic()</code></a></td><td> </td><td>Start a wall-clock timer.</td></tr>
+<tr><td><a href=#toc><code>toc</code></a></td><td> </td><td>Print or return elapsed time on a wall-clock timer.</td></tr>
+<tr><td><a href=#cc><code>tt(x, irange)</code></a></td><td> </td><td>Convert a MathLua matrix to a table columnwisely or flatten any other table first and return a specified slice of the resulted table.</td></tr>
+<tr><td><a href=#unique><code>unique(tbl)</code></a></td><td> </td><td>Return the same data as in table <code>tbl</code> but with no repetitions.</td></tr>
+<tr><td><a href=#var><code>var(x, opt)</code></a></td><td> </td><td>Return the variance of numbers in <code>x</code>.</td></tr>
+<tr><td><a href=img/misc.html#vectorfield2d><code>vectorfield2d(f, xrange, yrange, scale)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot the vector field of vector function <code>f(x, y)</code>.</td></tr>
+<tr><td><a href=#vectorangle><code>vectorangle(a, b)</code></a></td><td> </td><td>Return the angle in radians between two vectors.</td></tr>
+<tr><td><a href=#vertcat><code>vertcat(A, B, ...)</code></a></td><td> </td><td>Concatenate matrices <code>A</code>, <code>B</code>, ... in order vertically. Matrices must have the same number of columns.</td></tr>
+<tr><td><a href=img/gobjs.html><code>wedge(r, center, angles, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a wedge of a disk.</td></tr>
+<tr><td><a name=who></a><code>who()</code></td><td> </td><td>List all user-defined variables in the memory.</td></tr>
+<tr><td><a href=#zeros><code>zeros</code></a></td><td> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0. If <code>m = 1</code>, return a table.<hr></td></tr>
+<tr><td><a href=#axissquare><code>axissquare(), axisnotsquare()</code></a></td><td> </td><td>Force/stop a square axis aspect ratio. <b>Note</b>: This last group of functions are not valid for 3D graphs.</td></tr>
+<tr><td><a href=#showaxes><code>showaxes(), shownotaxes()</code></a></td><td> </td><td>Show/hide axes</td></tr>
+<tr><td><a href=#showxaxis><code>showxaxis(), shownotxaxis()</code></a></td><td> </td><td>Show/hide the <code>x</code>-axis</td></tr>
+<tr><td><a href=#showyaxis><code>showyaxis(), shownotyaxis</code></a></td><td> </td><td>Show/hide the <code>y</code>-axis</td></tr>
+<tr><td><a href=#showgridlines><code>showgridlines(), shownotgridlines()</code></a></td><td> </td><td>Show/hide gridlines</td></tr>
+<tr><td><a href=#showlegend><code>showlegend(), shownotlegend()</code></a></td><td> </td><td>Show/hide the legend</td></tr>
 </tbody>
 </table>
 
@@ -474,7 +473,7 @@ apply('@(x, y, z) x + y + z', {1, 2, 3})
 <a name=shownotaxes></a><a name=showgridlines></a><a name=shownotgridlines></a>
 <a href=#m><code>axissquare, axisnotsquare; showaxes, shownotaxes ...</code></a></h3>
 <table><tbody>
-<tr><td width=270><code>axissquare(),    axisnotsquare()</code></td><td>Force or stop a square axis aspect ratio (default: not square)</td></tr>
+<tr><td width=360><code>axissquare(), axisnotsquare()</code></td><td>Force or stop a square axis aspect ratio (default: not square)</td></tr>
 <tr><td><code>showaxes(), shownotaxes()</code></td><td>Show/hide axes (all default: show)</td></tr>
 <tr><td><code>showxaxis(), shownotxaxis()</code></td><td>Show/hide the <code>x</code>-axis</td></tr>
 <tr><td><code>showyaxis(), shownotyaxis()</code></td><td>Show/hide the <code>y</code>-axis</td></tr>
@@ -489,7 +488,7 @@ they are not valid for any grid of subplots either. If you need more control, se
 <a name=hex2oct></a><a name=oct2bin></a><a name=oct2dec></a>
 <a name=oct2hex href=#m><code>bin2dec, bin2hex, bin2oct; dec2bin, dec2hex, dec2oct; hex2bin, hex2dec, hex2oct; oct2bin, oct2dec, oct2hex</code></a></h3>
 <table><tbody>
-<tr><td width=270><code>dec2bin(x), hex2bin(x), oct2bin(x)</code></td><td>Convert decimal/hexadecimal/octal integer <code>x</code> to binary</td></tr>
+<tr><td width=360><code>dec2bin(x), hex2bin(x), oct2bin(x)</code></td><td>Convert decimal/hexadecimal/octal integer <code>x</code> to binary</td></tr>
 <tr><td><code>bin2dec(x), hex2dec(x), oct2dec(x)</code></td><td>Convert binary/hexadecimal/octal integer <code>x</code> to decimal</td></tr>
 <tr><td><code>bin2oct(x), dec2oct(x), hex2oct(x)</code></td><td>Convert binary/decimal/hexadecimal integer <code>x</code> to octal</td></tr>
 <tr><td><code>bin2hex(x), dec2hex(x), oct2hex(x)</code></td><td>Convert binary/decimal/octal integer <code>x</code> to hexadecimal</td></tr>
@@ -528,21 +527,21 @@ disp(dec2hex(a), '')
 If you want full control, you can use <code>cc</code> or <code>rr</code> to tell MathLua whether the table is a column or row vector.</p>
 <p>Each function has an argument, <code>irange</code>, a range of index values. See <a href=#copy><code>copy</code></a>.</p>
 <table><tbody>
-<tr><td width=20></td><td><code>cc(x, i, irange)</code></td><td> </td><td width=15> </td><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
-<tr><td></td><td><code>rr(x, i, irange)</code></td><td> </td><td> </td><td>Convert table <code>x</code> into a row vector or return specified rows of a MathLua matrix...</td></tr>
-<tr><td></td><td><code>tt(x, irange)</code></td><td> </td><td> </td><td>Convert <code>x</code> to an ordinary table and return a slice of it.</td></tr>
+<tr><td width=400><code>cc(x, i, irange)</code><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
+<tr><td><code>rr(x, i, irange)</code><td>Convert table <code>x</code> into a row vector or return specified rows of a MathLua matrix...</td></tr>
+<tr><td><code>tt(x, irange)</code><td>Convert <code>x</code> to an ordinary table and return a slice of it.</td></tr>
 </tbody></table>
 <p>&#x2713; &nbsp; Why not <code>cc</code>, <code>rr</code>, and <code>tt</code>? It is because they can easily be used
 as names of variables or so.</p>
 <p>&#x2713; &nbsp; <code>rr</code> and <code>cc</code> have same usage, except that one is about row(s) and the other is about column(s). Take <code>rr</code> as an example:</p>
 <table><tbody>
-<tr><td width=20></td><td><code>rr(x)</code></td><td width=10></td><td>Convert <code>x</code> to a row vector.</td></tr>
-<tr><td width=20></td><td><code>rr(A, i)</code></td><td></td><td>Return a row vector which is the <code>i</code>-th row of matrix <code>A</code>.</td></tr>
-<tr><td width=20></td><td><code>rr(A, i, {start, stop, step})</code></td><td></td><td>Return a row vector which is a slice of the <code>i</code>-th row of matrix <code>A</code> starting from column
+<tr><td width=400><code>rr(x)</code></td><td>Convert <code>x</code> to a row vector.</td></tr>
+<tr><td><code>rr(A, i)</code></td><td>Return a row vector which is the <code>i</code>-th row of matrix <code>A</code>.</td></tr>
+<tr><td><code>rr(A, i, {start, stop, step})</code></td><td>Return a row vector which is a slice of the <code>i</code>-th row of matrix <code>A</code> starting from column
 <code>start</code> to <code>stop</code> increasing by <code>step</code>.</td></tr>
-<tr><td width=20></td><td><code>rr(A, {i<sub>1</sub>, i<sub>2</sub>, ...})</code></td><td></td><td>Return a matrix consisting of rows <code>i<sub>1</sub></code>, <code>i<sub>2</sub></code>,
+<tr><td><code>rr(A, {i<sub>1</sub>, i<sub>2</sub>, ...})</code></td><td>Return a matrix consisting of rows <code>i<sub>1</sub></code>, <code>i<sub>2</sub></code>,
 ..., of <code>A</code>.</td></tr>
-<tr><td width=20></td><td><code>rr(A, {i<sub>1</sub>, i<sub>2</sub>, ...}, {start, stop, step})</code></td><td></td><td>Return a matrix consisting of rows <code>i<sub>1</sub></code>, <code>i<sub>2</sub></code>,
+<tr><td><code>rr(A, {i<sub>1</sub>, i<sub>2</sub>, ...}, {start, stop, step})</code></td><td>Return a matrix consisting of rows <code>i<sub>1</sub></code>, <code>i<sub>2</sub></code>,
 ..., of <code>A</code>. Each row is a slice of the very row of <code>A</code> starting from column <code>start</code> to <code>stop</code> increasing by <code>step</code></td></tr>
 <p></p>
 </tbody></table>
@@ -626,11 +625,12 @@ rr(A, {1, -2, 1, -1}, {-1, 2}) -- from the last to the second
 </pre>
 <p>&#x2713; &nbsp; <code>tt(x, irange)</code> may be used to replace <a href=#subtable><code>subtable</code></a>. If <code>x</code> is a MathLua matrix, it is converted to a table columnwisely first;
 if it is any other table, it is flattened first. Comparatively, <code>subtable</code> doesn't carry out any conversion.
-For row wise flattening, see also <a href=#cc><code>cc</code></a>, <a href=#rr><code>rr</code></a>, and <a href=#flatten><code>flatten</code></a>.</p>
+For row wise flattening, see also <a href=#cc><code>cc</code></a>, <a href=#rr><code>rr</code></a>, and <a href=#flatten><code>flatten</code></a>.
+Argument <code>irange</code> is a list <code>{i<sub>1</sub>, i<sub>2</sub>, s}</code> described as follows.</p>
 <table><tbody>
-<tr><td width=20></td><td><code>i1</code></td><td> </td><td width=10> </td><td>Initial value of index (default: 1).</td></tr>
-<tr><td></td><td><code>i2</code></td><td> </td><td> </td><td>Terminal value of index (default: size of the converted table of <code>x</code>).</td></tr>
-<tr><td></td><td><code>s</code></td><td> </td><td> </td><td>Step size (default: <code>1</code> or <code>-1</code>, depending on the values of <code>i1</code> an <code>i2</code>).</td></tr>
+<tr><td><code>i<sub>1</sub></code></td><td> </td><td width=10> </td><td>Initial value of index (default: 1).</td></tr>
+<tr><td><code>i<sub>2</code></td><td> </td><td> </td><td>Terminal value of index (default: size of the converted table of <code>x</code>).</td></tr>
+<tr><td><code>s</code></td><td> </td><td> </td><td>Step size (default: <code>1</code> or <code>-1</code>, depending on the values of <code>i<sub>1</sub></code> and <code>i<sub>2</code>).</td></tr>
 </tbody></table>
 <pre>
 mathly = require('mathly')
@@ -666,13 +666,13 @@ disp(tt(x, {2, -1}), '')
 
 <h3>&bull; &nbsp; <a name=copy href=#m><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></h3>
 <table><tbody>
-<tr><td width=20></td><td>Make a deep copy of matrix <code>A</code></td><td width=10> - </td><td><code>copy(A, rowrange,
+<tr><td width=230>Make a deep copy of matrix <code>A</code></td><td width=25> - </td><td><code>copy(A, rowrange,
 columnrange)</code></td></tr>
-<tr><td></td><td>Make a deep copy of table <code>A</code></td><td> - </td><td><code>copy(A, irange)</code></td></tr>
-<tr><td></td><td></td><td> </td><td>&nbsp;</td></tr>
-<tr><td></td><td>Copy to matrix <code>A</code> from matrix <code>B</code></td><td> - </td><td><code>copy(A, rowrange, columnrange,
+<tr><td>Make a deep copy of table <code>A</code></td><td> - </td><td><code>copy(A, irange)</code></td></tr>
+<tr><td></td><td></td><td>&nbsp;</td></tr>
+<tr><td>Copy to matrix <code>A</code> from matrix <code>B</code></td><td> - </td><td><code>copy(A, rowrange, columnrange,
 B, rowrange1, columnrange1)</code></td></tr>
-<tr><td></td><td>Copy to table <code>A</code> from table <code>B</code></td><td> - </td><td><code>copy(A, irange, B,
+<tr><td>Copy to table <code>A</code> from table <code>B</code></td><td> - </td><td><code>copy(A, irange, B,
 irange1)</code></td></tr>
 </tbody></table>
 
@@ -1194,7 +1194,7 @@ diag({2,3,4,5}, 1) + diag({1,2,3,4,5}) + diag({3,4,5,6}, -1) -- See also: <a nam
 
 <h3>&bull; &nbsp; <a name=disp></a><a name=display href=#m><code>disp(x, ...), display(x, ...)</code></a></h3>
 <table>
-<tr><td width=132><code>disp(x, ...)</code></td><td> - </td><td>Print a MathLua matrix. If <code>x</code> is not a MathLua matrix, <code>display(x, '')</code> is called
+<tr><td width=155><code>disp(x, ...)</code></td><td width=25> - </td><td>Print a MathLua matrix. If <code>x</code> is not a MathLua matrix, <code>display(x, '')</code> is called
 to print it on a single line.</td></tr>
 <tr><td><code>display(x, ...)</code></td><td> - </td><td>Print the value of <code>x</code>, including any MathLua matrix, with structure. The indices of a table <code>x</code>,
 including keys/fields like "key", "left", and "right" in the following example, are sorted in alphabetical order.</td></tr>
@@ -1482,7 +1482,7 @@ display(b, '')
 
 <h3>&bull; &nbsp; <a name=fliplr></a><a name=flipud href=#m><code>flipud(A), fliplr(A)</code></a></h3>
 <table>
-<tr><td><code>flipud(A)</code></td><td> - </td><td>Return a matrix with rows of matrix <code>A</code> reversed. (ud: upside down)</td></tr>
+<tr><td width=100><code>flipud(A)</code></td><td width=25> - </td><td>Return a matrix with rows of matrix <code>A</code> reversed. (ud: upside down)</td></tr>
 <tr><td><code>fliplr(A)</code></td><td> - </td><td>Return a matrix with columns of matrix <code>A</code> reversed. (lr: from left to right)</td></tr>
 </table>
 <p>See also: <a href=#diag><code>diag</code></a>, <a href=#expand><code>expand</code></a>, <a href=#remake><code>remake</code></a>,
@@ -1505,9 +1505,9 @@ disp(fliplr(a))
 <h3>&bull; &nbsp; <a name=format href=#m><code>format(fmt)</code></a></h3>
 <p>Reset or specify the format of the output of <code>disp(...)</code> and <code>display(...)</code>. <code>fmt</code> can be any of the following options.</p>
 <table><tbody>
-<tr><td width=20></td><td><code>'bank'</code></td><td> </td><td width=10> </td><td>2 decimal places</td></tr>
-<tr><td width=20></td><td><code>'short'</code></td><td> </td><td width=10> </td><td>4 decimal places (default).</td></tr>
-<tr><td width=20></td><td><code>'long'</code></td><td> </td><td width=10> </td><td>15 decimal places</td></tr>
+<tr><td width=90><code>'bank'</code></td><td>2 decimal places</td></tr>
+<tr><td><code>'short'</code></td><td>4 decimal places (default).</td></tr>
+<tr><td><code>'long'</code></td><td>15 decimal places</td></tr>
 </tbody></table>
 <pre>require('mathly')
 format 'bank'
@@ -1989,7 +1989,7 @@ disp(b)
 starts Lua interpreter with arguments: <code>-i -e 'mlua = require("mathly"); mathlua = mlua; mathly = mlua'</code>.</p>
 <p>&#x2713; &nbsp; If a system is not configured for MathLua, the command, <code>mlua = require("mathly"); mathlua = mlua; mathly = mlua</code>, must be executed first.</p>
 <table><tbody>
-<tr><td width=135><code>mathly(m, n, val)</code></td><td>Create a <code>mxn</code> MathLua matrix of which each element assumes the value <code>val</code> (default: random numbers from 0 to 1).</td></tr>
+<tr><td width=180><code>mathly(m, n, val)</code></td><td>Create a <code>mxn</code> MathLua matrix of which each element assumes the value <code>val</code> (default: random numbers from 0 to 1).</td></tr>
 <tr><td><code>mathly(A, m, n)</code></td><td>Create a <code>mxn</code> MathLua matrix using elements of table/matrix <code>A</code> columnwisely; if <code>A</code> can't provide enough numbers, 0 is used; if <code>n</code> is not provided, it is so determined that least number of 0's are used.</td></tr>
 </tbody></table>
 <p>See also: <a href=#demathly><code>demathlua, demathly</code></a>; <a href=#ones><code>ones, rand, randi, randn, zeros</code></a>; <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>; <a href=#repmat><code>repmat</code></a>.</p>
@@ -2166,15 +2166,15 @@ norm({1, 2, {3, {4, 5}}, 6}) -- flattened first; same as norm({1, 2, 3, 4, 5, 6}
 </pre>
 
 <h3>&bull; &nbsp; <a name=zeros></a><a name=rand></a><a name=randi></a><a name=randn></a><a name=ones href=#m><code>ones</code>, <code>zeros</code>, <code>rand</code>, <code>randi</code>, <code>randn</code></a></h3>
-<p>The usage of these functions is the same except randi that can take more arguments.</p>
+<p>The usage of these functions is the same except <code>randi</code> that can take more arguments.</p>
 <table><tbody>
-<tr><td width=20></td><td><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
-<tr><td width=20></td><td><code>randi(x, m, n)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of which each element is a random integer in a specified range.</td></tr>
-<tr><td width=20></td><td><code>zeros(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0.</td></tr>
-<tr><td width=20></td><td><code>rand(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is a pseudo-random number on [0, 1).</td></tr>
-<tr><td width=20></td><td><code>randn(m, n, &mu;, &sigma;)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of normally distributed numbers (&mu; and &sigma; default to 0 and 1, respectively).</td></tr>
-<tr><td width=20></td><td> </td><td> </td><td width=10> </td><td> </td></tr>
-<tr><td width=20></td><td> </td><td> </td><td width=10> </td><td><u>Note</u>: Each function returns a table rather than a MathLua column vector if <code>m = 1</code>.</td></tr>
+<tr><td width=170><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
+<tr><td><code>randi(x, m, n)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of which each element is a random integer in a specified range.</td></tr>
+<tr><td><code>zeros(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0.</td></tr>
+<tr><td><code>rand(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is a pseudo-random number on [0, 1).</td></tr>
+<tr><td><code>randn(m, n, &mu;, &sigma;)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of normally distributed numbers (&mu; and &sigma; default to 0 and 1, respectively).</td></tr>
+<tr><td> </td><td> </td><td width=10> </td><td> </td></tr>
+<tr><td> </td><td> </td><td width=10> </td><td><u>Note</u>: Each function returns a table rather than a MathLua column vector if <code>m = 1</code>.</td></tr>
 </tbody></table>
 <pre>
 require('mathly')
@@ -2219,7 +2219,7 @@ disp(randn(3, 5, 70, 12.55))
 </pre>
 <table><tbody>
 <p>&#x2713; &nbsp; The usage of <code>randi(...)</code> is different.</p>
-<tr><td><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
+<tr><td width=245><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
 <tr><td><code>randi({imin, imax})</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[imin, imax]</code>.</tr>
 <tr><td><code>randi(imax, m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is on <code>[1, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
 <tr><td><code>randi({imin, imax}, m, n)</code></td><td> </td><td width=10> </td><td>Return a mxn MathLua matrix of which each element is on <code>[imin, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
@@ -2244,8 +2244,8 @@ powermod(211, 410, 19) -- 6
 <p>This kind of functions is a commonly used tool for printing or preparing a formatted string in many programming languages like C/C++ and MATLAB. They print or prepare a formatted string.</p>
 <p>These two functions depend on <a href="manual.html#pdf-string.format"><code>string.format</code></a>.</p>
 <table><tbody>
-<tr><td width=20></td><td><code>printf</code></td><td> </td><td width=10> </td><td>Print a formatted string.</td></tr>
-<tr><td width=20></td><td><code>sprintf</code></td><td> </td><td width=10> </td><td>Prepare a formatted string.</td></tr>
+<tr><td width=80><code>printf</code></td><td> </td><td width=10> </td><td>Print a formatted string.</td></tr>
+<tr><td><code>sprintf</code></td><td> </td><td width=10> </td><td>Prepare a formatted string.</td></tr>
 </tbody></table>
 
 <h3>&bull; &nbsp; <a name=sum></a><a name=prod href=#m><code>prod(A)</code>, <code>sum(A)</code></a></h3>
@@ -2766,8 +2766,8 @@ disp(tblcat(1, {c = 2, a = {3, 4}}, true, {ab = {5, 6, 'OK'}, aa = 7}))
 
 <h3>&bull; &nbsp; <a name=toc></a><a name=tic href=#m><code>tic()</code>, <code>toc()</code></a></h3>
 <table><tbody>
-<tr><td width=20></td><td><code>tic()</code></td><td> </td><td width=10> </td><td>Start a wall-clock timer.</td></tr>
-<tr><td width=20></td><td><code>toc()</code></td><td> </td><td width=10> </td><td>Print or return elapsed time on a wall-clock timer. Note: The measurement on Linux can't be in milliseconds.</td></tr>
+<tr><td width=70><code>tic()</code></td><td>Start a wall-clock timer.</td></tr>
+<tr><td><code>toc()</code></td><td>Print or return elapsed time on a wall-clock timer. Note: The measurement on Linux can't be in milliseconds.</td></tr>
 </tbody></table>
 <pre>
 require('mathly')
