@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <LINK REL="stylesheet" TYPE="text/css" HREF="mathlua.css">
-<script src="copycode.js" defer></script>
 <title>MathLua: animate, manipulate</title>
 </head>
 <body>
@@ -44,6 +43,12 @@ each initialized to <code>[]</code>, i.e., say, <code>mthlyGlobal3.length == 0</
 they will be recognized automatically from the string expression of <code>y = f(x)</code> or parametric equations in <code>fstr</code> in the order they occur.<br><br></li>
 
 <li>With a control, field <code>default</code> defines the initial value of the control. If not provided, it defaults to <code>start</code>.<br><br></li>
+
+<li>When the value or status of a control is affected by the change of some other controls, we can use option <code>javascript_slider_events</code> to
+handle such kind of events. See example <a href=../examples/standard-normal-distribution.lua>standard-normal-distribution.lua</a>.
+<p>A control is a Plotly slider with prefix <code>mthlySldr</code> in its name accessible by JavaScript. For example, controls <code>a</code> and <code>b</code> have the
+names <code>mthlySldra</code> and <code>mthlySldrb</code>, respectively. We may change the value or status of a control like <code>mthlySldrb.value = 100</code>.</p>
+</li>
 
 <li>The parameter of a parametric curve, specified in <code>fstr</code> or <code>enhancements</code>, must be <code>t</code>. The field <code>fill</code> may be specified to fill related regions
 (See <a href=plot.html#specs><code>fill = 'fa'|'ff'|'fn'|'fs'</code></a>).<br><br></li>
