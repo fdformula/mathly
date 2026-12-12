@@ -2771,7 +2771,9 @@ local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y,
 			local i = #cs + 1
 			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c
 			rs[i] = opts[c]
-			if rs[i][3] == nil then rs[i][3] = qq(rs[i][1] > rs[i][2], -1, 1) end
+			if type(opts[c].listbox) ~= 'table' then -- slider
+				if rs[i][3] == nil then rs[i][3] = qq(rs[i][1] > rs[i][2], -1, 1) end
+			end
 		else
 			error("Range of control '" .. c .. "' is not specified.")
 		end
@@ -3000,17 +3002,28 @@ input:focus {outline: none;}
 	if #cs > 0 then shift = max(map(function(x) return #x end, _anmt_cs_labels)) end
 	shift = 8 * shift
 	for i = 1, #cs do
-		s = [[<label for="mthlySldr%s" style='top:%dpx;'>%s:</label>
-<input type="range" id="mthlySldr%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mthlySldr%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
+		if opts[cs[i]].listbox then
+			s = ''
+			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. tostring(top) .. 'px;">' .. (opts[cs[i]].label or '') .. '</label>\n')
+			file:write('<select id=mluaCtrl' .. cs[i] .. ' size=' .. (opts[cs[i]].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. tostring(top) .. 'px;"' .. '>\n')
+			local default = opts[cs[i]].default or 1
+			for j = 1, #(opts[cs[i]].listbox) do
+				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[cs[i]].listbox[j] .. '</option>\n')
+			end
+			file:write('</select>\n')
+		else
+			s = [[<label for="mluaCtrl%s" style='top:%dpx;'>%s:</label>
+<input type="range" id="mluaCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mluaCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
 ]]
-		s = fmt(s, cs[i], top, _anmt_cs_labels[i], cs[i], tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), cs[i], 285 + shift, top)
+			s = fmt(s, cs[i], top, _anmt_cs_labels[i], cs[i], tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), cs[i], 285 + shift, top)
+		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
 <button id='mthlyPlayButtn' type="button" onclick="mthlyPlay()" style="width:68px;left:%dpx;top:%dpx;position:absolute">Pause</button>
 <button type="button" onclick=mthlySpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
 <button type="button" onclick=mthlySpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
 ]], 340+shift, top, 411+shift, top, 474+shift, top))
-		else
+		elseif opts[cs[i]].listbox == nil then -- slider
 			file:write(fmt([[
 <button type="button" title="Previous value" onclick="mthly%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mthly%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
@@ -3028,7 +3041,8 @@ function displaytitle() { return "%s"; }
 var x = [], t = [], X, Y, T, p, mthlyGlobal = [], mthlyGlobal1 = [], mthlyGlobal2 = [], mthlyGlobal3 = [], mthlyGlobal4 = [], mthlyGlobal5 = [];
 ]], title or ''))
 	for i = qq(_anmt_animateq, 2, 1), #cs do
-		file:write(fmt([[
+	  if opts[cs[i]].listbox == nil then
+			file:write(fmt([[
 function mthly%sNext(x) {
 	x = %s + x*mthly%sStep;
 	if (x < mthly%sMin) {
@@ -3037,10 +3051,11 @@ function mthly%sNext(x) {
 		x = mthly%sMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mthlySldr%s.value = x;
-	document.getElementById("mthlySldr%svalue").innerHTML = x;
+	mluaCtrl%s.value = x;
+	document.getElementById("mluaCtrl%svalue").innerHTML = x;
 }
 ]], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i]))
+		end
 	end
 	if _anmt_animateq then
 		file:write([[
@@ -3056,7 +3071,7 @@ function mthlySpeedUp(step) {
 	if (mthlyInterval <= 0) { mthlyInterval = 10; }
 	mthlyIntervalId = setInterval(mthlyAnimatePlot, mthlyInterval);
 }
-var mthlySldrpstep = ]] .. tostring(rs[1][3]) .. ";\n")
+var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		if type(opts.speed) == 'number' then file:write(fmt("mthlySpeedUp(%f);\n", opts.speed * 50)) end
 	end
 
@@ -3084,23 +3099,22 @@ var mthlySldrpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	end
 
 	for i = 1, #cs do
-		file:write(fmt("var mthlySldr%s = document.getElementById('mthlySldr%s');\n", cs[i], cs[i]))
+		file:write(fmt("var mluaCtrl%s = document.getElementById('mluaCtrl%s');\n", cs[i], cs[i]))
 	end
 
-	for i = 1, #cs do -- values of control sliders
+	for i = 1, #cs do -- values of controls
 		local v = rs[i].default;
-		if v == nil then v = rs[i][1] end
-		file:write(fmt("mthlySldr%s.value = %s;\nvar %s = %s;\n", cs[i], tostring(v), cs[i], tostring(v)))
+		v = v or (opts[cs[i]].listbox and 1) or rs[i][1]
+		file:write(fmt("mluaCtrl%s.value = %s;\nvar %s = %s;\n", cs[i], tostring(v), cs[i], tostring(v)))
 	end -- why Number(...)? Values of sliders in JavaScript are STRINGS!
 
 	if not _anmt_animateq then file:write("p = 1;\n") end
 	if xexpr ~= nil then -- parametric eqs
+		s = ''
 		if type(tr[1]) ~= 'string' and type(tr[2]) ~= 'string' then
 			s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); }\n",
 							tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
 							qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution))
-		else
-			s = ''
 		end
 	else
 		s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }",
@@ -3124,7 +3138,9 @@ var mthlySldrpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 						 ";\nconst mthlyyMin = " .. tostring(yr[1]) .. ", mthlyyMax = " .. tostring(yr[2]) .. ";\n")
 	file:write("const mthlytMin = " .. tostring(tr[1]) .. ", mthlytMax = " .. tostring(tr[2]) .. ", mthlytStep = " .. tostring(tr[3] or 1) .. ";\n")
 	for i = 1, #cs do
-		file:write("const mthly" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mthly" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mthly" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
+		if opts[cs[i]].listbox == nil then
+			file:write("const mthly" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mthly" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mthly" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
+		end
 	end
 	file:write("\nfunction mthlyUpdateTraces() {\n	mthlyTraces = [];\n") -- // mthlyTraces = new Array(); mthlyTraces.splice(0); ... no good
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
@@ -3161,17 +3177,17 @@ var mthlyNewCs = [], mthlyOldCs = []])
 	if _anmt_animateq then
 		s = [[
 	if (mthlyAutoPlayq) {
-		let x = String(Number(mthlySldrp.value) + mthlySldrpstep);
-		mthlySldrp.value = String(x);
-		if (x > 1) { mthlySldrp.value = '0'; }
-		document.getElementById("mthlySldrpvalue").innerHTML = '' + Math.round(mthlySldrp.value*100) + '%'
+		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
+		mluaCtrlp.value = String(x);
+		if (x > 1) { mluaCtrlp.value = '0'; }
+		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
 	}
 ]]
 		file:write(s)
 	end
 
-	for i = 1, #cs do -- values of control sliders
-		file:write(fmt("	%s = Number(mthlySldr%s.value);\n", cs[i], cs[i]))
+	for i = 1, #cs do -- values of controls
+		file:write(fmt("	%s = Number(mluaCtrl%s.value);\n", cs[i], cs[i]))
 	end
 
 	if _anmt_animateq then
@@ -3242,15 +3258,18 @@ var mthlyNewCs = [], mthlyOldCs = []])
 }
 
 ]])
-
 	for i = 1, #cs do -- slider event handlers
 		local evt = (type(opts.javascript_slider_events) == 'table' and opts.javascript_slider_events[cs[i]]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
-		s = [[
-document.getElementById("mthlySldr%svalue").innerHTML = mthlySldr%s.value;
-mthlySldr%s.addEventListener("input", function() { %sdocument.getElementById("mthlySldr%svalue").innerHTML = mthlySldr%s.value; });
+		if opts[cs[i]].listbox then
+			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() { ' .. evt .. cs[i] .. ' = this.value; });\n')
+		else
+			s = [[
+document.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value;
+mluaCtrl%s.addEventListener("input", function() { %sdocument.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value; });
 ]]
-		file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
+			file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
+		end
 	end
 	file:write([[
 
