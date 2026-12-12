@@ -31,8 +31,8 @@ input:focus {outline: none;}
 <button id='mthlyPlayButtn' type="button" onclick="mthlyPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
 <button type="button" onclick=mthlySpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
 <button type="button" onclick=mthlySpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
-<label for="mthlySldrp" style='top:60px;'>Play:</label>
-<input type="range" id="mthlySldrp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mthlySldrpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
+<label for="mluaCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
@@ -50,7 +50,7 @@ function mthlySpeedUp(step) {
   if (mthlyInterval <= 0) { mthlyInterval = 10; }
   mthlyIntervalId = setInterval(mthlyAnimatePlot, mthlyInterval);
 }
-var mthlySldrpstep = 0.01;
+var mluaCtrlpstep = 0.01;
 
 const mthlyLayout = {
   xaxis: { range: [-6, 6]}, // plot with fixed axes
@@ -58,8 +58,8 @@ const mthlyLayout = {
   showlegend: false
 };
 
-var mthlySldrp = document.getElementById('mthlySldrp');
-mthlySldrp.value = 0;
+var mluaCtrlp = document.getElementById('mluaCtrlp');
+mluaCtrlp.value = 0;
 var p = 0;
 for (let i = -6; i <= p * (6 + 6) - 6; i += 0.024) { x.push(i); }; t = x;
 let mthlyTmp = x[x.length - 1];
@@ -87,12 +87,12 @@ var mthlyNewCs = [], mthlyOldCs = [99999999];
 
 function mthlyAnimatePlot() {
   if (mthlyAutoPlayq) {
-    let x = String(Number(mthlySldrp.value) + mthlySldrpstep);
-    mthlySldrp.value = String(x);
-    if (x > 1) { mthlySldrp.value = '0'; }
-    document.getElementById("mthlySldrpvalue").innerHTML = '' + Math.round(mthlySldrp.value*100) + '%'
+    let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
+    mluaCtrlp.value = String(x);
+    if (x > 1) { mluaCtrlp.value = '0'; }
+    document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
   }
-  p = Number(mthlySldrp.value);
+  p = Number(mluaCtrlp.value);
   x = []; for (let i = -6; i <= p * (6 + 6) - 6; i += 0.024) { x.push(i); }; t = x;
   X = x[x.length - 1];  if (true) { const x = X; Y = x**2; T = x; };
   // has any controls changed?
@@ -109,8 +109,8 @@ function mthlyAnimatePlot() {
   });
 }
 
-document.getElementById("mthlySldrpvalue").innerHTML = mthlySldrp.value;
-mthlySldrp.addEventListener("input", function() { document.getElementById("mthlySldrpvalue").innerHTML = mthlySldrp.value; });
+document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
+mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
 
 Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
 mthlyAnimatePlot();
