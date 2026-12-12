@@ -2771,7 +2771,7 @@ local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y,
 			local i = #cs + 1
 			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c
 			rs[i] = opts[c]
-			if type(opts[c].listbox) ~= 'table' then -- slider
+			if opts[c].listbox == nil then
 				if rs[i][3] == nil then rs[i][3] = qq(rs[i][1] > rs[i][2], -1, 1) end
 			end
 		else
@@ -3004,7 +3004,7 @@ input:focus {outline: none;}
 	for i = 1, #cs do
 		if opts[cs[i]] and opts[cs[i]].listbox then
 			s = ''
-			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. tostring(top) .. 'px;">' .. (opts[cs[i]].label or '') .. '</label>\n')
+			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. tostring(top) .. 'px;">' .. (opts[cs[i]].label or '') .. ':</label>\n')
 			file:write('<select id=mluaCtrl' .. cs[i] .. ' size=' .. (opts[cs[i]].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. tostring(top) .. 'px;"' .. '>\n')
 			local default = opts[cs[i]].default or 1
 			for j = 1, #(opts[cs[i]].listbox) do
