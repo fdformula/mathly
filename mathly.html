@@ -527,7 +527,7 @@ disp(dec2hex(a), '')
 If you want full control, you can use <code>cc</code> or <code>rr</code> to tell MathLua whether the table is a column or row vector.</p>
 <p>Each function has an argument, <code>irange</code>, a range of index values. See <a href=#copy><code>copy</code></a>.</p>
 <table><tbody>
-<tr><td width=400><code>cc(x, i, irange)</code><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
+<tr><td width=420><code>cc(x, i, irange)</code><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
 <tr><td><code>rr(x, i, irange)</code><td>Convert table <code>x</code> into a row vector or return specified rows of a MathLua matrix...</td></tr>
 <tr><td><code>tt(x, irange)</code><td>Convert <code>x</code> to an ordinary table and return a slice of it.</td></tr>
 </tbody></table>
@@ -535,7 +535,7 @@ If you want full control, you can use <code>cc</code> or <code>rr</code> to tell
 as names of variables or so.</p>
 <p>&#x2713; &nbsp; <code>rr</code> and <code>cc</code> have same usage, except that one is about row(s) and the other is about column(s). Take <code>rr</code> as an example:</p>
 <table><tbody>
-<tr><td width=400><code>rr(x)</code></td><td>Convert <code>x</code> to a row vector.</td></tr>
+<tr><td width=420><code>rr(x)</code></td><td>Convert <code>x</code> to a row vector.</td></tr>
 <tr><td><code>rr(A, i)</code></td><td>Return a row vector which is the <code>i</code>-th row of matrix <code>A</code>.</td></tr>
 <tr><td><code>rr(A, i, {start, stop, step})</code></td><td>Return a row vector which is a slice of the <code>i</code>-th row of matrix <code>A</code> starting from column
 <code>start</code> to <code>stop</code> increasing by <code>step</code>.</td></tr>
@@ -666,14 +666,11 @@ disp(tt(x, {2, -1}), '')
 
 <h3>&bull; &nbsp; <a name=copy href=#m><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></h3>
 <table><tbody>
-<tr><td width=230>Make a deep copy of matrix <code>A</code></td><td width=25> - </td><td><code>copy(A, rowrange,
-columnrange)</code></td></tr>
-<tr><td>Make a deep copy of table <code>A</code></td><td> - </td><td><code>copy(A, irange)</code></td></tr>
-<tr><td></td><td></td><td>&nbsp;</td></tr>
-<tr><td>Copy to matrix <code>A</code> from matrix <code>B</code></td><td> - </td><td><code>copy(A, rowrange, columnrange,
-B, rowrange1, columnrange1)</code></td></tr>
-<tr><td>Copy to table <code>A</code> from table <code>B</code></td><td> - </td><td><code>copy(A, irange, B,
-irange1)</code></td></tr>
+<tr><td width=570><code>copy(A, rowrange, columnrange)</code></td><td>Make a deep copy of matrix <code>A</code></td></tr>
+<tr><td><code>copy(A, irange)</code></td><td>Make a deep copy of table <code>A</code></td></tr>
+<tr><td></td><td>&nbsp;</td></tr>
+<tr><td><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></td><td>Copy to matrix <code>A</code> from matrix <code>B</code></td></tr>
+<tr><td><code>copy(A, irange, B, irange1)</code></td><td>Copy to table <code>A</code> from table <code>B</code></td></tr>
 </tbody></table>
 
 <P>It is a general tool for making a deep copy of <code>x</code>. If <code>x</code> is a table, <code>rowrange</code> can be
@@ -1194,9 +1191,9 @@ diag({2,3,4,5}, 1) + diag({1,2,3,4,5}) + diag({3,4,5,6}, -1) -- See also: <a nam
 
 <h3>&bull; &nbsp; <a name=disp></a><a name=display href=#m><code>disp(x, ...), display(x, ...)</code></a></h3>
 <table>
-<tr><td width=155><code>disp(x, ...)</code></td><td width=25> - </td><td>Print a MathLua matrix. If <code>x</code> is not a MathLua matrix, <code>display(x, '')</code> is called
+<tr><td width=168><code>disp(x, ...)</code></td><td>Print a MathLua matrix. If <code>x</code> is not a MathLua matrix, <code>display(x, '')</code> is called
 to print it on a single line.</td></tr>
-<tr><td><code>display(x, ...)</code></td><td> - </td><td>Print the value of <code>x</code>, including any MathLua matrix, with structure. The indices of a table <code>x</code>,
+<tr><td><code>display(x, ...)</code></td><td>Print the value of <code>x</code>, including any MathLua matrix, with structure. The indices of a table <code>x</code>,
 including keys/fields like "key", "left", and "right" in the following example, are sorted in alphabetical order.</td></tr>
 </table>
 <p>&#x2713; &nbsp; You can always use <code>disp</code> in all cases (except that you want to know the structure of a MathLua matrix).</p>
@@ -1482,8 +1479,8 @@ display(b, '')
 
 <h3>&bull; &nbsp; <a name=fliplr></a><a name=flipud href=#m><code>flipud(A), fliplr(A)</code></a></h3>
 <table>
-<tr><td width=100><code>flipud(A)</code></td><td width=25> - </td><td>Return a matrix with rows of matrix <code>A</code> reversed. (ud: upside down)</td></tr>
-<tr><td><code>fliplr(A)</code></td><td> - </td><td>Return a matrix with columns of matrix <code>A</code> reversed. (lr: from left to right)</td></tr>
+<tr><td width=106><code>flipud(A)</code></td><td>Return a matrix with rows of matrix <code>A</code> reversed. (ud: upside down)</td></tr>
+<tr><td><code>fliplr(A)</code></td><td>Return a matrix with columns of matrix <code>A</code> reversed. (lr: from left to right)</td></tr>
 </table>
 <p>See also: <a href=#diag><code>diag</code></a>, <a href=#expand><code>expand</code></a>, <a href=#remake><code>remake</code></a>,
 <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>, <a href=#submatrix><code>submatrix</code></a>,
@@ -2168,7 +2165,7 @@ norm({1, 2, {3, {4, 5}}, 6}) -- flattened first; same as norm({1, 2, 3, 4, 5, 6}
 <h3>&bull; &nbsp; <a name=zeros></a><a name=rand></a><a name=randi></a><a name=randn></a><a name=ones href=#m><code>ones</code>, <code>zeros</code>, <code>rand</code>, <code>randi</code>, <code>randn</code></a></h3>
 <p>The usage of these functions is the same except <code>randi</code> that can take more arguments.</p>
 <table><tbody>
-<tr><td width=170><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
+<tr><td width=176><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
 <tr><td><code>randi(x, m, n)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of which each element is a random integer in a specified range.</td></tr>
 <tr><td><code>zeros(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0.</td></tr>
 <tr><td><code>rand(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is a pseudo-random number on [0, 1).</td></tr>
@@ -2219,7 +2216,7 @@ disp(randn(3, 5, 70, 12.55))
 </pre>
 <table><tbody>
 <p>&#x2713; &nbsp; The usage of <code>randi(...)</code> is different.</p>
-<tr><td width=245><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
+<tr><td width=255><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
 <tr><td><code>randi({imin, imax})</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[imin, imax]</code>.</tr>
 <tr><td><code>randi(imax, m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is on <code>[1, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
 <tr><td><code>randi({imin, imax}, m, n)</code></td><td> </td><td width=10> </td><td>Return a mxn MathLua matrix of which each element is on <code>[imin, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
