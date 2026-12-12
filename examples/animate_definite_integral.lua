@@ -8,24 +8,18 @@ jscode = [[
   const a = 0, b = 1;
 
   const style = { 'color': 'grey', 'width': 1};
-  var rule;
   function sum() {
     var x1 = a, x, randq = false, s = 0, h = (b - a) / N, trapzq = false, f1, f2;
     if (O == 1) {
       x = a;
-      rule = 'Left endpoint';
     } else if (O == 2) {
       x = a + h;
-      rule = 'Right endpoint';
     } else if (O == 3) {
       x = a + h/2;
-      rule = 'Midpoint';
     } else if (O == 4) {
       randq = true;
       x = a + h * Math.random();
-      rule = 'Random point';
     } else {
-      rule = 'Trapezoidal';
       x = a; f1 = f(x1);
       trapzq = true;
     }
@@ -62,19 +56,21 @@ jscode = [[
     if (trapzq) { s += (f(a) + f2) / 2; }
     return s * h;
   }
-  function displaytext() { const s = sum(); return rule + ' method: A = ' + s + ' (Exact value: 2/3 or 0.6666666666666667)'; }
+  function displaytext() { const s = sum(); return '' + s + ' (Exact value: 2/3 or 0.6666666666666667)'; }
 ]]
 
 MaxN = 50 -- max number of subintervals
 fstr = '@(x) 1 - x^2'
 opts = {
   N = {1, MaxN, 1, default = MaxN, label = 'Subintervals'},
+  O = {listbox = {'Left endpoint', 'Right endpoint', 'Midpoint', 'Random point', 'Trapezoidal'}, default = 3, label = 'Method'},
+  controls = 'ON',
   xrange = {-0.1, 1.1}, yrange = {-0.1, 1.12},
-  O = {1, 5, 1, default = 3, label = 'Method'},
-  controls = 'ON', javascript = jscode,
+  javascript = jscode,
   layout = {
     width = 640, height = 640, square = true,
     title = "<h3>Animating the integral of f(x) = 1 - x<sup>2</sup> on [0, 1]</h3>",
-    xaxis = { showgrid = false }, yaxis = { showgrid = false }}
+    xaxis = { showgrid = false }, yaxis = { showgrid = false }
+  }
 }
 manipulate(fstr, opts)
