@@ -7,7 +7,6 @@ jcode = [[
   function f(x, y) { return 16 - x*x - 2*y*y; }
   let a = 0, b = 2, c = 0, d = 2;
 
-  let rule = (O == 1)? 'Mid' : ((O == 2)? 'Left down end' : ((O == 3)? 'Right up end' : ((O == 4)? 'Left up end' : ((O == 5)? 'Right down end' : 'Random '))));
   function plotgrids(hx, hy) {
     let x = a, y = c;
     for (i = 0; i <= m; i++) {
@@ -25,17 +24,17 @@ jcode = [[
     plotgrids(hx, hy);
     var x, ystart, s = 0;
     if (O == 1) {
-      x = a + hx / 2; ystart = c + hy / 2; rule = 'Mid';
+      x = a + hx / 2; ystart = c + hy / 2;
     } else if (O == 2) {
-      x = a; ystart = c; rule = 'Left down end';
+      x = a; ystart = c;
     } else if (O == 3) {
-      x = a; ystart = c + hy; rule = 'Left up end';
+      x = a; ystart = c + hy;
     } else if (O == 4) {
-      x = a + hx; ystart = c; rule = 'Right down end';
+      x = a + hx; ystart = c;
     } else if (O == 5) {
-      x = a + hx; ystart = c + hy; rule = 'Right up end';
+      x = a + hx; ystart = c + hy;
     } else {
-      randq = true; rule = 'Random ';
+      randq = true;
     }
 
     if (randq) {
@@ -75,14 +74,14 @@ jcode = [[
     return s * hx * hy;
   }
 
-  function displaytext() { const s = sum(); return rule + 'point method: V = ' + s + ' (Exact value: 48)'; }
+  function displaytext() { const s = sum(); return s + ' (Exact value: 48)'; }
 ]]
 
 fstr = '@(x) mthlyyMax + 5' -- any curve outside of the graph
 opts = {
   m = {1, 32, 1, default = 8, label = 'X Subintervals'},
   n = {1, 32, 1, default = 8, label = 'Y Subintervals'},
-  O = {1, 6, 1, default = 1, label = 'Method'},
+  O = {listbox = {"Midpoints", "Left down endpoints", "Left up endpoints", "Right down endpoints", "Right up endpoints", "Random points"}, default = 1, label = 'Method'},
   xrange = {0, 2.1}, yrange = {-0.05, 2.1},
   controls = 'Omn', javascript = jcode,
   layout = {
