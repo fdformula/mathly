@@ -1,8 +1,9 @@
 maxx = 6
 
 slider_event_handler_jcode = {
-	a = 'if (k == 1) { mthlySldra.value = -' .. tostring(maxx) .. '}', -- jscript for extra events on the slider for control a
-	b = 'if (k == 2) { mthlySldrb.value = ' .. tostring(maxx) .. '}' -- jscript for extra events on the slider for control b
+	a = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '}', -- jscript for extra events on the slider for control a
+	b = 'if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}', -- jscript for extra events on the slider for control b
+	--k = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '} else if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}' -- unnecessary
 }
 
 jcode = [[
@@ -62,26 +63,23 @@ jcode = [[
 	}
 
 	function displaytext() {
-		let s = "Two";
 		if (k == 1) {
 			a = -maxx;
-			s = "Left-tailed";
 		} else if (k == 2) {
 			b = maxx;
-			s = "Right-tailed";
-		} else if (k == 3) {
-			s = "Middle";
-		} else {
-			s = "Two-tailed";
 		}
-		mthlySldra.value = a;
-		document.getElementById("mthlySldravalue").innerHTML = a;
-		mthlySldrb.value = b;
-		document.getElementById("mthlySldrbvalue").innerHTML = b;
+		mluaCtrla.value = a;
+		document.getElementById("mluaCtrlavalue").innerHTML = a;
+		mluaCtrlb.value = b;
+		document.getElementById("mluaCtrlbvalue").innerHTML = b;
 
-		let p = integral(a, b);
-		if (k == 4) { p = 1 - p; }
-		return s + "; Probability = " + (Math.round(p*10000)/10000).toFixed(4);
+		var s = ''
+		if (a < b) {
+			let p = integral(a, b);
+			if (k == 4) { p = 1 - p; }
+			s = "Probability: " + (Math.round(p*10000)/10000).toFixed(4);
+		}
+		return s;
 	}
 ]]
 
@@ -90,7 +88,7 @@ opts = {
 		t = {-maxx, maxx},
 		a = {-maxx, maxx, 0.01, default = -2, label = 'Left endpoint'},
 		b = {-maxx, maxx, 0.01, default = 2, label = 'Right endpoint'},
-		k = {1, 4, 1, default = 1, label = 'Region'}, -- 1: left-tailed; 2: right-tailed; 3: middle; 4: two-tailed
+		k = {listbox = {"Left-tailed", "Right-tailed", "Between", "Two-tailed"}, default = 1, label = 'Region'}, -- 1: left-tailed; 2: right-tailed; 3: middle; 4: two-tailed
 		xrange = {-maxx, maxx}, yrange = {-0.1, 0.5}, width = 1, color = 'darkblue',
 		javascript = jcode,
 		javascript_slider_events = slider_event_handler_jcode,
