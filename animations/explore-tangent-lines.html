@@ -30,8 +30,8 @@ input:focus {outline: none;}
 <!-- controls -->
 <button type="button" title="Previous value" onclick="mthlyaNext(-1)" style="width:48px;left:348px;top:60px;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mthlyaNext(1)" style="width:48px;left:399px;top:60px;position:absolute">Next</button>
-<label for="mthlySldra" style='top:60px;'>x:</label>
-<input type="range" id="mthlySldra" min="-2.9" max="2.9" value="-2.9" style='left:72px;top:60px;' step="0.1"></input><span id="mthlySldravalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
+<label for="mluaCtrla" style='top:60px;'>x:</label>
+<input type="range" id="mluaCtrla" min="-2.9" max="2.9" value="-2.9" style='left:72px;top:60px;' step="0.1"></input><span id="mluaCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
@@ -45,8 +45,8 @@ function mthlyaNext(x) {
 		x = mthlyaMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mthlySldra.value = x;
-	document.getElementById("mthlySldravalue").innerHTML = x;
+	mluaCtrla.value = x;
+	document.getElementById("mluaCtrlavalue").innerHTML = x;
 }
 
 const mthlyLayout = {
@@ -55,8 +55,8 @@ const mthlyLayout = {
 	showlegend: false
 };
 
-var mthlySldra = document.getElementById('mthlySldra');
-mthlySldra.value = -2;
+var mluaCtrla = document.getElementById('mluaCtrla');
+mluaCtrla.value = -2;
 var a = -2;
 p = 1;
 for (let i = -3; i <= p * (3 + 3) - 3; i += 0.012) { x.push(i); }; t = x;
@@ -102,7 +102,7 @@ const mthlyInitData = mthlyTraces;
 var mthlyNewCs = [], mthlyOldCs = [99999999];
 
 function mthlyAnimatePlot() {
-	a = Number(mthlySldra.value);
+	a = Number(mluaCtrla.value);
 	// has any controls changed?
 	mthlyNewCs = [a];
 	if (Math.abs(mthlyOldCs[0] - mthlyNewCs[0]) < 0.00001) { return; }
@@ -117,8 +117,8 @@ function mthlyAnimatePlot() {
 	});
 }
 
-document.getElementById("mthlySldravalue").innerHTML = mthlySldra.value;
-mthlySldra.addEventListener("input", function() { document.getElementById("mthlySldravalue").innerHTML = mthlySldra.value; });
+document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value;
+mluaCtrla.addEventListener("input", function() { document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value; });
 
 Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
 mthlyAnimatePlot();

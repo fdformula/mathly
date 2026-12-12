@@ -31,12 +31,12 @@ input:focus {outline: none;}
 <button id='mthlyPlayButtn' type="button" onclick="mthlyPlay()" style="width:68px;left:388px;top:60px;position:absolute">Pause</button>
 <button type="button" onclick=mthlySpeedUp(-50) style="width:60px;left:459px;top:60px;position:absolute">Slower</button>
 <button type="button" onclick=mthlySpeedUp(50) style="width:60px;left:522px;top:60px;position:absolute">Faster</button>
-<label for="mthlySldrp" style='top:60px;'>Play:</label>
-<input type="range" id="mthlySldrp" min="0" max="1" value="0" style='left:112px;top:60px;' step="0.01"></input><span id="mthlySldrpvalue" style="left:333px;top:60px;position:absolute">&nbsp;</span>
+<label for="mluaCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:112px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:333px;top:60px;position:absolute">&nbsp;</span>
 <button type="button" title="Previous value" onclick="mthlyrNext(-1)" style="width:48px;left:388px;top:90px;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mthlyrNext(1)" style="width:48px;left:439px;top:90px;position:absolute">Next</button>
-<label for="mthlySldrr" style='top:90px;'>Radius:</label>
-<input type="range" id="mthlySldrr" min="0.1" max="5" value="0.1" style='left:112px;top:90px;' step="0.1"></input><span id="mthlySldrrvalue" style="left:333px;top:90px;position:absolute">&nbsp;</span>
+<label for="mluaCtrlr" style='top:90px;'>Radius:</label>
+<input type="range" id="mluaCtrlr" min="0.1" max="5" value="0.1" style='left:112px;top:90px;' step="0.1"></input><span id="mluaCtrlrvalue" style="left:333px;top:90px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:120px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
@@ -50,8 +50,8 @@ function mthlyrNext(x) {
 		x = mthlyrMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mthlySldrr.value = x;
-	document.getElementById("mthlySldrrvalue").innerHTML = x;
+	mluaCtrlr.value = x;
+	document.getElementById("mluaCtrlrvalue").innerHTML = x;
 }
 
 var mthlyAutoPlayq = true, mthlyIntervalId = null, mthlyInterval = 200;
@@ -65,7 +65,7 @@ function mthlySpeedUp(step) {
 	if (mthlyInterval <= 0) { mthlyInterval = 10; }
 	mthlyIntervalId = setInterval(mthlyAnimatePlot, mthlyInterval);
 }
-var mthlySldrpstep = 0.01;
+var mluaCtrlpstep = 0.01;
 
 const mthlyLayout = {
 	xaxis: { range: [-5.1, 62.831853071795862]}, // plot with fixed axes
@@ -73,11 +73,11 @@ const mthlyLayout = {
 	showlegend: false
 };
 
-var mthlySldrp = document.getElementById('mthlySldrp');
-var mthlySldrr = document.getElementById('mthlySldrr');
-mthlySldrp.value = 0;
+var mluaCtrlp = document.getElementById('mluaCtrlp');
+var mluaCtrlr = document.getElementById('mluaCtrlr');
+mluaCtrlp.value = 0;
 var p = 0;
-mthlySldrr.value = 3.6;
+mluaCtrlr.value = 3.6;
 var r = 3.6;
 let mthlyTmp = t[t.length - 1];
 if (true) { const t = mthlyTmp; X = r * (t - Math.sin(t)) + 0*p; Y = r * (1 - Math.cos(t)); T = mthlyTmp; }
@@ -113,13 +113,13 @@ var mthlyNewCs = [], mthlyOldCs = [99999999, 99999999];
 
 function mthlyAnimatePlot() {
 	if (mthlyAutoPlayq) {
-		let x = String(Number(mthlySldrp.value) + mthlySldrpstep);
-		mthlySldrp.value = String(x);
-		if (x > 1) { mthlySldrp.value = '0'; }
-		document.getElementById("mthlySldrpvalue").innerHTML = '' + Math.round(mthlySldrp.value*100) + '%'
+		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
+		mluaCtrlp.value = String(x);
+		if (x > 1) { mluaCtrlp.value = '0'; }
+		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
 	}
-	p = Number(mthlySldrp.value);
-	r = Number(mthlySldrr.value);
+	p = Number(mluaCtrlp.value);
+	r = Number(mluaCtrlr.value);
 	t = []; for (let i = 0; i <= p * (62.831853071795862 / r + 0) + 0; i += (62.831853071795862 / r + 0) / 500) { t.push(i); };
 	T = t[t.length - 1];
 	if (true) { const t = T; X = r * (t - Math.sin(t)) + 0*p; Y = r * (1 - Math.cos(t)); };
@@ -143,10 +143,10 @@ function mthlyAnimatePlot() {
 	});
 }
 
-document.getElementById("mthlySldrpvalue").innerHTML = mthlySldrp.value;
-mthlySldrp.addEventListener("input", function() { document.getElementById("mthlySldrpvalue").innerHTML = mthlySldrp.value; });
-document.getElementById("mthlySldrrvalue").innerHTML = mthlySldrr.value;
-mthlySldrr.addEventListener("input", function() { document.getElementById("mthlySldrrvalue").innerHTML = mthlySldrr.value; });
+document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
+mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
+document.getElementById("mluaCtrlrvalue").innerHTML = mluaCtrlr.value;
+mluaCtrlr.addEventListener("input", function() { document.getElementById("mluaCtrlrvalue").innerHTML = mluaCtrlr.value; });
 
 Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
 mthlyAnimatePlot();
