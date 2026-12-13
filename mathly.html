@@ -71,7 +71,8 @@ automatic conversion by MathLua.</li>
 to activate the operation. For example, <code>tt{1, 2} + {3, 4}</code>, <code>{1, 2} + tt{3, 4}</code>, <code>({1, 2} * tt{3, 4} + {5, 6}) * 7 - {8, 9}</code>,
 and <code>tt{1, 2} * {3, 4} + ({5, 6} - tt{8, 9}) * 7</code>.</li>
 </ol>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{1, 2, 3}, {2, 3, 4}}
 b = mathly{{1}, {2}, {3}} -- or simply b = cc{1, 2, 3}
@@ -124,8 +125,7 @@ They are <code>abs</code>, <code>acos</code>, <code>acot</code>, <code>asin</cod
 <code>cos</code>, <code>cot</code>, <code>csc</code>, <code>deg</code>, <code>exp</code>, <code>floor</code>, <code>log</code>, <code>log10</code>,
 <code>rad</code>, <code>random</code>, <code>sec</code>, <code>sin</code>, <code>sqrt</code>, and <code>tan</code>. They evaluate
 a function at every number in a table and keep the structure of the table.</p>
-<pre>require('mathly')
-
+<pre>
 A = randi(100, 5, 6)
 disp(cos(A))
 
@@ -148,8 +148,7 @@ rad(180)
 
 <p>&#x2713; &nbsp; Elementwise operations through <code>map</code></p>
 <p>We can do elementwise operations, simple or complicated, through <a href=#map><code>map</code></a>.</p>
-<pre>require('mathly')
-
+<pre>
 A = randi(100, 5, 7)
 B = randi(100, 5, 7)
 C = map('@(x, y) x * y', A, B) -- A .* B; -- A, B can be any type of tables with the same structure
@@ -173,7 +172,8 @@ They make Lua code more understandable to people who are new to Lua. They follow
 divided by <code>d</code> with <code>0 &le; r &lt; d</code> while <code>div(a, d)</code> gives the quotient. For more usage, see <a href=#div><code>div</code> and <code>mod</code></a>.</p>
 
 <p>&#x2713; &nbsp; Like <code>mod, div,</code> and operators <code>+, -, *</code> and <code>/,</code> operator ^ supports elementwise operations. If <code>n</code> is a table, a non-integer or a negative number, or <code>A</code> is a row/column vector (<em>simply, undefined mathematically</em>), <code>A ^ n</code> is elementwise.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 x = 2 ^ tt{1, 3, 5} -- {2^1, 2^3, 2^5}
 disp(x)
@@ -445,7 +445,8 @@ if there is any element of the corresponding column of the matrix which makes <c
 <br><br>If <code>x</code> is a simple table, a row or column vector, return 1 if there is any element of the table which makes <code>f(x)</code> true.
 <br><br>&#x2713; &nbsp; <code>f(x)</code> returns true or false (default: <code>x ~= 0</code>). It makes the two functions more useful than those in MATLAB.</li>
 </ol>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = mathly{{1, 2, 3}, {2, 3, 4}}
 all(A, isinteger)
@@ -464,7 +465,7 @@ all(x, '@(x) x % 2 == 0')
 
 <h3>&bull; &nbsp; <a name=apply href=#m><code>apply(f, ...)</code></a></h3>
 <p>As with some other programming languages like <i>Mathematica</i>, it evaluates function <code>f</code> with provided arguments.</p>
-<pre>require('mathly')
+<pre>
 apply('@(x, y, z) x + y + z', {1, 2, 3})
 </pre>
 
@@ -498,7 +499,8 @@ of integers or strings of intgers.</p>
 <p>&#x2713; &nbsp; Not as with all other cases, even if <code>x</code> for function <code>dec2...</code> is a MathLua matrix, the result is a Lua table
 rather than a MathLua matrix. MathLua matrices can only have numerical entries.</p>
 <p>&#x2713; &nbsp; Function <code>...2dec(x)</code> treats input string <code>x</code> as an unsigned integer.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 disp(dec2bin(123)) -- '1111011'
 disp(dec2hex(123)) -- '7b'
@@ -555,7 +557,8 @@ is <code>1</code>; otherwise, it is <code>-1</code>.
 And the default value of <code>stop</code> is <code>-1</code>, i.e., the index of the last entry of a row/column.<p></p></li>
 <li><code>cc(A)</code> and <code>rr(A)</code> each flatten a matrix <em>rowwisely</em>, but <code>tt(A)</code> does it <em>columnwisely</em>.</li>
 </ol>
-<pre>-- use cc or rr to control matrix operations, or let MathLua determine the type of operation
+<pre>
+-- use cc or rr to control matrix operations, or let MathLua determine the type of operation
 
 mathly = require('mathly')
 
@@ -686,7 +689,8 @@ denote the whole range of index values.</p>
 <p>For example, given that <code>x = {1, 2, 3, 4, 5, 6, 7}</code>, <code>{1, -1}</code> is the same as <code>'*', {1, -1, 1}</code>,
 or <code>{1, 7, 1}</code>, and <code>{-1, 1}</code> is the same as <code>{7, 1}</code> or <code>{7, 1, -1}</code>.
 <p>&raquo; Make a deep copy of any kind of tables</p>
-<pre>mathly= require('mathly')
+<pre>
+mathly= require('mathly')
 
 a = {1, 2, {3, 4, x = {5, y = 6, 7}}}
 b = copy(a)
@@ -725,7 +729,8 @@ disp(y)
 -- {1, 2, hi = {2, 3, abc = {1, 2, 2, 7, "hello", true, false, bcd = 6, cde = 1}}}
 </pre>
 <p>&raquo; Make a deep copy of a mxn matrix</p>
-<pre>mathly= require('mathly')
+<pre>
+mathly= require('mathly')
 
 a = mathly{{22, 15, 94, 77, 48}, {43, 58, 96, 64,  5},
            {20, 85, 90, 37, 92}, {16, 67,  9, 56, 33}}
@@ -768,7 +773,8 @@ copy(a, {1, -2, 2}, {1, 4}) -- MATLAB: a(1:2:end-1, 1:4)
 </pre>
 <p>&raquo; Copy to matrix <code>A</code> from another matrix <code>B</code></p>
 &#x2713; &nbsp; Be careful that <code>A</code> is modified!</P>
-<pre>mathly= require('mathly')
+<pre>
+mathly= require('mathly')
 
 a = mathly{{22, 15, 94, 77, 48, 31}, {43, 58, 96, 64,  5, 12},
            {20, 85, 90, 37, 92, 7}, {16, 67,  9, 56, 33, 10}}
@@ -843,7 +849,8 @@ copy(b, '*', 2, {-1, -2, -3, -4, -5, -6, -7, -8, -9, -10}, {2, -1, 2})
 </pre>
 <p>&raquo; Copy to table <code>A</code> from another table <code>B</code> - usage: copy(A, irange, B, irange1)</p>
 &#x2713; &nbsp; Be careful that <code>A</code> is modified!</P>
-<pre>mathly= require('mathly')
+<pre>
+mathly= require('mathly')
 
 a = mathly{{22, 15, 94, 77, 48, 31}, {43, 58, 96, 64,  5, 12}}
 disp(a)
@@ -873,7 +880,8 @@ copy(b, {3, -3}, 100)
 --  1   2 100 100 100 100 100   8   9
 </pre>
 <p>For MATLAB users, the following comparison may be helpful.</p>
-<pre>-- copy or set a submatrix
+<pre>
+-- copy or set a submatrix
 A = randi(99, 4, 5)
 disp(A)
 
@@ -928,8 +936,7 @@ MathLua: copy(A, {1, -1, 2}, B, {1, -1, 3})
 matrix with <code>B[i][j]</code> being the linear correlation coefficient of the i-th and j-th columns of <code>A</code>.</li>
 </ol>
 <p>See also: <code><a href=img/misc.html#polyfit>polyfit</a></code>.</p>
-<pre>require('mathly')
-
+<pre>
 axisnotsquare()
 x = {0, 10, 20, 30, 40, 50, 60, 70, 80}
 y = {1.94, 3.96, 5, 6.5, 8.07, 6.09, 9.14, 10.97, 11.21}
@@ -954,7 +961,7 @@ corr(A)
 <h3>&bull; &nbsp; <a name=cross href=#m><code>cross(a, b)</code></a></h3>
 <P>Return the cross/vector product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, a<sub>3</sub>}</code>
 and <code>b = {b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub>}</code>.</P>
-<pre>require('mathly')
+<pre>
 disp(cross({1, 2, 3}, {3, 4, 5}), '')
 -- {-2, 4, -2}
 </pre>
@@ -964,7 +971,8 @@ disp(cross({1, 2, 3}, {3, 4, 5}), '')
 <p>It is provided for special purposes. If no matrix operations are needed/allowed or the structure of a
 matrix is damaged (on purpose), you had better call it.</p>
 <p>See also: <a href=#mathly><code>mathly</code></a>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = mathly{{1, 2}, {3, 4}}
 A[1][2] = {5, 6, 7}
@@ -982,8 +990,7 @@ at a point.</p>
 <p>MathLua doesn't have any plan for symbolic computing. These commands are provided simply for certain convenience. 12-point and 13-point central
 finite difference formulas, generated by <a href=https://github.com/fdformula/FiniteDifferenceFormula.jl target="_blank">Finite Difference Formula
 Toolkit</a>, are used for <code>f'</code> and <code>f''</code>, respectively.
-<pre>require('mathly')
-
+<pre>
 format 'long'
 disp(diff(sin, 1))
 disp(diff1(sin, 1))
@@ -1030,7 +1037,8 @@ plot(f, '@(x) f(x0) + diff(f, x0)*(x - x0)')
 <p>Note: In the returned values of <code>eq, ge, gt, le</code>, and <code>lt</code>, 1 and 0 stand for true and false, respectively.</p>
 
 <p>Each function can take two numbers, two tables of the same structure, or a table and a number. If a table is or can be converted to a MathLua matrix, the resulted table is returned as a MathLua matrix.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 -- two numbers
 div(77, 9)
@@ -1139,7 +1147,8 @@ diagonal; if <code>k = -1</code>, the diagonal right below the main diagonal.<p>
 <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>,
 <a href=#submatrix><code>submatrix</code></a>, <a href=#vertcat><code>vertcat</code></a>,
 <a href=#horzcat><code>..</code> (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}}
 disp(a)
@@ -1202,8 +1211,7 @@ but <code>nil</code>, e.g., ' ', '..', {{}}, true, 0, etc. We may imagine that e
 two entries.</p>
 <p>&#x2713; &nbsp; <code>disp(x, n), display(x, n)</code>: Items in table <code>x</code> are organized in <code>n</code> columns. The
 default value of <code>n</code>, -1, indicates that none-field items are basically printed on a single line.</p>
-<pre>require('mathly')
-
+<pre>
 format 'bank'
 x = (rand(2, 8) - 0.5) * 10
 disp(x)
@@ -1301,7 +1309,7 @@ display(bst)
 <h3>&bull; &nbsp; <a name=dot href=#m><code>dot(a, b)</code></a></h3>
 <P>Return the dot/inner product of <code>a = {a<sub>1</sub>, a<sub>2</sub>, ...}</code>
 and <code>b = {b<sub>1</sub>, b<sub>2</sub>, ...}</code>.</P>
-<pre>require('mathly')
+<pre>
 disp(dot({1, 2, 3}, {3, 4, 5}))
 -- 26
 dot({1, 2}, {3, 4})
@@ -1310,8 +1318,7 @@ dot({1, 2}, {3, 4})
 
 <h3>&bull; &nbsp; <a name=eval href=#m><code>eval(str)</code></a></h3>
 <p>Evaluate the expression in <code>str</code> and return the result.</p>
-<pre>require('mathly')
-
+<pre>
 x = eval('    2 * 3 - 4   ')
 print(x)
 -- 2
@@ -1332,7 +1339,8 @@ disp(x)
 <a href=#fliplr><code>fliplr</code></a>, <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>,
 <a href=#repmat><code>repmat</code></a>, <a href=#submatrix><code>submatrix</code></a>, <a href=#vertcat><code>vertcat</code></a>,
 <a href=#horzcat><code>..</code> (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{52, 67, 82}, {82, 15, 70}, {94, 82, 50}}
 disp(a)
@@ -1361,7 +1369,7 @@ that is a table</em>, it triggers elementwise operations. The first such argumen
 determines the structure of the final result. Other arguments can each be a "scalar" (i.e. atomic element) or a table
 of the "same" structure of <code>X</code>. If an argument is a "scalar", we may imagine that it is virtually a table of
 the same structure of <code>X</code> with the "scalar" as each of its atomic elements.</p>
-<pre>require('mathly')
+<pre>
 clear()
 f = ff('@(x) x*x - 2*x + 1')
 disp(f(1)) -- 0
@@ -1399,8 +1407,7 @@ disp(ff('@(x, y) x .. " & " .. y')({'1', '2', x = '3'}, {'2', '3', x = '5'}))
 
 <p>&#x2713; &nbsp; Functions defined through <code>ff</code> are elementwise.</p>
 <p>&#x2713; &nbsp; Functions defined through <code>function</code> are not elementwise.</p>
-<pre>require('mathly')
-
+<pre>
 clear()
 A = mathly{{1, 2, 3}, {3, 4, 5}, {-1, 2, 0}}
 
@@ -1423,8 +1430,7 @@ g(A) -- it is simply A * A, matrix multiplication
 </pre>
 <p>&#x2713; &nbsp; <code>ff</code> is used to define simple functions. If a complicated function and elementwise operations are needed,
 we use <code>function</code> to define it and call <code><a href=#map>map</a></code>.</p>
-<pre>require('mathly')
-
+<pre>
 function f(x)
   if isodd(x) then
     return x * x
@@ -1443,8 +1449,7 @@ map(f, {6, 8, 1, 3, 16, 3})
 <p>If <code>interval</code> is a single number, say, 1.5, it is set to be the interval, 1.5 &plusmn; 1, i.e., [0.5, 2.5].</p>
 <p>If <code>accuracy</code> is not provided, it defaults to <a href=#eps><code>eps</code></a>.</p>
 <p><code>findroot</code> is a name for <i>Mathematica</i> users. It is an alias for <code>fzero</code>.</p>
-<pre>require('mathly')
-
+<pre>
 print(findroot(sin, 0.3))
 -- 0.0
 
@@ -1458,7 +1463,8 @@ print(fzero('@(x) x^2 -2*x + 1', {-1, 1}, 0.01)) -- accurate to 2 decimal places
 <h3>&bull; &nbsp; <a name=flatten href=#m><code>flatten(x)</code></a></h3>
 <p>Remove the structure of table <code>x</code> and return a table of all atomic elements in <code>x</code> in order.</p>
 <p>If <code>x</code> is a MathLua matrix, it does rowwisely. For columnwise flattening, see <a href=#tt><code>tt</code></a>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 x = {1, 2, {3, 4, {5, 6, {7, 8, {9}}}}}
 y = flatten(x)
@@ -1485,7 +1491,8 @@ display(b, '')
 <p>See also: <a href=#diag><code>diag</code></a>, <a href=#expand><code>expand</code></a>, <a href=#remake><code>remake</code></a>,
 <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>, <a href=#submatrix><code>submatrix</code></a>,
 <a href=#vertcat><code>vertcat</code></a>, <a href=#horzcat><code>..</code> (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{1, 2, 3}, {2, 3, 4}}
 disp(a)
@@ -1506,7 +1513,7 @@ disp(fliplr(a))
 <tr><td><code>'short'</code></td><td>4 decimal places (default).</td></tr>
 <tr><td><code>'long'</code></td><td>15 decimal places</td></tr>
 </tbody></table>
-<pre>require('mathly')
+<pre>
 format 'bank'
 disp(pi)
 
@@ -1520,7 +1527,7 @@ disp(rand(3, 4))
 
 <h3>&bull; &nbsp; <a name=help></a><a href=#m><code>help(word)</code></a></h3>
 <p>Open help on <code>word</code> in a web browser, where <code>word</code> is a string, i.e., the name of a function, a keyword, or so.</p>
-<pre>require('mathly')
+<pre>
 help('file')
 help'linsolve'
 help 'while'
@@ -1529,7 +1536,7 @@ help 're' -- 'regex'
 
 <h3>&bull; &nbsp; <a name=gcd href=#m><code>gcd(x, y)</code></a></h3>
 <p>Return the greatest common divisor of <code>x</code> and <code>y</code> which can be nonnegative integers of tables of nonnegative integers with the same structure.</p>
-<pre>require('mathly')
+<pre>
 gcd(126, 12)
 disp(gcd({126, 35}, {12, 5}))
 disp(gcd({126, {35, 12}}, {12, {5, 36}}))
@@ -1537,8 +1544,7 @@ disp(gcd({126, {35, 12}}, {12, {5, 36}}))
 
 <h3>&bull; &nbsp; <a name=hasindex href=#m><code>hasindex(tbl, idx)</code></a></h3>
 <p>Check if table <code>tbl</code> contains index <code>idx</code>.</p>
-<pre>require('mathly')
-
+<pre>
 opt = {layout={width=900, height=400, grid={rows=2, columns=2}, title='Example'}}
 print(hasindex(opt, 'grid'))
 -- true
@@ -1555,7 +1561,8 @@ print(hasindex(opt, 'color'))
 <a href=#expand><code>expand</code></a>, <a href=#flipud><code>flipud</code></a>, <a href=#fliplr><code>fliplr</code></a>,
 <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>,
 <a href=#submatrix><code>submatrix</code></a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = mathly{{1, 2}, {3, 4}}
 disp(A)
@@ -1585,8 +1592,7 @@ disp(A .. cc(b)) -- augmented coefficient matrix for Ax = b
 <h3>&bull; &nbsp; <a href=#m name=input><code>input(prompt, s)</code></a></h3>
 <p>Take user's input from keyboard and return a string if <code>s = 's'</code>; otherwise, evaluate the input expression and return the result.</p>
 <p><code>prompt</code> is the text displayed to user. <code>s</code> defaults to <code>nil</code>.</p>
-<pre>require('mathly')
-
+<pre>
 x = input('Please enter a number: ')
 print(x * 10)
 
@@ -1613,8 +1619,7 @@ a predetermined constant defined in mathly.lua, and Gauss quadrature method is a
 the better approximation can be obtained. Please be advised that the accuracy of an approximation depends
 on the integrand, too; in addition, a small value of the parameter requires more computing time, and round-off
 errors can be an issue.</p>
-<pre>require('mathly')
-
+<pre>
 format 'long'
 disp(integral('@(theta) 0.5 * cos(2*theta)^2', -pi/4, pi/4))
 -- 0.3926990816987 (exact: pi/8 = 0.39269908169872)
@@ -1642,8 +1647,7 @@ defines the order of integration. By rearranging the order of these arguments, w
 over all x and y-simple regions.
 <p>&#x2713; &nbsp;Especially, with polar coordinates, the integrand will be like <code>f(θ,r)</code> due to
 <code>∫∫f(θ,r)drdθ</code>.</p>
-<pre>require('mathly')
-
+<pre>
 format 'long'
 -- ∫∫f(x,y)dydx:
 disp(integral2('@(x, y) x + y', {0, 1}, {0, 1}))
@@ -1675,8 +1679,7 @@ defines the order of integration. By rearranging the order of these arguments, w
 all x, y, and z-simple solids.</p>
 <p>&#x2713; &nbsp;Especially, with spherical coordinates, the integrand will be like <code>f(θ,φ,ρ)</code> due to
 <code>∫∫∫f(θ,φ,ρ)dρdφdθ</code>.</p>
-<pre>require('mathly')
-
+<pre>
 format 'long'
 -- ∫∫∫f(x,y,z)dzdydx
 disp(integral3('@(x, y, z) 2*(x + y + z)', {'@(x, y) x - y', '@(x, y) x + y'}, {'@(x) x', '@(x) 2 * x'}, {0, 1}))
@@ -1695,7 +1698,8 @@ disp(integral3('@(theta, phi, rho) rho^2 * sin(phi)', {0, '@(theta, phi) cos(phi
 
 <h3>&bull; &nbsp; <a name=inv href=#m><code>inv(A)</code></a></h3>
 <p>Return the inverse of square MathLua matrix <code>A</code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 I = eye(3)
 A = mathly{{1, 2, 3}, {3, 4, 5}, {-1, 2, 0}}
@@ -1710,8 +1714,7 @@ inv{{1, 2, 3}, {3, 4, 5}, {-1, 2, 0}} * {2, 0, 1}
 
 <h3>&bull; &nbsp; <a name=ismember href=#m><code>ismember(x, table)</code></a></h3>
 <p>Check if <code>x</code> is a member of <code>table</code>.</p>
-<pre>require('mathly')
-
+<pre>
 x = {1, 2, 3, {4, 5, {6}}}
 print(ismember(3, x))
 -- true
@@ -1732,7 +1735,8 @@ print(ismember(4, x))
 <li><code>'UT'</code>: <code>A</code> is upper triangular</li>
 </ol>
 <p>If <code>A</code> is neither upper nor lower triangular, <a href=#rref><code>rref(A, b)</code></a> is called.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 format 'short'
 linsolve({{58, 18, 88}, {68, 30, 71}, {14, 75, 49}}, {89, 6, 4})
@@ -1759,7 +1763,7 @@ disp(x)
 <h3>&bull; &nbsp; <a name=linspace href=#m><code>linspace(x, y, n)</code></a></h3>
 <p>Return a table of <code>n</code> evenly spaced numbers starting at <code>x</code> and ending at <code>y</code>.</p>
 <p>See also: <a href=#range><code>range</code></a> (or <a href=#seq><code>seq</code></a>), <a href=#table1><code>table1</code></a>.</p>
-<pre>require('mathly')
+<pre>
 clear()
 x = linspace(0, 2*pi, 500)
 y = x * cos(x^2)
@@ -1771,8 +1775,7 @@ plot(x, y, '-r')
 If <code>printq = true</code> (default), it prints the list in Lua REPL.</p>
 <p>Characters ? and * are allowed in a file name, where ? matches any single character, and * zero or more consecutive characters.</p>
 <p>See also: <a href=#isdir><code>isdir, isfile</code></a>; <a href=examples/explore-file-system.lua target="_blank">framework for processing files and folders/subfolders</a>.</p>
-<pre>require('mathly')
-
+<pre>
 x = dir('*.lua') -- a list of all Lua code files in current folder
 disp(x)
 
@@ -1791,7 +1794,8 @@ disp(subfolders)
 
 <h3>&bull; &nbsp; <a name=lu href=#m><code>lu(A)</code></a></h3>
 <p>Return <code>L</code> and <code>U</code> of LU factorization <code>A = LU</code>, where <code>L</code> and <code>U</code> are lower and upper triangular matrices, respectively.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 format 'short'
 A = mathly{{1, 2, 3}, {2, 3, 4}, {-1, 0, 2}}
@@ -1816,7 +1820,8 @@ disp(L * U - A)
 to right, <code>X</code>, determines the structure of the final result. If an argument, say, <code>tbl1</code>, is not a table, it is treated as a table of the same
 structure of <code>X</code> with each atomic entry being <code>tbl1</code>.</p>
 <p>See also: <a href=#ff>ff</a>, <a href=#easyf>Shortcut for defining an anonymous function.</a></p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = range(1, 10) -- seq(1, 10) or seq(10)
 -- {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
@@ -1876,8 +1881,7 @@ disp(map('@(x, y) 2 * x * y + 1', {1, {2, {3, {4}}}}, 10)) -- 10 is treated as {
 <h3>&bull; &nbsp; <a name=map1 href=#m><code>map1(f, tbl1, tbl2, ...)</code></a></h3>
 <p>Apply function <code>f</code> to each group of corresponding elements in tables, <code>tbl1, tbl2, ...</code>. It is non-recursive and good for processing tables of same-type elements, atomic or non-atomic.</p>
 <p>See also: <a href=#easyf>Shortcut for defining an anonymous function.</a></p>
-<pre>require('mathly')
-
+<pre>
 x = randi({0, 10}, 1, 10)
 y = randi({0, 10}, 1, 10)
 z = randi({0, 10}, 1, 10)
@@ -1916,7 +1920,8 @@ and 2) a table of elements of <code>tbl</code> with those elements replaced by 0
 <p>If <code>f</code> is a table/matrix, return 1) a table of elements of <code>tbl</code> (row wise) that correspond to nonzero
 elements of <code>f</code> and 2) <code>tbl</code> with entries replaced with corresponding zero elements of <code>f</code>.</p>
 <p>See also: <a href=#easyf>Shortcut for defining an anonymous function.</a></p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 #match(seq(1000), '@(x) x % 5 == 0 or x % 6 == 0')
 -- 333 -- the number of positive integers not exceeding 1000 and divisible by either 5 or 6
@@ -1990,7 +1995,8 @@ starts Lua interpreter with arguments: <code>-i -e 'mlua = require("mathly"); ma
 <tr><td><code>mathly(A, m, n)</code></td><td>Create a <code>mxn</code> MathLua matrix using elements of table/matrix <code>A</code> columnwisely; if <code>A</code> can't provide enough numbers, 0 is used; if <code>n</code> is not provided, it is so determined that least number of 0's are used.</td></tr>
 </tbody></table>
 <p>See also: <a href=#demathly><code>demathlua, demathly</code></a>; <a href=#ones><code>ones, rand, randi, randn, zeros</code></a>; <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>; <a href=#repmat><code>repmat</code></a>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = mathly(3, 4)
 disp(A)
@@ -2024,7 +2030,8 @@ mathly(a, 3, 4)
 <h3>&bull; &nbsp; <a name=max></a><a name=min href=#m><code>max(x)</code>, <code>min(x))</code></a></h3>
 <p>If <code>x</code> is an array or row/column vector, return the largest/smallest of all elements in it; if it is a matrix, return a table consisting of the largest/smallest of each column of <code>x</code>.</p>
 <table><tbody>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 x = {1, -10, 2, 31, 4, 7}
 print(min(x), max(x))
@@ -2049,7 +2056,8 @@ sum(max(a))
 <li>If <code>x</code> is a <code>mxn</code> matrix, return a row vector of which the <code>i</code>-th element is the mean value of
 the <code>i</code>-th column of <code>x</code>.</p></li>
 </ol>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 disp(mean({1,2,3}))
 -- 2.0
@@ -2070,7 +2078,8 @@ print(mean({'abc', 'de'})) --> strcat first: 'abcde' --> mean('abcde')
 <p>This is a general tool. It merges two tables, <code>t1</code> and <code>t2</code>, of any structure into <code>t1</code>.</p>
 <p>If <code>t1</code> and <code>t2</code> are flatten tables, it functions like finding the union of two sets.</p>
 <p>&#x2713; &nbsp; If two same "named" items are not both tables, the one in the second table overwrites the one in the first table.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 -- 1) no argument is a table
 disp(merge(1, 1))
@@ -2113,8 +2122,7 @@ demathly(A)
 
 <h3>&bull; &nbsp; <a name=namedargs href=#m><code>namedargs(data, opts)</code></a></h3>
 <p>It provides support for named arguments. If you want your function to accept named arguments, it helps.</p>
-<pre>require('mathly')
-
+<pre>
 function f(x, y, z)
   local args = namedargs({x, y, z}, {'x', 'y', 'z'}) -- these two lines are the usage of namedargs[...]
   x, y, z = args[1], args[2], args[3]                -- table.unpack(args) doesn't work well
@@ -2139,8 +2147,7 @@ f({z = 100})    -- same as f(nil, nil, 100)
 <h3>&bull; &nbsp; <a name=npk></a><a name=nck></a><a name=nchoosek href=#m><code>nchoosek(n, k, permq), nck(n, k), npk(n, k)</code></a></h3>
 <p>Return the number of combinations, if <code>permq</code> is <code>nil</code> (not provided), or otherwise permutations of <code>n</code> items taken <code>k</code> at a time.</p>
 <p><code>nck(n, k)</code> and <code>npk(n, k)</code> return the number of combinations and permutations of <code>n</code> items taken <code>k</code> at a time, respectively.</p>
-<pre>require('mathly')
-
+<pre>
 n, k = 20, 7
 nck(n, k) -- or: nchoosek(n, k)
 nck(n, n - k)
@@ -2150,8 +2157,7 @@ npk(n, k) -- or: nchoosek(n, k, true)
 <h3>&bull; &nbsp; <a name=norm href=#m><code>norm(x)</code></a></h3>
 <p>Return the Euclidean/Frobenius norm of a vector/matrix.</p>
 <p>Note: With MATLAB, if <code>x</code> is a mxn matrix with <code>m, n ≥ 2</code>, call <code>norm(x, "fro")</code>.</p>
-<pre>require('mathly')
-
+<pre>
 norm{1, 2, 3, 4, 5}
 
 A = randi({-100, 100}, 7)
@@ -2174,8 +2180,6 @@ norm({1, 2, {3, {4, 5}}, 6}) -- flattened first; same as norm({1, 2, 3, 4, 5, 6}
 <tr><td> </td><td> </td><td width=10> </td><td><u>Note</u>: Each function returns a table rather than a MathLua column vector if <code>m = 1</code>.</td></tr>
 </tbody></table>
 <pre>
-require('mathly')
-
 A = ones(2) -- or ones(2, 2)
 disp(A)
 -- 1 1
@@ -2233,7 +2237,7 @@ randi() -- or randi({1, 100})
 <h3>&bull; &nbsp; <a name=powermod href=#m><code>powermod(b, n, m)</code></a></h3>
 <p>Return the modular exponentiation <code>b<sup>n</sup> mod m</code>, i.e., the remainder of <code>b<sup>n</sup></code> divided by <code>m</code>.</p>
 <p>Note: <code>b, n</code>, and <code>m</code> are nonnegative integers with <code>m &gt; 0</code>.</p>
-<pre>require('mathly')
+<pre>
 powermod(211, 410, 19) -- 6
 </pre></code>
 
@@ -2251,7 +2255,8 @@ powermod(211, 410, 19) -- 6
 <li>If <code>A</code> is a <code>mxn</code> matrix, return a row vector of which the <code>i</code>-th element is the product/sum of
 the <code>i</code>-th column of <code>A</code>.</p></li>
 </ol>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = {1, 2, 3}
 print(sum(a))
@@ -2278,7 +2283,7 @@ disp(prod(a))
 <p>Its existence is first for implementing complicated logic in the <a href=#easyf>shortcut for defining an anonymous function</a>.</p>
 <p>Note: <code>x = qq(c, expr1, expr2)</code> might be a worse choice than <code>if c then x = expr1 else x = expr2 end</code> when the evaluation of <code>expr1</code>
 and/or <code>expr2</code> is time-consuming because both <code>expr1</code> and <code>expr2</code> must be evaluated before passed to <code>qq(...)</code>.</p>
-<pre>require('mathly')
+<pre>
 x = 10
 -- the following two statements are equivalent.
 if isodd(x) then
@@ -2294,7 +2299,8 @@ y = qq(isodd(x), 'odd', 'even')
 <p>Return <code>Q</code> and <code>R</code> of QR factorization <code>A = QR</code>, where <code>A</code> is a <code>mxn</code> matrix, <code>Q</code> is a <code>mxn</code> matrix with orthonormal
 column vectors, and <code>R</code> is an invertible upper triangular <code>nxn</code> matrix.</p>
 <p>&#x2713; &nbsp; MathLua applies the Gram-Schmidt process and requires that <code>m &ge; n</code>.
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = mathly{{1, 2, 3}, {2, 3, 4}, {-1, 0, 2}}
 Q, R = qr(A)
@@ -2315,8 +2321,7 @@ disp(Q * R - A)
 <h3>&bull; &nbsp; <a name=seq></a><a name=range href=#m><code>range(x, y, s), seq(x, y, s)</code></a></h3>
 <p>They are the same and return a sequence of numbers starting at <code>x</code>, on <code>[x, y]</code>, and incrementing by <code>s</code> (<code>1</code> by default if <code>x</code> &lt; <code>y</code>; <code>-1</code>, otherwise).</p>
 <p>See also: <a href=#linspace><code>linspace</code></a>, <a href=#table1><code>table1</code></a>.</p>
-<pre>require('mathly')
-
+<pre>
 x = range(1, 10) -- or range(10), seq(10)
 disp(x)
 -- 1   2   3   4   5   6   7   8   9  10
@@ -2346,8 +2351,7 @@ diagonal entries <code>k<sub>i</sub></code> rows above (<code>k<sub>i</sub> > 0<
 <a href=#fliplr><code>fliplr</code></a>, <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>,
 <a href=#submatrix><code>submatrix</code></a>, <a href=#vertcat><code>vertcat</code></a>, <a href=#horzcat><code>..</code>
 (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>require('mathly')
-
+<pre>
 A = reshape(seq(1, 25), 5, 5)
 disp(A)
 -- 1  6 11 16 21
@@ -2388,7 +2392,8 @@ remake(randi({-100, 100}, 6), 'LT') -- generate randomly a lower triangular matr
 <a href=#fliplr><code>fliplr</code></a>, <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>,
 <a href=#submatrix><code>submatrix</code></a>, <a href=#vertcat><code>vertcat</code></a>, <a href=#horzcat><code>..</code>
 (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{1, 2, 3}, {2, 3, 4}}
 disp(a)
@@ -2415,7 +2420,8 @@ disp(repmat(5, 2, 3)) -- same as mathly(2, 3, 5)
 <a href=#fliplr><code>fliplr</code></a>, <a href=#remake><code>remake</code></a>, <a href=#repmat><code>repmat</code></a>,
 <a href=#submatrix><code>submatrix</code></a>, <a href=#vertcat><code>vertcat</code></a>, <a href=#horzcat><code>..</code>
 (or <code>horzcat</code>)</a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 reshape({1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 3) -- return a 3x4 MathLua matrix, where 4 is automatically determined
 -- 1  4  7  10
@@ -2445,8 +2451,7 @@ disp(c)
 <h3>&bull; &nbsp; <a name=reverse href=#m><code>reverse(tbl)</code></a></h3>
 <p>Return a table with order of elements in table <code>tbl</code> reversed.</p>
 <p>&#x2713; &nbsp; If <code>tbl</code> is a matrix, it is flattened columnwisely first to a table and then reversed.</p>
-<pre>require('mathly')
-
+<pre>
 a = seq(10)
 disp(a)
 -- 1   2   3   4   5   6   7   8   9  10
@@ -2456,7 +2461,8 @@ disp(reverse(a)) -- or tt(a, {-1, 1})
 
 <h3>&bull; &nbsp; <a name=round href=#m><code>round(x, n)</code></a></h3>
 <p>Round <code>x</code> to <code>n</code> decimal places (default: 0).</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly({{117.37826, 696.56562}, {-594.53232, 636.11108}})
 round(a)
@@ -2477,7 +2483,8 @@ round(pi, 4)
 <p>Return the reduced row-echelon form of a MathLua matrix <code>A</code>.</p>
 <p>To solve <code>Ax = b</code>, call <code>rref(A, b)</code> which returns the reduced row-echelon form of <code>A</code> and the solution.</p>
 <p>See also: <a href=#linsolve><code>linsolve</code></a></p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 a = mathly{{1, 2, 3}, {2, 3, 4}, {3, 4, 5}, {4, 5, 6}}
 disp(a)
@@ -2518,8 +2525,7 @@ disp((b^T)[3]) -- solution for Ax = b<sub>3</sub>
 scripts. Note: Data like <code>x = {1, true, 'abc', c = {2, {3}, d = 'bcd'}}</code> are undefined in MATLAB.</p>
 <p>&#x2713; &nbsp; <b>If no path is specified, the data file will be saved in the present working directory.</b></p>
 <p>&#x2713; &nbsp; The most recent call of <a href=#disp><code>display(...)</code></a> and <a href=#format><code>format(...)</code></a> determines the output format in the saved Lua data file.</p>
-<pre>require('mathly')
-
+<pre>
 a = rand(5, 12)
 format 'long'
 disp(a)
@@ -2549,8 +2555,7 @@ print(c) -- nil
 <h3>&bull; &nbsp; <a name=sleep href=#m><code>sleep(n)</code></a></h3>
 <p>Pause program execution for <code>n</code> seconds. Note: It consumes CPU cycles unnecessarily and is not recommended for long pauses.</p>
 <p>See also: <a href=img/anim.html#sleep>Example</a></p>
-<pre>require('mathly')
-
+<pre>
 plot(sin)
 sleep(0.5)
 plot(cos)
@@ -2568,8 +2573,7 @@ commands. This shall work with Firefox, Pale Moon, etc., by default.</p>
 <p>Provided for convenience, it is almost exactly the same as <a href="manual.html#pdf-table.sort"><code>table.sort(tbl, compf)</code></a>.</p>
 <p>For <code>table.sort(tbl)</code>, <code>tbl</code> must be a variable rather than a specific table. Otherwise, say, <code>table.sort({2, 0, 2, 4})</code> does nothing.</p>
 <p>&#x2713; &nbsp; <code>tbl</code> is changed if it is a variable.</p>
-<pre>require('mathly')
-
+<pre>
 a = seq(10)
 disp(a)
 -- 1   2   3   4   5   6   7   8   9  10
@@ -2589,7 +2593,8 @@ disp(sort({2, 0, 2, 4}))
 the <code>i</code>-th column of <code>x</code>.</p></li>
 </ol>
 <p>If <code>opt = 0</code> (default), calculate for a population; otherwise, calculate for a sample.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 disp(std({1,2,3}))
 -- 1.0
@@ -2611,8 +2616,7 @@ disp(var(A, 1))
 <h3>&bull; &nbsp; <a name=strcat href=#m><code>strcat(...)</code></a></h3>
 <p>Concatenate strings and return the resulted string.</p>
 <p>See also: <a href=#tblcat><code>tblcat</code></a></p>
-<pre>require('mathly')
-
+<pre>
 print(strcat('Good', ' ', 'morning', '!'))
 -- Good morning!
 display(strcat({'1', '0', '0','1'}))
@@ -2626,8 +2630,7 @@ print(strcat(34,'Hello, ', {'the ', 'world', '!'}, 34)) -- 34? ascii code for "
 
 <h3>&bull; &nbsp; <a name=subtable href=#m><code>subtable(A, irange, B, irange1)</code></a></h3>
 <p>It is an alias of <a href=#copy>copy</a> when <code>A</code> is a table but not a mxn matrix.</p>
-<pre>require('mathly')
-
+<pre>
 x = seq(50); -- {1, 2, 3, .., 50}
 subtable(x, {1, -1, 2}) -- {1, 3, 5, .., 49} -- -1? #x, length(x)
 subtable(x, {-1, 1, -2}) -- {50, 48, 46, ..., 2}
@@ -2651,7 +2654,7 @@ which were implemented first.</p>
 <p>To see how multiple controls work, use <code>printcode = true</code> to print the dynamically generated Lua code
 for input passed to the function, and explore the code.</p>
 <p>See also: <a href=img/anim.html#animate><code>animate</code></a>; <a href=#linspace><code>linspace</code></a>, <a href=#range><code>range</code></a> (or <a href=#seq><code>seq</code></a>).</p>
-<pre>require('mathly')
+<pre>
 x = table1(5, {i = {1, 10}}); disp(x)
 -- {5, 5, 5, 5, 5, 5, 5, 5, 5, 5}
 
@@ -2676,8 +2679,7 @@ specified, controls will be automatically recognized from <code>expr</code> if <
 is a string, otherwise from <code>opts</code>. The order of recognized controls is
 the order in which they appear in <code>expr</code> if <code>expr</code> is a string. It is good
 to specify <code>opts.controls</code> if multiple controls are used.</p>
-<pre>require('mathly')
-
+<pre>
 format 'short'
 x = table1('m / (n + 1)', { n = {1, 4}, m = {1, 3}}); disp(x) -- same as: controls = "mn"
 -- {{0.5000, 0.3333, 0.2500, 0.2000}, {1.0000, 0.6667, 0.5000, 0.4000}, {1.5000, 1.0000, 0.7500, 0.6000}}
@@ -2720,8 +2722,7 @@ sum(tt(x) * x)
 
 <p>&#x2713; &nbsp; When <code>expr</code> is a string starting with '!', if <code>opts.controls</code> is specified, each specified control in <code>expr</code>
 will be replaced with its instantaneous value; otherwise, no evaluation will occur.</p>
-<pre>require('mathly')
-
+<pre>
 x = table1('!i + j', {i = {1, 5}}); disp(x) -- no evaluation at all
 -- {"i + j", "i + j", "i + j", "i + j", "i + j"}
 
@@ -2746,7 +2747,8 @@ plot({xrange = {-6, 6}}, table.unpack(flatten(fs)))
 <h3>&bull; &nbsp; <a name=tblcat href=#m><code>tblcat(t<sub>1</sub>, t<sub>2</sub>, ...)</code></code></a></h3>
 <p>Flatten and concatenate tables <code>t<sub>1</sub></code>, <code>t<sub>2</sub></code>, ... and return the resulted table. The tables here may just be numbers, boolean values, or strings.</p>
 <p>See also: <a href=#strcat><code>strcat</code></a></p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 x = {1, 2}
 y = {3, 4, {5}}
@@ -2767,8 +2769,6 @@ disp(tblcat(1, {c = 2, a = {3, 4}}, true, {ab = {5, 6, 'OK'}, aa = 7}))
 <tr><td><code>toc()</code></td><td>Print or return elapsed time on a wall-clock timer. Note: The measurement on Linux can't be in milliseconds.</td></tr>
 </tbody></table>
 <pre>
-require('mathly')
-
 tic() -- start recording the time
 for i = 1, 1000000 do
   x = cos(i) * sin(i)
@@ -2779,15 +2779,14 @@ printf("The loop took %.2f seconds.", x)
 
 <h3>&bull; &nbsp; <a name=unique href=#m><code>unique(tbl)</code></a></h3>
 <p>Return the same data as in table <code>tbl</code> but with no repetitions. Data is sorted.</p>
-<pre>mathly = require('mathly')
+<pre>
 disp(unique({4,5,2,1,-2,2,4,2,7,6,19}), '')
 -- {-2, 1, 2, 4, 5, 6, 7, 19}
 </pre>
 
 <h3>&bull; &nbsp; <a name=vectorangle href=#m><code>vectorangle(a, b)</code></a></h3>
 <p>Return the angle in radians between two vectors.</p>
-<pre>require('mathly')
-
+<pre>
 vectorangle({1, 3}, {-3, 1})
 -- 1.5707963267948966 (90.0 degree)
 
@@ -2805,7 +2804,8 @@ vectorangle({1, 0, 1}, {0, 1, 1})
 <a href=#expand><code>expand</code></a>, <a href=#flipud><code>flipud</code></a>, <a href=#fliplr><code>fliplr</code></a>,
 <a href=#remake><code>remake</code></a>, <a href=#reshape><code>reshape</code></a>, <a href=#repmat><code>repmat</code></a>,
 <a href=#submatrix><code>submatrix</code></a>; <code><a href=#match>match</a></code>.</p>
-<pre>mathly = require('mathly')
+<pre>
+mathly = require('mathly')
 
 A = rr{1, 2, 3}
 disp(A, '')
@@ -2840,8 +2840,7 @@ sort,</code> etc. The function, <a href=#ff><code>ff(str)</code></a>, is called 
 anonymous function in a string to a Lua function.</p>
 <p>Note: @(...) requires at least one argument.</p>
 <p>&#x2713; &nbsp; See <a href=#ff><code>ff</code></a>.</p>
-<pre>require('mathly')
-
+<pre>
 clear()
 disp(all({1, 2, 3, {4, {5}}}, '@(x) x > 0'))      -- 1
 disp(any({1, 2, 3, {4, {5}}}, '@(x) x % 3 == 0')) -- 1
@@ -2870,8 +2869,7 @@ disp(x * 5 - 10)
 </pre>
 
 <p>The shortcut for defining a function here might not work if <code>local</code> objects are accessed. For example,</p>
-<pre>require('mathly')
-
+<pre>
 clear()
 axissquare()
 do
@@ -2881,7 +2879,7 @@ end
 </pre>
 <p>Here, <code>function(t) return cos(a*t) end</code> can't be replaced with <code>'@(t) cos(a*t)'</code> because <code>a</code>
 is supposed to be a <code>global</code> variable, which is why the following code works.
-<pre>require('mathly')
+<pre>
 clear()
 axissquare()
 a = 5
@@ -2905,8 +2903,7 @@ plot(polarcurve('@(t) cos(a*t)', {0, 2*pi}))
 <p>The basic rule is that <b>unnamed arguments go first and are in specific order, and all named arguments
 must be put in a single list</b>. In the list, each item is named, and the order of items doesn't matter.</p>
 <p>See also: <a href=#namedargs><code>function namedargs(data, opts)</code></a>.</p>
-<pre>require('mathly')
-
+<pre>
 -- the following commands generate each the same graphics object
 vectorfield2d('@(x, y) {-y, x}', {-5, 5}, nil, 3)             -- unnamed arguments
 
@@ -2920,7 +2917,7 @@ vectorfield2d{scale=3, xrange={-5, 5}, f='@(x, y) {-y, x}'}
 </pre>
 <p>Note: Since <a href=img/plot.html><code>plot</code></a> is so basic and general a tool, it is designed to treat arguments differently.
 It can take two or more "named" arguments which can occur before an unnamed argument. For instance,</p>
-<pre>require('mathly')
+<pre>
 clear()
 plot({layout={width=600, height=400}}, sin, {xrange={0, 2*pi}})
 </pre>
