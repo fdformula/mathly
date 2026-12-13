@@ -33,12 +33,12 @@ a string, such as <code>'2*X - a * Y + k'</code>. They are global variables acce
 
 <li>While a control is a single letter, its label can be a word or so, defined like in <code>m = {0, 3, 1, label = 'Option'}</code>, where <code>m</code> is a control.<br><br></li>
 
-<li>Each control is a global variable accessible to JavaScript code. In addition, the global variable <code>mthlyTraces</code>, an array of traces to be shown on the graph, and the global constants
-like <code>mthlyxMin, mthlyxMax, mthlyxStep, mthlyyMin, mthlyyMax, mthlytMin, mthlytMax, mthlytStep, mthly&lt;c&gt;Min</code>, <code>mthly&lt;c&gt;Max</code>, and <code>mthly&lt;c&gt;Step</code>,
-the lowest and largest values and the step size of <code>x, y, t</code> and each slider control <code>&lt;c&gt;</code>, respectively, on the graph, are all accessible to JavaScript code. Note: <code>mthlyyStep</code>
+<li>Each control is a global variable accessible to JavaScript code. In addition, the global variable <code>mluaTraces</code>, an array of traces to be shown on the graph, and the global constants
+like <code>mluaxMin, mluaxMax, mluaxStep, mluayMin, mluayMax, mluatMin, mluatMax, mluatStep, mlua&lt;c&gt;Min</code>, <code>mlua&lt;c&gt;Max</code>, and <code>mlua&lt;c&gt;Step</code>,
+the lowest and largest values and the step size of <code>x, y, t</code> and each slider control <code>&lt;c&gt;</code>, respectively, on the graph, are all accessible to JavaScript code. Note: <code>mluayStep</code>
 is not defined.<p></p>
-Users may use the following predefined global variables in JavaScript code for their own needs, including improving the performance of JavaScript code. They are <code>mthlyGlobal</code> and <code>mthlyGlobal1 ~ mthlyGlobal6</code>,
-each initialized to <code>[]</code>, i.e., say, <code>mthlyGlobal3.length == 0</code>. See <a href=../examples/animate-taylor-series_sine.lua target="_blank">animate-taylor-series_sine.lua</a>.<br><br></li>
+Users may use the following predefined global variables in JavaScript code for their own needs, including improving the performance of JavaScript code. They are <code>mluaGlobal</code> and <code>mluaGlobal1 ~ mluaGlobal6</code>,
+each initialized to <code>[]</code>, i.e., say, <code>mluaGlobal3.length == 0</code>. See <a href=../examples/animate-taylor-series_sine.lua target="_blank">animate-taylor-series_sine.lua</a>.<br><br></li>
 <li>All controls can be specified in <code>opts.controls</code> like <code>'ahk'</code>, <code>'a, h, k'</code>, <code>'a h, k'</code>, etc. If the field, <code>controls</code>, is not specified,
 they will be recognized automatically from the string expression of <code>y = f(x)</code> or parametric equations in <code>fstr</code> in the order they occur.<br><br></li>
 
