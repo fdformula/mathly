@@ -18,13 +18,13 @@ jscode = [[
       a = midpt; fa = fmidpt;
       if (m == 2) {
         counta = counta + 1; countb = 0;
-        if (counta == 3) { fb = fb/2; counta = r; } // reset counta to r (0/1/2)
+        if (counta == 3) { fb = fb/2; counta = r - 1; } // reset counta to r (0/1/2)
       }
     } else {
       b = midpt; fb = fmidpt;
       if (m == 2) {
         counta = 0; countb = countb + 1;
-        if (countb == 3) { fa = fa/2; countb = r; } // reset countb to r (0/1/2)
+        if (countb == 3) { fa = fa/2; countb = r - 1; } // reset countb to r (0/1/2)
       }
     }
     midpts.push(midpt);
@@ -33,13 +33,13 @@ jscode = [[
   }
   a = A; b = B;
 
-  function displaytext() { return '<b>' + ((m == 1)? 'Original ' : 'Modified') +' method</b>: Interval [' + ab[I-1][0] + ', ' + ab[I-1][1] + '], <em>x</em>-intercept = ' + midpts[I-1]; }
+  function displaytext() { return 'Interval [' + ab[I-1][0] + ', ' + ab[I-1][1] + '], <em>x</em>-intercept = ' + midpts[I-1]; }
 ]]
 
 fstr = {'@(t) t', '@(t) f(ab[I-1][0]) + (f(ab[I-1][1]) - f(ab[I-1][0])) / (ab[I-1][1] - ab[I-1][0]) * (t - ab[I-1][0])'}
 opts = {
   I = {1, 67, 1, label = 'Iterations'},
-  m = {1, 2, 1, label = 'Method', default = 2}, r = {0, 2, 1, label = 'Reset count to'},
+  m = {listbox = {"Original", "Modified"}, label = 'Method', default = 2}, r = {listbox = {"0", "1", "2"}, label = 'Reset count to'},
   xrange = {-3.1, 2.1}, yrange = {-22, 8},
   layout = {
     width = 640, height = 640, square = false,
