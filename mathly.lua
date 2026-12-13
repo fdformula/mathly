@@ -2885,15 +2885,15 @@ local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = 
 			if obj.line then
 				trace = fmt("{ x: [%s, %s], y: [%s, %s], mode: 'lines', line: { color: '%s', width: %d %s } }",
 										toJS(obj.x[1]), toJS(obj.x[2]), toJS(obj.y[1]), toJS(obj.y[2]), color, obj.width or 3, style)
-				file:write(fmt("	%smthlyTraces.push(%s);\n", head, trace))
+				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
 			elseif obj.point then
 				trace = fmt("{ x: [%s], y: [%s], mode: 'markers', marker: { color: '%s', size: %f %s } }",
 										toJS(obj.x), toJS(obj.y), color, obj.size or 8, style)
-				file:write(fmt("	%smthlyTraces.push(%s);\n", head, trace))
+				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
 			elseif obj.text ~= nil then
 				trace = fmt("{ x: [%s], y: [%s], text: '%s', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: '%s', size: %f %s } }",
 										toJS(obj.x), toJS(obj.y), obj.text, color, obj.size or 10, style)
-				file:write(fmt("	%smthlyTraces.push(%s);\n", head, trace))
+				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
 			elseif obj.parametriceqs then
 				local tr1, res, localtrq = obj.t, 500, true
 				if tr1 == nil then
@@ -2913,7 +2913,7 @@ local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = 
 				end
 				trace = fmt("{ x: t.map(t => %s), y: t.map(t => %s), mode: 'lines', line: { simplify: false, color: '%s', width: %f %s }%s }",
 										obj.x, obj.y, color, obj.width or 3, style, _anmt_fill(obj.fill))
-				file:write(fmt("		%smthlyTraces.push(%s);\n	}\n", head, trace))
+				file:write(fmt("		%smluaTraces.push(%s);\n	}\n", head, trace))
 			end
 		end
 	end
@@ -2933,7 +2933,7 @@ local function _amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enh
 		if opts.width ~= nil then s = s .. ", width: " .. opts.width end
 		if opts.style ~= nil then s = s .. ", " .. opts.style end
 		s = s .. " }" .. _anmt_fill(opts.fill) .. " }"
-		file:write(fmt("	mthlyTraces.push(%s);\n", s))
+		file:write(fmt("	mluaTraces.push(%s);\n", s))
 	end
 	if type(enhancements) == 'table' then
 		_amnt_write_subtraces(enhancements, tr, file, resolution)
@@ -2997,17 +2997,16 @@ input:focus {outline: none;}
 		end
 	end
 	file:write(fmt(s, plotly_engine, w, h, 50 + 30 * qq(#cs > 1, #cs - 2, 0), w))
-	local top = 60 -- sliders
-	local shift = 0
+	local top, shift = 60, 0
 	if #cs > 0 then shift = max(map(function(x) return #x end, _anmt_cs_labels)) end
 	shift = 8 * shift
 	for i = 1, #cs do
 		s = ''
 		if opts[cs[i]] and opts[cs[i]].checkbox then
-			file:write('<label style="top:' .. tostring(top) .. 'px;"><input type="checkbox" id="mluaCtrl' .. cs[i] .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[cs[i]].label or '') .. '</label>\n')
+			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mluaCtrl' .. cs[i] .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[cs[i]].label or '') .. ':</label>\n')
 		elseif opts[cs[i]] and opts[cs[i]].listbox then
-			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. tostring(top) .. 'px;">' .. (opts[cs[i]].label or '') .. ':</label>\n')
-			file:write('<select id=mluaCtrl' .. cs[i] .. ' size=' .. (opts[cs[i]].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. tostring(top) .. 'px;"' .. '>\n')
+			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. top .. 'px;">' .. (opts[cs[i]].label or '') .. ':</label>\n')
+			file:write('<select id=mluaCtrl' .. cs[i] .. ' size=' .. (opts[cs[i]].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
 			local default = opts[cs[i]].default or 1
 			for j = 1, #(opts[cs[i]].listbox) do
 				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[cs[i]].listbox[j] .. '</option>\n')
@@ -3021,14 +3020,14 @@ input:focus {outline: none;}
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
-<button id='mthlyPlayButtn' type="button" onclick="mthlyPlay()" style="width:68px;left:%dpx;top:%dpx;position:absolute">Pause</button>
-<button type="button" onclick=mthlySpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
-<button type="button" onclick=mthlySpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
+<button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:%dpx;top:%dpx;position:absolute">Pause</button>
+<button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
+<button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
 ]], 340+shift, top, 411+shift, top, 474+shift, top))
 		elseif opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
 			file:write(fmt([[
-<button type="button" title="Previous value" onclick="mthly%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mthly%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
+<button type="button" title="Previous value" onclick="mlua%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlua%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
 ]], cs[i], 340+shift, top, cs[i], 391+shift, top))
 		end
 		top = top + 30
@@ -3040,17 +3039,17 @@ input:focus {outline: none;}
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "%s"; }
-var x = [], t = [], X, Y, T, p, mthlyGlobal = [], mthlyGlobal1 = [], mthlyGlobal2 = [], mthlyGlobal3 = [], mthlyGlobal4 = [], mthlyGlobal5 = [];
+var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 ]], title or ''))
 	for i = qq(_anmt_animateq, 2, 1), #cs do
 	  if opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
 			file:write(fmt([[
-function mthly%sNext(x) {
-	x = %s + x*mthly%sStep;
-	if (x < mthly%sMin) {
-		x = mthly%sMax;
-	} else if (x > mthly%sMax) {
-		x = mthly%sMin;
+function mlua%sNext(x) {
+	x = %s + x*mlua%sStep;
+	if (x < mlua%sMin) {
+		x = mlua%sMax;
+	} else if (x > mlua%sMax) {
+		x = mlua%sMin;
 	}
 	x = Math.round(x * 1000) / 1000;
 	mluaCtrl%s.value = x;
@@ -3062,24 +3061,24 @@ function mthly%sNext(x) {
 	if _anmt_animateq then
 		file:write([[
 
-var mthlyAutoPlayq = true, mthlyIntervalId = null, mthlyInterval = 200;
-const mthlyPlayButtn = document.getElementById('mthlyPlayButtn');
-function mthlyPlayButtnTxt() { mthlyPlayButtn.textContent = mthlyAutoPlayq? 'Pause' : 'Resume'; }
-function mthlyPlay() { mthlyAutoPlayq = !mthlyAutoPlayq; mthlyPlayButtnTxt(); }
-function mthlySpeedUp(step) {
-	mthlyAutoPlayq = true; mthlyPlayButtnTxt();
-	if (mthlyIntervalId != null) { clearInterval(mthlyIntervalId); }
-	mthlyInterval -= step;
-	if (mthlyInterval <= 0) { mthlyInterval = 10; }
-	mthlyIntervalId = setInterval(mthlyAnimatePlot, mthlyInterval);
+var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
+const mluaPlayButtn = document.getElementById('mluaPlayButtn');
+function mluaPlayButtnTxt() { mluaPlayButtn.textContent = mluaAutoPlayq? 'Pause' : 'Resume'; }
+function mluaPlay() { mluaAutoPlayq = !mluaAutoPlayq; mluaPlayButtnTxt(); }
+function mluaSpeedUp(step) {
+	mluaAutoPlayq = true; mluaPlayButtnTxt();
+	if (mluaIntervalId != null) { clearInterval(mluaIntervalId); }
+	mluaInterval -= step;
+	if (mluaInterval <= 0) { mluaInterval = 10; }
+	mluaIntervalId = setInterval(mluaAnimatePlot, mluaInterval);
 }
 var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
-		if type(opts.speed) == 'number' then file:write(fmt("mthlySpeedUp(%f);\n", opts.speed * 50)) end
+		if type(opts.speed) == 'number' then file:write(fmt("mluaSpeedUp(%f);\n", opts.speed * 50)) end
 	end
 
-	local squareq = true
+	local squareq, Xr1, Xr2 = true, tostring(xr[1]), tostring(xr[2])
 	if layout ~= nil and layout.square == false then squareq = false end
-	file:write(fmt("\nconst mthlyLayout = {\n	xaxis: { range: [%s, %s]", tostring(xr[1]), tostring(xr[2])))
+	file:write(fmt("\nconst mluaLayout = {\n	xaxis: { range: [%s, %s]", Xr1, Xr2))
 	if layout ~= nil then _anmt_layout_opts(layout.xaxis, fmt, file) end
 	file:write("}, // plot with fixed axes\n")
 
@@ -3125,7 +3124,7 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		end
 	else
 		s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }",
-						tostring(xr[1]), tostring(xr[2]), qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
+						Xr1, Xr2, qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
 						qq(xr[1] > 0, '+', '-'), tostring(abs(xr[1])), tostring((xr[2] - xr[1]) / resolution))
 		if tr == nil then tr = xr; s = s .. "; t = x;" end
 		s = s .. "\n"
@@ -3135,21 +3134,21 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	-- X, Y, T - values at the last/present point of a curve
 	if _anmt_animateq then
 		if xexpr ~= nil then
-			file:write(fmt("let mthlyTmp = t[t.length - 1];\nif (true) { const t = mthlyTmp; X = %s; Y = %s; T = mthlyTmp; }\n", jxexpr, jyexpr))
+			file:write(fmt("let mluaTmp = t[t.length - 1];\nif (true) { const t = mluaTmp; X = %s; Y = %s; T = mluaTmp; }\n", jxexpr, jyexpr))
 		else
-			file:write(fmt("let mthlyTmp = x[x.length - 1];\nif (true) { const x = mthlyTmp; X = mthlyTmp; Y = %s; }\n", jyexpr))
+			file:write(fmt("let mluaTmp = x[x.length - 1];\nif (true) { const x = mluaTmp; X = mluaTmp; Y = %s; }\n", jyexpr))
 		end
 	end
 
-	file:write("\nvar mthlyTraces = [];\nconst mthlyxMin = " .. tostring(xr[1]) .. ", mthlyxMax = " .. tostring(xr[2]) .. ", mthlyxStep = " .. tostring(xr[3] or 1) ..
-						 ";\nconst mthlyyMin = " .. tostring(yr[1]) .. ", mthlyyMax = " .. tostring(yr[2]) .. ";\n")
-	file:write("const mthlytMin = " .. tostring(tr[1]) .. ", mthlytMax = " .. tostring(tr[2]) .. ", mthlytStep = " .. tostring(tr[3] or 1) .. ";\n")
+	file:write("\nvar mluaTraces = [];\nconst mluaxMin = " .. Xr1 .. ", mluaxMax = " .. Xr2 .. ", mluaxStep = " .. tostring(xr[3] or 1) ..
+						 ";\nconst mluayMin = " .. tostring(yr[1]) .. ", mluayMax = " .. tostring(yr[2]) .. ";\n")
+	file:write("const mluatMin = " .. tostring(tr[1]) .. ", mluatMax = " .. tostring(tr[2]) .. ", mluatStep = " .. tostring(tr[3] or 1) .. ";\n")
 	for i = 1, #cs do
 		if opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
-			file:write("const mthly" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mthly" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mthly" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
+			file:write("const mlua" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mlua" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mlua" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
-	file:write("\nfunction mthlyUpdateTraces() {\n	mthlyTraces = [];\n") -- // mthlyTraces = new Array(); mthlyTraces.splice(0); ... no good
+	file:write("\nfunction mluaUpdateTraces() {\n	mluaTraces = [];\n") -- // mluaTraces = new Array(); mluaTraces.splice(0); ... no good
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
 
 	if type(tr[2]) == 'string' then
@@ -3166,24 +3165,24 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	end
 
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements, resolution)
-	if _anmt_animateq then file:write("	mthlyPlayButtnTxt();\n") end
+	if _anmt_animateq then file:write("	mluaPlayButtnTxt();\n") end
 	file:write([[
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
 
-mthlyUpdateTraces();
-const mthlyInitData = mthlyTraces;
+mluaUpdateTraces();
+const mluaInitData = mluaTraces;
 
-var mthlyNewCs = [], mthlyOldCs = []])
+var mluaNewCs = [], mluaOldCs = []])
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
 		file:write("99999999") -- each control is numeric
 	end
-	file:write("];\n\nfunction mthlyAnimatePlot() {\n")
+	file:write("];\n\nfunction mluaAnimatePlot() {\n")
 	if _anmt_animateq then
 		s = [[
-	if (mthlyAutoPlayq) {
+	if (mluaAutoPlayq) {
 		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
 		mluaCtrlp.value = String(x);
 		if (x > 1) { mluaCtrlp.value = '0'; }
@@ -3228,7 +3227,7 @@ var mthlyNewCs = [], mthlyOldCs = []])
 		end
 	end
 
-	file:write("	// has any controls changed?\n	mthlyNewCs = [") -- new values of controls
+	file:write("	// has any controls changed?\n	mluaNewCs = [") -- new values of controls
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
 		file:write(cs[i])
@@ -3236,12 +3235,12 @@ var mthlyNewCs = [], mthlyOldCs = []])
 	file:write("];\n")
 
 	if #cs == 1 then
-		file:write("	if (Math.abs(mthlyOldCs[0] - mthlyNewCs[0]) < 0.00001) { return; }\n")
+		file:write("	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }\n")
 	else
 		file:write(fmt([[
 	var unchangedq = true;
 	for (let i = 0; i < %d; i++) {
-		if (Math.abs(mthlyOldCs[i] - mthlyNewCs[i]) > 0.00001) {
+		if (Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001) {
 			unchangedq = false; break;
 		}
 	}
@@ -3249,16 +3248,16 @@ var mthlyNewCs = [], mthlyOldCs = []])
 ]], #cs))
 	end
 
-	file:write("	mthlyOldCs = [") -- new values of controls
+	file:write("	mluaOldCs = [") -- new values of controls
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
 		file:write(cs[i])
 	end
 	file:write([[]; // update values of controls
-	mthlyUpdateTraces();
+	mluaUpdateTraces();
 	Plotly.animate('mathlyDiv', {
-		data: mthlyTraces,
-		traces: mthlyTraces.keys() // update all traces
+		data: mluaTraces,
+		traces: mluaTraces.keys() // update all traces
 	}, {
 		transition: { duration: 0 },
 		frame: { duration: 0 }
@@ -3269,10 +3268,8 @@ var mthlyNewCs = [], mthlyOldCs = []])
 	for i = 1, #cs do -- slider event handlers
 		local evt = (type(opts.javascript_slider_events) == 'table' and opts.javascript_slider_events[cs[i]]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
-		if opts[cs[i]] and opts[cs[i]].checkbox then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() { ' .. evt .. cs[i] .. ' = this.checked; });\n')
-		elseif opts[cs[i]] and opts[cs[i]].listbox then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() { ' .. evt .. cs[i] .. ' = this.value; });\n')
+		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
+			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() { ' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '; });\n')
 		else
 			s = [[
 document.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value;
@@ -3283,9 +3280,9 @@ mluaCtrl%s.addEventListener("input", function() { %sdocument.getElementById("mlu
 	end
 	file:write([[
 
-Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
-mthlyAnimatePlot();
-mthlyIntervalId = setInterval(mthlyAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+mluaAnimatePlot();
+mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>
