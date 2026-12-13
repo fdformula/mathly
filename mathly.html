@@ -435,15 +435,15 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <h3>&bull; &nbsp; <a name=any></a><a name=all href=#m><code>all(x, f)</code>, <code>any(x, f)</code></a></h3>
 <ol>
 <li><code>all(x, f)</code>: Test if <code>f(x)</code> is true for every number in <code>x</code>.
-<p>If <code>x</code> is a table or a row/column vector, returns 1 if all elements of the table make <code>f(x)</code> true.</p>
-<p>If <code>x</code> is a MathLua matrix, returns a row vector of 1's and 0's with each element indicating
-if all of the elements of the corresponding column of the matrix make <code>f(x)</code> true.</p></li>
+<br><br>If <code>x</code> is a table or a row/column vector, returns 1 if all elements of the table make <code>f(x)</code> true.
+<br><br>If <code>x</code> is a MathLua matrix, returns a row vector of 1's and 0's with each element indicating
+if all of the elements of the corresponding column of the matrix make <code>f(x)</code> true.<p></p></li>
 
 <li><code>any(x, f)</code>: Test if there is any number in <code>x</code> such that <code>f(x)</code> is true.
-<p>If <code>x</code> is a MathLua matrix, it returns a row vector of 1's and 0's with each element indicating
-if there is any element of the corresponding column of the matrix which makes <code>f(x)</code> true.</p>
-<p>If <code>x</code> is a simple table, a row or column vector, return 1 if there is any element of the table which makes <code>f(x)</code> true.</p>
-<p style='margin: 1px 25px'>&#x2713; &nbsp; <code>f(x)</code> returns true or false (default: <code>x ~= 0</code>). It makes the two functions more useful than those in MATLAB.</p></li>
+<br><br>If <code>x</code> is a MathLua matrix, it returns a row vector of 1's and 0's with each element indicating
+if there is any element of the corresponding column of the matrix which makes <code>f(x)</code> true.
+<br><br>If <code>x</code> is a simple table, a row or column vector, return 1 if there is any element of the table which makes <code>f(x)</code> true.
+<br><br>&#x2713; &nbsp; <code>f(x)</code> returns true or false (default: <code>x ~= 0</code>). It makes the two functions more useful than those in MATLAB.</li>
 </ol>
 <pre>mathly = require('mathly')
 
@@ -1117,22 +1117,22 @@ disp(b)
 <h3>&bull; &nbsp; <a name=diag href=#m><code>diag(A, ...)</code></a></h3>
 <ol>
 <li><code>diag( A, k )</code>, where <code>A</code> is a MathLua <code>mxn</code> matrix, <code>m &ne; 1</code> and <code>n &ne; 1</code>.
-<p>Return the table of all entries of the <code>k</code>-th diagonal as a column vector.</p>
-<p>The second argument <code>k</code> is optional. Its default value is 0.</p>
-<p>Which diagonal? If <code>k = 0</code>, the main diagonal; if <code>k = j</code>, the diagonal <code>j</code> rows above (if <code>j &gt; 0</code>)
+<br><br>Return the table of all entries of the <code>k</code>-th diagonal as a column vector.
+<br><br>The second argument <code>k</code> is optional. Its default value is 0.
+<br><br>Which diagonal? If <code>k = 0</code>, the main diagonal; if <code>k = j</code>, the diagonal <code>j</code> rows above (if <code>j &gt; 0</code>)
 or <code>-j</code> rows below the main diagonal (if <code>j &lt; 0</code>). E.g., if <code>k = 1</code>, the diagonal right above the main
-diagonal; if <code>k = -1</code>, the diagonal right below the main diagonal.</p></li>
+diagonal; if <code>k = -1</code>, the diagonal right below the main diagonal.<p></p></li>
 
 <li><code>diag(v)</code>, where <code>v</code> is a table or a row/column vector.
-<p>Return a <code>nxn</code> matrix with <code>v</code> as its main diagonal, where <code>n = length(v)</code>.</p></li>
+<br><br>Return a <code>nxn</code> matrix with <code>v</code> as its main diagonal, where <code>n = length(v)</code>.<p></p></li>
 
 <li><code>diag(v, k)</code>, where <code>v</code> is a table or a row/column vector.
-<p>If <code>k &gt; 0</code>, return a matrix with <code>v</code> as the diagonal <code>k</code> rows above the main diagonal.</p>
-<p><code>If k &lt; 0</code>, return a matrix with <code>v</code> as the diagonal <code>-k</code> rows below the main diagonal</p>
-<p>If <code>k = 0</code>, same as <code>diag(v)</code>.</p></li>
+<br><br>If <code>k &gt; 0</code>, return a matrix with <code>v</code> as the diagonal <code>k</code> rows above the main diagonal.
+<br><br><code>If k &lt; 0</code>, return a matrix with <code>v</code> as the diagonal <code>-k</code> rows below the main diagonal
+<br><br>If <code>k = 0</code>, same as <code>diag(v)</code>.<p></p></li>
 
-<li><code>diag(v, m, n)</code>, where <code>v</code> is a table or a row/column vector.</p>
-<p>Return a <code>mxn</code> matrix with vector v (or first elements in it) as its main diagonal.</p></li>
+<li><code>diag(v, m, n)</code>, where <code>v</code> is a table or a row/column vector.
+<br><br>Return a <code>mxn</code> matrix with vector v (or first elements in it) as its main diagonal.<p></p></li>
 </ol>
 <p>See also: <a href=#expand><code>expand</code></a>, <a href=#flipud><code>flipud</code></a>,
 <a href=#fliplr><code>fliplr</code></a>, <a href=#remake><code>remake</code></a>,
