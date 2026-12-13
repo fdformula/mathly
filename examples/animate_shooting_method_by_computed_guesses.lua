@@ -42,8 +42,8 @@ function iterate() {
       // w[I] = w[i] + 0.5 * (fwv + fw(x[I], y[I], w[I])) * h;
     }
     const E = y[n] - Yb;
-    mthlyTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (Math.abs(E) < tol || j == I - 1)? 4 : 1 }, fill: 'none' });
-    mthlyTraces.push({ x: [%f], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 6 } });
+    mluaTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (Math.abs(E) < tol || j == I - 1)? 4 : 1 }, fill: 'none' });
+    mluaTraces.push({ x: [%f], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 6 } });
 
     if (j == 0) {
       E1 = E;
@@ -56,8 +56,8 @@ function iterate() {
     if (Math.abs(E) < tol) { return [W, y[n], j + 1]; }
   }
   // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-  for (i = 0; i < 2*(mthlyIMax - mthlyIMin + 1) / mthlyIStep; i++) {
-    mthlyTraces.push({ x: [a], y: [mthlyyMax + 5], mode: 'markers'});
+  for (i = 0; i < 2*(mluaIMax - mluaIMin + 1) / mluaIStep; i++) {
+    mluaTraces.push({ x: [a], y: [mluayMax + 5], mode: 'markers'});
   }
   return [w[0], y[n] ]
 }

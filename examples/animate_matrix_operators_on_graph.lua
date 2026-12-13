@@ -24,16 +24,16 @@ jcode = [[
     return [ [1, b], [0, 1] ];
   }
   function reflect() { // about y = x
-    return (r == 0)? [ [1, 0], [0, 1] ] : [ [0, 1], [1, 0] ];
+    return r? [ [0, 1], [1, 0] ] : [ [1, 0], [0, 1] ];
   }
   function dilate() {
     return [ [m, 0], [0, n] ];
   }
   function rotshr(k) {
-    if (q == 0) {
-      return (k == 1)? rotate(a) : shear(b);
-    } else {
+    if (q) {
       return (k == 1)? shear(b) : rotate(a);
+    } else {
+      return (k == 1)? rotate(a) : shear(b);
     }
   }
   const curve  = {x: x, y: x.map(x => f(x))};
@@ -43,20 +43,20 @@ jcode = [[
   newcurve.x = newcurve.x.map(x => x + c)
   newcurve.y = newcurve.y.map(y => y + d)
   newcurve.mode  = 'lines'; newcurve.line  = {simplify: false};
-  mthlyTraces.push(newcurve);
-  function displaytext() { return 'A shear is applied ' + (q == 0? 'after' : 'before') + ' a rotation.'; }
+  mluaTraces.push(newcurve);
+  function displaytext() { return 'A shear is applied ' + (q? 'before' : 'after') + ' a rotation.'; }
 ]]
 
 fstr = '@(x) x - x * sin(x) + 2'
 opts = {
   a = {-3.14, 3.14, 0.01, default = 0, label = 'Rotation'},
   b = {-3, 3, 0.01, default = 0, label = 'Shear'},
-  q = {0, 1, 1, default = 0, label = 'Shear before Rotation'},
+  q = {checkbox = true, default = false, label = 'Shear before Rotation'},
   c = {-3, 3, 0.01, default = 0, label = 'X Shift'},
   d = {-3, 3, 0.01, default = 0, label = 'Y Shift'},
   m = {-3, 3, 0.1, default = 1, label = 'Dilate in x'},
   n = {-3, 3, 0.1, default = 1, label = 'Dilate in y'},
-  r = {0, 1, 1, default = 0, label = 'Reflect about y = x'},
+  r = {checkbox = true, default = false, label = 'Reflect about y = x'},
   xrange = {-6, 6}, yrange = {-6, 6}, controls = 'abqcdmnr',
   javascript = jcode,
   layout = { width = 640, height = 640, square = true, title = '<font size=4>Matrix operators on a graph: <em>y</em> = <em>x - x </em>sin <em>x</em> + 2</font>' }

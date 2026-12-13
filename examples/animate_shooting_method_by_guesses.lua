@@ -35,12 +35,12 @@ function iterate() {
       // y[I] = y[i] + 0.5 * (fyv + fy(x[I], y[I], w[I])) * h; // modified Euler's method
       // w[I] = w[i] + 0.5 * (fwv + fw(x[I], y[I], w[I])) * h;
     }
-    mthlyTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (j == I - 1)? 4 : 1 }, fill: 'none' });
-    mthlyTraces.push({ x: [%f], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 5 } });
+    mluaTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (j == I - 1)? 4 : 1 }, fill: 'none' });
+    mluaTraces.push({ x: [%f], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 5 } });
   }
   // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-  for (i = 0; i < 2*(mthlyIMax - mthlyIMin + 1) / mthlyIStep; i++) {
-    mthlyTraces.push({ x: [a], y: [mthlyyMax + 5], mode: 'markers'});
+  for (i = 0; i < 2*(mluaIMax - mluaIMin + 1) / mluaIStep; i++) {
+    mluaTraces.push({ x: [a], y: [mluayMax + 5], mode: 'markers'});
   }
   return [w[0], y[n] ]
 }

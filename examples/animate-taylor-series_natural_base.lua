@@ -15,7 +15,7 @@ function displaytext() {
     y.push(sum);
     factorial *= i;
   }
-  mthlyTraces.push({x: x, y: y, mode: "markers"});
+  mluaTraces.push({x: x, y: y, mode: "markers"});
   return 'Sum of the first ' + I + ' term' + ((I == 1)? '' : 's') + ': ' + sum + ' (error: ' + Math.abs(Math.E - sum) + ')';
 }
 ]]
