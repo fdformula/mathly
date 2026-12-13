@@ -28,28 +28,28 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:640px;height:640px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:640px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mthlyINext(-1)" style="width:48px;left:420px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mthlyINext(1)" style="width:48px;left:471px;top:60px;position:absolute">Next</button>
+<button type="button" title="Previous value" onclick="mluaINext(-1)" style="width:48px;left:420px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluaINext(1)" style="width:48px;left:471px;top:60px;position:absolute">Next</button>
 <label for="mluaCtrlI" style='top:60px;'>Iterations:</label>
 <input type="range" id="mluaCtrlI" min="1" max="12" value="1" style='left:144px;top:60px;' step="1"></input><span id="mluaCtrlIvalue" style="left:365px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<font size=4>Regula falsi method for 3cos <em>x</em> - 0.3<em>x</em><sup>2</sup> + 2 = 0 starting on [-1.6, 5.5]</font>"; }
-var x = [], t = [], X, Y, T, p, mthlyGlobal = [], mthlyGlobal1 = [], mthlyGlobal2 = [], mthlyGlobal3 = [], mthlyGlobal4 = [], mthlyGlobal5 = [];
-function mthlyINext(x) {
-  x = I + x*mthlyIStep;
-  if (x < mthlyIMin) {
-    x = mthlyIMax;
-  } else if (x > mthlyIMax) {
-    x = mthlyIMin;
+var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
+function mluaINext(x) {
+  x = I + x*mluaIStep;
+  if (x < mluaIMin) {
+    x = mluaIMax;
+  } else if (x > mluaIMax) {
+    x = mluaIMin;
   }
   x = Math.round(x * 1000) / 1000;
   mluaCtrlI.value = x;
   document.getElementById("mluaCtrlIvalue").innerHTML = x;
 }
 
-const mthlyLayout = {
+const mluaLayout = {
   xaxis: { range: [-2.5, 6.1]}, // plot with fixed axes
   yaxis: { range: [-6, 6] },
   showlegend: false
@@ -61,14 +61,14 @@ var I = 1;
 p = 1;
 for (let i = -5; i <= p * (5 + 5) - 5; i += 0.02) { t.push(i); }
 
-var mthlyTraces = [];
-const mthlyxMin = -2.5, mthlyxMax = 6.1, mthlyxStep = 1;
-const mthlyyMin = -6, mthlyyMax = 6;
-const mthlytMin = -5, mthlytMax = 5, mthlytStep = 0.1;
-const mthlyIMin = 1, mthlyIMax = 12, mthlyIStep = 1;
+var mluaTraces = [];
+const mluaxMin = -2.5, mluaxMax = 6.1, mluaxStep = 1;
+const mluayMin = -6, mluayMax = 6;
+const mluatMin = -5, mluatMax = 5, mluatStep = 0.1;
+const mluaIMin = 1, mluaIMax = 12, mluaIStep = 1;
 
-function mthlyUpdateTraces() {
-  mthlyTraces = [];
+function mluaUpdateTraces() {
+  mluaTraces = [];
 
   // vvvvv user's javascript vvvvv
   let a = -1.6, b = 5.5;
@@ -92,41 +92,41 @@ function mthlyUpdateTraces() {
   function displaytext() { return 'Interval [' + ab[I-1][0] + ', ' + ab[I-1][1] + '], <em>x</em>-intercept = ' + midpts[I-1]; }
   // ^^^^^ user's javascript ^^^^^
 
-  mthlyTraces.push({ x: t.map(t => t), y: t.map(t => f(ab[I-1][0]) + (f(ab[I-1][1]) - f(ab[I-1][0])) / (ab[I-1][1] - ab[I-1][0]) * (t - ab[I-1][0])), mode: 'lines', line: { simplify: false }, fill: 'none' });
-  mthlyTraces.push({ x: [ab[I-1][0], ab[I-1][1]], y: [f(ab[I-1][0]), f(ab[I-1][1])], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mluaTraces.push({ x: t.map(t => t), y: t.map(t => f(ab[I-1][0]) + (f(ab[I-1][1]) - f(ab[I-1][0])) / (ab[I-1][1] - ab[I-1][0]) * (t - ab[I-1][0])), mode: 'lines', line: { simplify: false }, fill: 'none' });
+  mluaTraces.push({ x: [ab[I-1][0], ab[I-1][1]], y: [f(ab[I-1][0]), f(ab[I-1][1])], mode: 'lines', line: { color: 'grey', width: 1  } });
   if (true) {
     const t = [];
     for (let i = -2.5; i <= 6.1; i += 0.0172) { t.push(i); }
-    mthlyTraces.push({ x: t.map(t => t), y: t.map(t => 3*Math.cos(t) - 0.3*t**2 + 2), mode: 'lines', line: { simplify: false, color: 'orange', width: 3.000000  }, fill: 'none' });
+    mluaTraces.push({ x: t.map(t => t), y: t.map(t => 3*Math.cos(t) - 0.3*t**2 + 2), mode: 'lines', line: { simplify: false, color: 'orange', width: 3.000000  }, fill: 'none' });
   }
-  mthlyTraces.push({ x: [ab[I-1][0], ab[I-1][0]], y: [f(ab[I-1][0]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
-  mthlyTraces.push({ x: [ab[I-1][0]], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
-  mthlyTraces.push({ x: [ab[I-1][0]], y: [f(ab[I-1][0])], mode: 'markers', marker: { color: 'green', size: 12.000000 , 'symbol': 'circle-open' } });
-  mthlyTraces.push({ x: [ab[I-1][1], ab[I-1][1]], y: [f(ab[I-1][1]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
-  mthlyTraces.push({ x: [ab[I-1][1]], y: [0], mode: 'markers', marker: { color: 'blue', size: 8.000000  } });
-  mthlyTraces.push({ x: [ab[I-1][1]], y: [f(ab[I-1][1])], mode: 'markers', marker: { color: 'blue', size: 12.000000 , 'symbol': 'circle-open' } });
-  mthlyTraces.push({ x: [midpts[I-1]], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
-  mthlyTraces.push({ x: [ab[I-1][0]], y: [-0.25], text: 'a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
-  mthlyTraces.push({ x: [ab[I-1][1]], y: [0.5], text: 'b', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mluaTraces.push({ x: [ab[I-1][0], ab[I-1][0]], y: [f(ab[I-1][0]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mluaTraces.push({ x: [ab[I-1][0]], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
+  mluaTraces.push({ x: [ab[I-1][0]], y: [f(ab[I-1][0])], mode: 'markers', marker: { color: 'green', size: 12.000000 , 'symbol': 'circle-open' } });
+  mluaTraces.push({ x: [ab[I-1][1], ab[I-1][1]], y: [f(ab[I-1][1]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mluaTraces.push({ x: [ab[I-1][1]], y: [0], mode: 'markers', marker: { color: 'blue', size: 8.000000  } });
+  mluaTraces.push({ x: [ab[I-1][1]], y: [f(ab[I-1][1])], mode: 'markers', marker: { color: 'blue', size: 12.000000 , 'symbol': 'circle-open' } });
+  mluaTraces.push({ x: [midpts[I-1]], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+  mluaTraces.push({ x: [ab[I-1][0]], y: [-0.25], text: 'a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mluaTraces.push({ x: [ab[I-1][1]], y: [0.5], text: 'b', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
   document.getElementById("displaytext").innerHTML = displaytext();
   document.getElementById("title").innerHTML = displaytitle();
 }
 
-mthlyUpdateTraces();
-const mthlyInitData = mthlyTraces;
+mluaUpdateTraces();
+const mluaInitData = mluaTraces;
 
-var mthlyNewCs = [], mthlyOldCs = [99999999];
+var mluaNewCs = [], mluaOldCs = [99999999];
 
-function mthlyAnimatePlot() {
+function mluaAnimatePlot() {
   I = Number(mluaCtrlI.value);
   // has any controls changed?
-  mthlyNewCs = [I];
-  if (Math.abs(mthlyOldCs[0] - mthlyNewCs[0]) < 0.00001) { return; }
-  mthlyOldCs = [I]; // update values of controls
-  mthlyUpdateTraces();
+  mluaNewCs = [I];
+  if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
+  mluaOldCs = [I]; // update values of controls
+  mluaUpdateTraces();
   Plotly.animate('mathlyDiv', {
-    data: mthlyTraces,
-    traces: mthlyTraces.keys() // update all traces
+    data: mluaTraces,
+    traces: mluaTraces.keys() // update all traces
   }, {
     transition: { duration: 0 },
     frame: { duration: 0 }
@@ -136,9 +136,9 @@ function mthlyAnimatePlot() {
 document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value;
 mluaCtrlI.addEventListener("input", function() { document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value; });
 
-Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
-mthlyAnimatePlot();
-mthlyIntervalId = setInterval(mthlyAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+mluaAnimatePlot();
+mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

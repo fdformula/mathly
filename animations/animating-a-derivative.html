@@ -28,28 +28,28 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:540px;height:560px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:540px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mthlyhNext(-1)" style="width:48px;left:452px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mthlyhNext(1)" style="width:48px;left:503px;top:60px;position:absolute">Next</button>
+<button type="button" title="Previous value" onclick="mluahNext(-1)" style="width:48px;left:452px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluahNext(1)" style="width:48px;left:503px;top:60px;position:absolute">Next</button>
 <label for="mluaCtrlh" style='top:60px;'>Increment in x:</label>
 <input type="range" id="mluaCtrlh" min="-1.95" max="0.87" value="-1.95" style='left:176px;top:60px;' step="0.01"></input><span id="mluaCtrlhvalue" style="left:397px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<h3>Animating a derivative</h3>"; }
-var x = [], t = [], X, Y, T, p, mthlyGlobal = [], mthlyGlobal1 = [], mthlyGlobal2 = [], mthlyGlobal3 = [], mthlyGlobal4 = [], mthlyGlobal5 = [];
-function mthlyhNext(x) {
-	x = h + x*mthlyhStep;
-	if (x < mthlyhMin) {
-		x = mthlyhMax;
-	} else if (x > mthlyhMax) {
-		x = mthlyhMin;
+var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
+function mluahNext(x) {
+	x = h + x*mluahStep;
+	if (x < mluahMin) {
+		x = mluahMax;
+	} else if (x > mluahMax) {
+		x = mluahMin;
 	}
 	x = Math.round(x * 1000) / 1000;
 	mluaCtrlh.value = x;
 	document.getElementById("mluaCtrlhvalue").innerHTML = x;
 }
 
-const mthlyLayout = {
+const mluaLayout = {
 	xaxis: { range: [-1.5, 1.5]}, // plot with fixed axes
 	yaxis: { range: [-0.1, 2], scaleanchor: 'x', scaleratio: 1	},
 	showlegend: false
@@ -61,14 +61,14 @@ var h = -0.79;
 p = 1;
 for (let i = -5; i <= p * (5 + 5) - 5; i += 0.02) { t.push(i); }
 
-var mthlyTraces = [];
-const mthlyxMin = -1.5, mthlyxMax = 1.5, mthlyxStep = 1;
-const mthlyyMin = -0.1, mthlyyMax = 2;
-const mthlytMin = -5, mthlytMax = 5, mthlytStep = 0.1;
-const mthlyhMin = -1.95, mthlyhMax = 0.87, mthlyhStep = 0.01;
+var mluaTraces = [];
+const mluaxMin = -1.5, mluaxMax = 1.5, mluaxStep = 1;
+const mluayMin = -0.1, mluayMax = 2;
+const mluatMin = -5, mluatMax = 5, mluatStep = 0.1;
+const mluahMin = -1.95, mluahMax = 0.87, mluahStep = 0.01;
 
-function mthlyUpdateTraces() {
-	mthlyTraces = [];
+function mluaUpdateTraces() {
+	mluaTraces = [];
 
   // vvvvv user's javascript vvvvv
   function f(x) { return x*x; }
@@ -79,38 +79,38 @@ function mthlyUpdateTraces() {
   function displaytext() { return 'Slope of the secant line: ' + k + ' (Exact value: 1)'; }
   // ^^^^^ user's javascript ^^^^^
 
-	mthlyTraces.push({ x: t.map(t => t), y: t.map(t => fx0 + k * (t - x0)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1 }, fill: 'none' });
+	mluaTraces.push({ x: t.map(t => t), y: t.map(t => fx0 + k * (t - x0)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1 }, fill: 'none' });
 	if (true) {
-		mthlyTraces.push({ x: t.map(t => t), y: t.map(t => t**2), mode: 'lines', line: { simplify: false, color: 'orange', width: 2.000000  }, fill: 'none' });
+		mluaTraces.push({ x: t.map(t => t), y: t.map(t => t**2), mode: 'lines', line: { simplify: false, color: 'orange', width: 2.000000  }, fill: 'none' });
 	}
 	if (true) {
-		mthlyTraces.push({ x: t.map(t => t), y: t.map(t => fx0 + 1*(t - x0)), mode: 'lines', line: { simplify: false, color: 'green', width: 2.000000 , dash: "dot" }, fill: 'none' });
+		mluaTraces.push({ x: t.map(t => t), y: t.map(t => fx0 + 1*(t - x0)), mode: 'lines', line: { simplify: false, color: 'green', width: 2.000000 , dash: "dot" }, fill: 'none' });
 	}
-	mthlyTraces.push({ x: [x0], y: [fx0], mode: 'markers', marker: { color: 'green', size: 8.000000 , symbol: 'circle-open' } });
-	mthlyTraces.push({ x: [x0], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
-	mthlyTraces.push({ x: [x0, x0], y: [0, fx0], mode: 'lines', line: { color: 'green', width: 1  } });
-	mthlyTraces.push({ x: [x1], y: [fx1], mode: 'markers', marker: { color: 'red', size: 8.000000 , symbol: 'circle-open' } });
-	mthlyTraces.push({ x: [x1, x1], y: [0, fx1], mode: 'lines', line: { color: 'grey', width: 1  } });
-	mthlyTraces.push({ x: [x1], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+	mluaTraces.push({ x: [x0], y: [fx0], mode: 'markers', marker: { color: 'green', size: 8.000000 , symbol: 'circle-open' } });
+	mluaTraces.push({ x: [x0], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
+	mluaTraces.push({ x: [x0, x0], y: [0, fx0], mode: 'lines', line: { color: 'green', width: 1  } });
+	mluaTraces.push({ x: [x1], y: [fx1], mode: 'markers', marker: { color: 'red', size: 8.000000 , symbol: 'circle-open' } });
+	mluaTraces.push({ x: [x1, x1], y: [0, fx1], mode: 'lines', line: { color: 'grey', width: 1  } });
+	mluaTraces.push({ x: [x1], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
 
-mthlyUpdateTraces();
-const mthlyInitData = mthlyTraces;
+mluaUpdateTraces();
+const mluaInitData = mluaTraces;
 
-var mthlyNewCs = [], mthlyOldCs = [99999999];
+var mluaNewCs = [], mluaOldCs = [99999999];
 
-function mthlyAnimatePlot() {
+function mluaAnimatePlot() {
 	h = Number(mluaCtrlh.value);
 	// has any controls changed?
-	mthlyNewCs = [h];
-	if (Math.abs(mthlyOldCs[0] - mthlyNewCs[0]) < 0.00001) { return; }
-	mthlyOldCs = [h]; // update values of controls
-	mthlyUpdateTraces();
+	mluaNewCs = [h];
+	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
+	mluaOldCs = [h]; // update values of controls
+	mluaUpdateTraces();
 	Plotly.animate('mathlyDiv', {
-		data: mthlyTraces,
-		traces: mthlyTraces.keys() // update all traces
+		data: mluaTraces,
+		traces: mluaTraces.keys() // update all traces
 	}, {
 		transition: { duration: 0 },
 		frame: { duration: 0 }
@@ -120,9 +120,9 @@ function mthlyAnimatePlot() {
 document.getElementById("mluaCtrlhvalue").innerHTML = mluaCtrlh.value;
 mluaCtrlh.addEventListener("input", function() { document.getElementById("mluaCtrlhvalue").innerHTML = mluaCtrlh.value; });
 
-Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
-mthlyAnimatePlot();
-mthlyIntervalId = setInterval(mthlyAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+mluaAnimatePlot();
+mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

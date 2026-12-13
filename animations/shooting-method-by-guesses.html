@@ -28,8 +28,8 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:600px;height:600px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mthlyINext(-1)" style="width:48px;left:412px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mthlyINext(1)" style="width:48px;left:463px;top:60px;position:absolute">Next</button>
+<button type="button" title="Previous value" onclick="mluaINext(-1)" style="width:48px;left:412px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluaINext(1)" style="width:48px;left:463px;top:60px;position:absolute">Next</button>
 <label for="mluaCtrlI" style='top:60px;'>Guess No.:</label>
 <input type="range" id="mluaCtrlI" min="1" max="12" value="1" style='left:136px;top:60px;' step="1"></input><span id="mluaCtrlIvalue" style="left:357px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
@@ -37,19 +37,19 @@ input:focus {outline: none;}
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "Shooting method for <i>y</i>\" = -2<i>y</i> + 5sqrt(<i>x</i>) + 2<i>x</i> - 5, <i>y</i>(0) = 1, <i>y</i>(5) = 2 on [0, 5]<br>&rArr; Solved as <i>w</i>' = -2<i>y</i> + 5sqrt(<i>x</i>) + 2<i>x</i> - 5, <i>w</i>(0) = <i>w</i><sub>0</sub> and <i>y</i>' = <i>w</i>, <i>y</i>(0) = 1"; }
 var x = [], t = [], X, Y, T, p;
-function mthlyINext(x) {
-  x = I + x*mthlyIStep;
-  if (x < mthlyIMin) {
-    x = mthlyIMax;
-  } else if (x > mthlyIMax) {
-    x = mthlyIMin;
+function mluaINext(x) {
+  x = I + x*mluaIStep;
+  if (x < mluaIMin) {
+    x = mluaIMax;
+  } else if (x > mluaIMax) {
+    x = mluaIMin;
   }
   x = Math.round(x * 1000) / 1000;
   mluaCtrlI.value = x;
   document.getElementById("mluaCtrlIvalue").innerHTML = x;
 }
 
-const mthlyLayout = {
+const mluaLayout = {
   xaxis: { range: [-0.1, 5.1]}, // plot with fixed axes
   yaxis: { range: [-17, 25] },
   showlegend: false
@@ -61,14 +61,14 @@ var I = 1;
 p = 1;
 for (let i = -0.1; i <= p * (5.1 + 0.1) - 0.1; i += 0.0104) { x.push(i); }; t = x;
 
-var mthlyTraces = [];
-const mthlyxMin = -0.1, mthlyxMax = 5.1, mthlyxStep = 1;
-const mthlyyMin = -17, mthlyyMax = 25;
-const mthlytMin = -0.1, mthlytMax = 5.1, mthlytStep = 1;
-const mthlyIMin = 1, mthlyIMax = 12, mthlyIStep = 1;
+var mluaTraces = [];
+const mluaxMin = -0.1, mluaxMax = 5.1, mluaxStep = 1;
+const mluayMin = -17, mluayMax = 25;
+const mluatMin = -0.1, mluatMax = 5.1, mluatStep = 1;
+const mluaIMin = 1, mluaIMax = 12, mluaIStep = 1;
 
-function mthlyUpdateTraces() {
-  mthlyTraces = [];
+function mluaUpdateTraces() {
+  mluaTraces = [];
 
   // vvvvv user's javascript vvvvv
 const a = 0.000000, b = 5.000000, Ya = 1.000000, Yb = 2.000000;
@@ -96,12 +96,12 @@ function iterate() {
       // y[I] = y[i] + 0.5 * (fyv + fy(x[I], y[I], w[I])) * h; // modified Euler's method
       // w[I] = w[i] + 0.5 * (fwv + fw(x[I], y[I], w[I])) * h;
     }
-    mthlyTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (j == I - 1)? 4 : 1 }, fill: 'none' });
-    mthlyTraces.push({ x: [5.000000], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 5 } });
+    mluaTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (j == I - 1)? 4 : 1 }, fill: 'none' });
+    mluaTraces.push({ x: [5.000000], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 5 } });
   }
   // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-  for (i = 0; i < 2*(mthlyIMax - mthlyIMin + 1) / mthlyIStep; i++) {
-    mthlyTraces.push({ x: [a], y: [mthlyyMax + 5], mode: 'markers'});
+  for (i = 0; i < 2*(mluaIMax - mluaIMin + 1) / mluaIStep; i++) {
+    mluaTraces.push({ x: [a], y: [mluayMax + 5], mode: 'markers'});
   }
   return [w[0], y[n] ]
 }
@@ -112,27 +112,27 @@ function displaytext() {
 }
   // ^^^^^ user's javascript ^^^^^
 
-  mthlyTraces.push({ x: [5.0], y: [2.0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
-  mthlyTraces.push({ x: [3.7], y: [-14], text: 'Note: The red point is the target.', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mluaTraces.push({ x: [5.0], y: [2.0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+  mluaTraces.push({ x: [3.7], y: [-14], text: 'Note: The red point is the target.', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
   document.getElementById("displaytext").innerHTML = displaytext();
   document.getElementById("title").innerHTML = displaytitle();
 }
 
-mthlyUpdateTraces();
-const mthlyInitData = mthlyTraces;
+mluaUpdateTraces();
+const mluaInitData = mluaTraces;
 
-var mthlyNewCs = [], mthlyOldCs = [99999999];
+var mluaNewCs = [], mluaOldCs = [99999999];
 
-function mthlyAnimatePlot() {
+function mluaAnimatePlot() {
   I = Number(mluaCtrlI.value);
   // has any controls changed?
-  mthlyNewCs = [I];
-  if (Math.abs(mthlyOldCs[0] - mthlyNewCs[0]) < 0.00001) { return; }
-  mthlyOldCs = [I]; // update values of controls
-  mthlyUpdateTraces();
+  mluaNewCs = [I];
+  if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
+  mluaOldCs = [I]; // update values of controls
+  mluaUpdateTraces();
   Plotly.animate('mathlyDiv', {
-    data: mthlyTraces,
-    traces: mthlyTraces.keys() // update all traces
+    data: mluaTraces,
+    traces: mluaTraces.keys() // update all traces
   }, {
     transition: { duration: 0 },
     frame: { duration: 0 }
@@ -142,9 +142,9 @@ function mthlyAnimatePlot() {
 document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value;
 mluaCtrlI.addEventListener("input", function() { document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value; });
 
-Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
-mthlyAnimatePlot();
-mthlyIntervalId = setInterval(mthlyAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+mluaAnimatePlot();
+mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>
