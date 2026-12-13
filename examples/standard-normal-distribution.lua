@@ -1,9 +1,10 @@
 maxx = 6
 
 slider_event_handler_jcode = {
-  a = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '}', -- jscript for extra events on the slider for control a
-  b = 'if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}', -- jscript for extra events on the slider for control b
-  --k = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '} else if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}' -- unnecessary
+  a = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrla.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}', -- events on control a
+  b = 'if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrlb.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}',  -- events on control b
+  c = 'if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }',
+  k = 'if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }'
 }
 
 jcode = [[
@@ -89,6 +90,8 @@ opts = {
   a = {-maxx, maxx, 0.01, default = -2, label = 'Left endpoint'},
   b = {-maxx, maxx, 0.01, default = 2, label = 'Right endpoint'},
   k = {listbox = {"Left-tailed", "Right-tailed", "Between", "Two-tailed"}, default = 1, label = 'Region'}, -- 1: left-tailed; 2: right-tailed; 3: middle; 4: two-tailed
+  c = {checkbox = true, label = 'Symmetrical', default = false}, -- default: true - checked; false - unchecked
+  controls = 'abkc',
   xrange = {-maxx, maxx}, yrange = {-0.1, 0.5}, width = 1, color = 'darkblue',
   javascript = jcode,
   javascript_slider_events = slider_event_handler_jcode,
