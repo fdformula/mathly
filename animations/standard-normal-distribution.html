@@ -25,7 +25,7 @@ input:focus {outline: none;}
 </style>
 </head>
 <body>
-<div id="mathlyDiv" style="width:600px;height:300px;display:inline-block;top:80px;position:absolute;"></div>
+<div id="mathlyDiv" style="width:600px;height:300px;display:inline-block;top:110px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <button type="button" title="Previous value" onclick="mthlyaNext(-1)" style="width:48px;left:452px;top:60px;position:absolute">Prev</button>
@@ -43,7 +43,8 @@ input:focus {outline: none;}
 	<option value=3>Between</option>
 	<option value=4>Two-tailed</option>
 </select>
-<span id="displaytext" style="left:74px;top:150px;position:absolute">&nbsp;</span>
+<label style="top:150px;"><input type="checkbox" id="mluaCtrlc" style="left:122px;width:auto;flex-shrink:0;" checked>Symmetrical</label>
+<span id="displaytext" style="left:74px;top:180px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<h3>Standard Normal Distribution</h3>"; }
@@ -80,12 +81,15 @@ const mthlyLayout = {
 var mluaCtrla = document.getElementById('mluaCtrla');
 var mluaCtrlb = document.getElementById('mluaCtrlb');
 var mluaCtrlk = document.getElementById('mluaCtrlk');
+var mluaCtrlc = document.getElementById('mluaCtrlc');
 mluaCtrla.value = -2;
 var a = -2;
 mluaCtrlb.value = 2;
 var b = 2;
 mluaCtrlk.value = 1;
 var k = 1;
+mluaCtrlc.checked = false;
+var c = false;
 p = 1;
 for (let i = -6; i <= p * (6 + 6) - 6; i += 0.024) { t.push(i); }
 
@@ -100,80 +104,80 @@ function mthlyUpdateTraces() {
 	mthlyTraces = [];
 
   // vvvvv user's javascript vvvvv
-	const maxx = 6;
-	function leftendpt() {
-		if (k == 4) {
-			return 0;
-		} else {
-			return a;
-		}
-	}
-	function rightendpt() {
-		if (k == 4) {
-			return 0;
-		} else {
-			return b;
-		}
-	}
-	function LeftEndpt() {
-		if (k == 4) {
-			return a;
-		} else {
-			return -maxx;
-		}
-	}
-	function RightEndpt() {
-		if (k == 4) {
-			return b;
-		} else {
-			return maxx;
-		}
-	}
+  const maxx = 6;
+  function leftendpt() {
+    if (k == 4) {
+      return 0;
+    } else {
+      return a;
+    }
+  }
+  function rightendpt() {
+    if (k == 4) {
+      return 0;
+    } else {
+      return b;
+    }
+  }
+  function LeftEndpt() {
+    if (k == 4) {
+      return a;
+    } else {
+      return -maxx;
+    }
+  }
+  function RightEndpt() {
+    if (k == 4) {
+      return b;
+    } else {
+      return maxx;
+    }
+  }
 
-	function f(x) { return 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*x**2); }
+  function f(x) { return 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*x**2); }
 
-	function integral(a, b) { // 20-point gauss quadrature
-		const x = [
-			-0.9931285991, -0.9639719272, -0.9122344282, -0.8391169718,
-			-0.7463319064, -0.6360536807, -0.5108670019, -0.3737060887,
-			-0.2277858511, -0.0765265211,  0.0765265211,  0.2277858511,
-			 0.3737060887,  0.5108670019,  0.6360536807,  0.7463319064,
-			 0.8391169718,  0.9122344282,  0.9639719272,  0.9931285991,
-		];
-		const w = [
-			0.0176140071, 0.0406014298, 0.0626720483, 0.0832767415,
-			0.1019301198, 0.1181945319, 0.1316886384, 0.1420961093,
-			0.1491729864, 0.1527533871, 0.1527533871, 0.1491729864,
-			0.1420961093, 0.1316886384, 0.1181945319, 0.1019301198,
-			0.0832767415, 0.0626720483, 0.0406014298, 0.0176140071,
-		];
-		const A = (b - a)/2, B = (b + a)/2;
-		var s = 0;
-		for (let i = 0; i < x.length; i++) {
-			s = s + w[i] * f(A*x[i] + B);
-		}
-		return A * s;
-	}
+  function integral(a, b) { // 20-point gauss quadrature
+    const x = [
+      -0.9931285991, -0.9639719272, -0.9122344282, -0.8391169718,
+      -0.7463319064, -0.6360536807, -0.5108670019, -0.3737060887,
+      -0.2277858511, -0.0765265211,  0.0765265211,  0.2277858511,
+       0.3737060887,  0.5108670019,  0.6360536807,  0.7463319064,
+       0.8391169718,  0.9122344282,  0.9639719272,  0.9931285991,
+    ];
+    const w = [
+      0.0176140071, 0.0406014298, 0.0626720483, 0.0832767415,
+      0.1019301198, 0.1181945319, 0.1316886384, 0.1420961093,
+      0.1491729864, 0.1527533871, 0.1527533871, 0.1491729864,
+      0.1420961093, 0.1316886384, 0.1181945319, 0.1019301198,
+      0.0832767415, 0.0626720483, 0.0406014298, 0.0176140071,
+    ];
+    const A = (b - a)/2, B = (b + a)/2;
+    var s = 0;
+    for (let i = 0; i < x.length; i++) {
+      s = s + w[i] * f(A*x[i] + B);
+    }
+    return A * s;
+  }
 
-	function displaytext() {
-		if (k == 1) {
-			a = -maxx;
-		} else if (k == 2) {
-			b = maxx;
-		}
-		mluaCtrla.value = a;
-		document.getElementById("mluaCtrlavalue").innerHTML = a;
-		mluaCtrlb.value = b;
-		document.getElementById("mluaCtrlbvalue").innerHTML = b;
+  function displaytext() {
+    if (k == 1) {
+      a = -maxx;
+    } else if (k == 2) {
+      b = maxx;
+    }
+    mluaCtrla.value = a;
+    document.getElementById("mluaCtrlavalue").innerHTML = a;
+    mluaCtrlb.value = b;
+    document.getElementById("mluaCtrlbvalue").innerHTML = b;
 
-		var s = ''
-		if (a < b) {
-			let p = integral(a, b);
-			if (k == 4) { p = 1 - p; }
-			s = "Probability: " + (Math.round(p*10000)/10000).toFixed(4);
-		}
-		return s;
-	}
+    var s = ''
+    if (a < b) {
+      let p = integral(a, b);
+      if (k == 4) { p = 1 - p; }
+      s = "Probability: " + (Math.round(p*10000)/10000).toFixed(4);
+    }
+    return s;
+  }
   // ^^^^^ user's javascript ^^^^^
 
 	mthlyTraces.push({ x: t.map(t => t + 0*a + 0*b + 0*k), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'darkblue', width: 1 }, fill: 'none' });
@@ -212,22 +216,23 @@ function mthlyUpdateTraces() {
 mthlyUpdateTraces();
 const mthlyInitData = mthlyTraces;
 
-var mthlyNewCs = [], mthlyOldCs = [99999999, 99999999, 99999999];
+var mthlyNewCs = [], mthlyOldCs = [99999999, 99999999, 99999999, 99999999];
 
 function mthlyAnimatePlot() {
 	a = Number(mluaCtrla.value);
 	b = Number(mluaCtrlb.value);
 	k = Number(mluaCtrlk.value);
+	c = mluaCtrlc.checked;
 	// has any controls changed?
-	mthlyNewCs = [a, b, k];
+	mthlyNewCs = [a, b, k, c];
 	var unchangedq = true;
-	for (let i = 0; i < 3; i++) {
+	for (let i = 0; i < 4; i++) {
 		if (Math.abs(mthlyOldCs[i] - mthlyNewCs[i]) > 0.00001) {
 			unchangedq = false; break;
 		}
 	}
 	if (unchangedq) { return; }
-	mthlyOldCs = [a, b, k]; // update values of controls
+	mthlyOldCs = [a, b, k, c]; // update values of controls
 	mthlyUpdateTraces();
 	Plotly.animate('mathlyDiv', {
 		data: mthlyTraces,
@@ -239,10 +244,11 @@ function mthlyAnimatePlot() {
 }
 
 document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value;
-mluaCtrla.addEventListener("input", function() { if (k == 1) { mluaCtrla.value = -6}; document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value; });
+mluaCtrla.addEventListener("input", function() { if (k == 1) { mluaCtrla.value = -6}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrla.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}; document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value; });
 document.getElementById("mluaCtrlbvalue").innerHTML = mluaCtrlb.value;
-mluaCtrlb.addEventListener("input", function() { if (k == 2) { mluaCtrlb.value = 6}; document.getElementById("mluaCtrlbvalue").innerHTML = mluaCtrlb.value; });
-document.getElementById("mluaCtrlk").addEventListener("change", function() { k = this.value; });
+mluaCtrlb.addEventListener("input", function() { if (k == 2) { mluaCtrlb.value = 6}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrlb.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}; document.getElementById("mluaCtrlbvalue").innerHTML = mluaCtrlb.value; });
+document.getElementById("mluaCtrlk").addEventListener("change", function() { if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }; k = this.value; });
+document.getElementById("mluaCtrlc").addEventListener("change", function() { if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }; c = this.checked; });
 
 Plotly.newPlot('mathlyDiv', mthlyInitData, mthlyLayout);
 mthlyAnimatePlot();
