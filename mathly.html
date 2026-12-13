@@ -276,7 +276,7 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 
 <table class="numberedRows">
 <tbody>
-<tr><td width="25%"><a href=#all><code>all(x, f)</code></a></td><td width=1%> </td><td width=74%>Test if <code>f(x)</code> is true for every number in <code>x</code>.</td></tr>
+<tr><td width=25%><a href=#all><code>all(x, f)</code></a></td><td width=1%> </td><td width=74%>Test if <code>f(x)</code> is true for every number in <code>x</code>.</td></tr>
 <tr><td><a href=img/anim.html#animate><code>animate(fstr, opts)</code></a></td><td> </td><td>Animate the graph of function <code>f</code> with controls.</td></tr>
 <tr><td><a href=#any><code>any(x, f)</code></a></td><td> </td><td>Test if there is any number in <code>x</code> such that <code>f(x)</code> is true.</td></tr>
 <tr><td><a href=#apply><code>apply(f, ...)</code></a></td><td> </td><td>As with some other programming languages like <i>Mathematica</i>, call function <code>f</code> with the arguments.</td></tr>
@@ -474,7 +474,7 @@ apply('@(x, y, z) x + y + z', {1, 2, 3})
 <a name=shownotaxes></a><a name=showgridlines></a><a name=shownotgridlines></a>
 <a href=#m><code>axissquare, axisnotsquare; showaxes, shownotaxes ...</code></a></h3>
 <table><tbody>
-<tr><td width=360><code>axissquare(), axisnotsquare()</code></td><td>Force or stop a square axis aspect ratio (default: not square)</td></tr>
+<tr><td width=380><code>axissquare(), axisnotsquare()</code></td><td>Force or stop a square axis aspect ratio (default: not square)</td></tr>
 <tr><td><code>showaxes(), shownotaxes()</code></td><td>Show/hide axes (all default: show)</td></tr>
 <tr><td><code>showxaxis(), shownotxaxis()</code></td><td>Show/hide the <code>x</code>-axis</td></tr>
 <tr><td><code>showyaxis(), shownotyaxis()</code></td><td>Show/hide the <code>y</code>-axis</td></tr>
@@ -489,7 +489,7 @@ they are not valid for any grid of subplots either. If you need more control, se
 <a name=hex2oct></a><a name=oct2bin></a><a name=oct2dec></a>
 <a name=oct2hex href=#m><code>bin2dec, bin2hex, bin2oct; dec2bin, dec2hex, dec2oct; hex2bin, hex2dec, hex2oct; oct2bin, oct2dec, oct2hex</code></a></h3>
 <table><tbody>
-<tr><td width=360><code>dec2bin(x), hex2bin(x), oct2bin(x)</code></td><td>Convert decimal/hexadecimal/octal integer <code>x</code> to binary</td></tr>
+<tr><td width=380><code>dec2bin(x), hex2bin(x), oct2bin(x)</code></td><td>Convert decimal/hexadecimal/octal integer <code>x</code> to binary</td></tr>
 <tr><td><code>bin2dec(x), hex2dec(x), oct2dec(x)</code></td><td>Convert binary/hexadecimal/octal integer <code>x</code> to decimal</td></tr>
 <tr><td><code>bin2oct(x), dec2oct(x), hex2oct(x)</code></td><td>Convert binary/decimal/hexadecimal integer <code>x</code> to octal</td></tr>
 <tr><td><code>bin2hex(x), dec2hex(x), oct2hex(x)</code></td><td>Convert binary/decimal/octal integer <code>x</code> to hexadecimal</td></tr>
@@ -529,7 +529,7 @@ disp(dec2hex(a), '')
 If you want full control, you can use <code>cc</code> or <code>rr</code> to tell MathLua whether the table is a column or row vector.</p>
 <p>Each function has an argument, <code>irange</code>, a range of index values. See <a href=#copy><code>copy</code></a>.</p>
 <table><tbody>
-<tr><td width=420><code>cc(x, i, irange)</code><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
+<tr><td width=380><code>cc(x, i, irange)</code><td>Convert table <code>x</code> into a column vector or return specified columns of a MathLua matrix...</td></tr>
 <tr><td><code>rr(x, i, irange)</code><td>Convert table <code>x</code> into a row vector or return specified rows of a MathLua matrix...</td></tr>
 <tr><td><code>tt(x, irange)</code><td>Convert <code>x</code> to an ordinary table and return a slice of it.</td></tr>
 </tbody></table>
@@ -537,7 +537,7 @@ If you want full control, you can use <code>cc</code> or <code>rr</code> to tell
 as names of variables or so.</p>
 <p>&#x2713; &nbsp; <code>rr</code> and <code>cc</code> have same usage, except that one is about row(s) and the other is about column(s). Take <code>rr</code> as an example:</p>
 <table><tbody>
-<tr><td width=420><code>rr(x)</code></td><td>Convert <code>x</code> to a row vector.</td></tr>
+<tr><td width=380><code>rr(x)</code></td><td>Convert <code>x</code> to a row vector.</td></tr>
 <tr><td><code>rr(A, i)</code></td><td>Return a row vector which is the <code>i</code>-th row of matrix <code>A</code>.</td></tr>
 <tr><td><code>rr(A, i, {start, stop, step})</code></td><td>Return a row vector which is a slice of the <code>i</code>-th row of matrix <code>A</code> starting from column
 <code>start</code> to <code>stop</code> increasing by <code>step</code>.</td></tr>
@@ -669,7 +669,7 @@ disp(tt(x, {2, -1}), '')
 
 <h3>&bull; &nbsp; <a name=copy href=#m><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></a></h3>
 <table><tbody>
-<tr><td width=570><code>copy(A, rowrange, columnrange)</code></td><td>Make a deep copy of matrix <code>A</code></td></tr>
+<tr><td width=530><code>copy(A, rowrange, columnrange)</code></td><td>Make a deep copy of matrix <code>A</code></td></tr>
 <tr><td><code>copy(A, irange)</code></td><td>Make a deep copy of table <code>A</code></td></tr>
 <tr><td></td><td>&nbsp;</td></tr>
 <tr><td><code>copy(A, rowrange, columnrange, B, rowrange1, columnrange1)</code></td><td>Copy to matrix <code>A</code> from matrix <code>B</code></td></tr>
@@ -1006,7 +1006,7 @@ plot(f, '@(x) f(x0) + diff(f, x0)*(x - x0)')
 
 
 <h3>&bull; &nbsp; <a name=eq></a><a name=ge></a><a name=gt></a><a name=le></a><a name=lt></a><a name=plus></a><a name=minus></a><a name=times></a><a name=divide></a><a name=mod></a><a name=div href=#m><code>div(a, d), mod, plus, minus, times, divide; eq, ge, gt, le, lt</code></a></h3>
-<p>These functions have the same usage. Each can be treated as the name of a corresponding operation/operator as follows.
+<p>These functions have the same usage. Each can be treated as the name of a corresponding operation/operator as follows.</p>
 <table>
 <tbody>
   <tr><td><table>
@@ -2171,7 +2171,7 @@ norm({1, 2, {3, {4, 5}}, 6}) -- flattened first; same as norm({1, 2, 3, 4, 5, 6}
 <h3>&bull; &nbsp; <a name=zeros></a><a name=rand></a><a name=randi></a><a name=randn></a><a name=ones href=#m><code>ones</code>, <code>zeros</code>, <code>rand</code>, <code>randi</code>, <code>randn</code></a></h3>
 <p>The usage of these functions is the same except <code>randi</code> that can take more arguments.</p>
 <table><tbody>
-<tr><td width=176><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
+<tr><td width=230><code>ones(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1.</td></tr>
 <tr><td><code>randi(x, m, n)</code></a></td><td> </td><td width=10> </td><td>Return a MathLua matrix of which each element is a random integer in a specified range.</td></tr>
 <tr><td><code>zeros(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 0.</td></tr>
 <tr><td><code>rand(m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is a pseudo-random number on [0, 1).</td></tr>
@@ -2220,7 +2220,7 @@ disp(randn(3, 5, 70, 12.55))
 </pre>
 <table><tbody>
 <p>&#x2713; &nbsp; The usage of <code>randi(...)</code> is different.</p>
-<tr><td width=255><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
+<tr><td width=230><code>randi(imax)</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[1, imax]</code> where imax defaults to 100.</tr>
 <tr><td><code>randi({imin, imax})</code></td><td> </td><td width=10> </td><td>Return a random integer on <code>[imin, imax]</code>.</tr>
 <tr><td><code>randi(imax, m, n)</code></td><td> </td><td width=10> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is on <code>[1, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
 <tr><td><code>randi({imin, imax}, m, n)</code></td><td> </td><td width=10> </td><td>Return a mxn MathLua matrix of which each element is on <code>[imin, imax]</code>. (<code>n</code> is optional. It defaults to <code>m</code>.)</tr>
