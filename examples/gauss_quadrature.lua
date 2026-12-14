@@ -364,9 +364,6 @@ opts = {
   controls = 'kn',
   xrange = {-pi - 0.1, pi + 0.1}, yrange = {-1.1, 1.1},
   javascript = jcode,
-  javascript_slider_events = {
-    k = 'if (mluaCtrlk.value == 1) { mluaGlobal = [-Math.PI, Math.PI];} else if (mluaCtrlk.value == 2) { mluaGlobal = [0, 2];} else { mluaGlobal = [-1, 3];}'
-  },
   layout = {
     width = 550, height = 300, square = true,
     title = '<h3>Gauss Quadrature: Integral of sin(x<sup>2</sup>)</h3>'
