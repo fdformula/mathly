@@ -149,7 +149,7 @@ function integral(a, b) {
 
 function displaytext() {
   const d = interval();
-  const v = integral(d[0], d[1], n);
+  const v = integral(d[0], d[1]);
   console.log('v = ' + v.toFixed(14));
   return 'Result: ' + v.toFixed(14) + ' (Exact value: ' + d[2] + '...)'
 }
