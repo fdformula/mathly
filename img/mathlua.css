@@ -3,9 +3,9 @@ body{background:#ffffff;color:#000000;font-family:Arial, Arial, sans-serif;text-
 a{text-decoration:none;color:#000000;}
 pre{margin:25px;padding:10px;overflow-x:auto;color:#000000;font-family:Consolas,"Courier New",monospace;line-height:1.7;tab-size:4}
 code{font-family:Consolas,"Courier New",monospace;}
-table{border:none;border-spacing:10;border-collapse:collapse;margin:38px;}
-td{text-align:left;}
+table{border:none;border-collapse:collapse;margin:28px;}
+td{text-align:left;vertical-align:top;padding-top:10px;}
 p{margin:25px;text-align:left;}
-ol{margin:25px;}
+ol{margin:20px;}
 img{background-color:white;}
 *{box-sizing:border-box}
