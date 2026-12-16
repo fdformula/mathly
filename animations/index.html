@@ -9,6 +9,19 @@
 a { text-decoration: none; }
 a:hover { text-decoration: underline }
 </style>
+<script>
+// lst = ['<td>title<br><br><a href="my.html"><img src=img/my.png></a></td>'], ...]
+function create_table(lst, column) {
+  var s = "", i = 0
+  if (window.screen.availWidth < 900) { column = 1; }
+  while (i < lst.length) {
+    s += "<tr>";
+    for (let j = 0; j < column; j++) { s += lst[i++]; }
+    s += "</tr>";
+  }
+  document.write(s);
+}
+</script>
 </head>
 <body>
 <h1><a name=top>Gallery of Math Animations</a></h1>
@@ -29,15 +42,33 @@ Their MathLua source code might be found in the folder, <a href=https://github.c
 
 <h3><a name=Algebra href=#top>Algebra</a></h3>
 <table>
-<tr><td width=365>Animating <em>y = f</em>(<em>x</em>)<br><br><a href="y=f(x).html"><img src=img/a1.png width=200></a></td><td width=365>Manipulating <em>y = a</em> (<em>x - h</em>)<sup>2</sup> + <em>k</em><br><br><a href="y=a(x-h)^2+k.html"><img src=img/a2.png width=250></a></td><td width=365>Manipulating <em>y = a</em> sin(<em>mx - h</em>) + <em>k</em><br><br><a href="y=asin(mx-h)+k.html"><img src=img/a3.png width=250></a></td></tr>
+<script>
+create_table([
+  '<td width=365>Animating <em>y = f</em>(<em>x</em>)<br><br><a href="y=f(x).html"><img src=img/a1.png width=200></a></td>',
+  '<td width=365>Manipulating <em>y = a</em> (<em>x - h</em>)<sup>2</sup> + <em>k</em><br><br><a href="y=a(x-h)^2+k.html"><img src=img/a2.png width=250></a></td>',
+  '<td width=365>Manipulating <em>y = a</em> sin(<em>mx - h</em>) + <em>k</em><br><br><a href="y=asin(mx-h)+k.html"><img src=img/a3.png width=250></a></td>'
+], 3);
+</script>
 </table>
 
 <h3><a name=Calculus href=#top>Calculus</a></h3>
 <table>
-<tr><td width=365>Animating a derivative<br><br><a href="animating-a-derivative.html"><img src=img/a5.png width=200></a></td><td width=365>Exploring tangent lines<br><br><a href="explore-tangent-lines.html"><img src=img/a4.png width=200></a></td><td width=365>Animating a definite integral<br><br><a href="animating-a-definite-integral.html"><img src=img/a6.png width=250></a></td></tr>
-<tr><td>Animating a double integral<br><br><a href="animating-a-double-integral.html"><img src=img/a7.png width=250></a></td><td>Sequence: approximating natural base <em>e</em><br><br><a href="sequence_natural-base.html"><img src=img/a8.png width=300></a></td><td>Taylor series: approximating <em>e<sup>x</sup></em><br><br><a href="taylor-series_exp.html"><img src=img/a9.png width=200></a></td></tr>
-<tr><td>Taylor series: approximating sin <em>x</em><br><br><a href="taylor-series_sine.html"><img src=img/a11.png width=300></a></td><td>Taylor series: approximating natural base <em>e</em><br><br><a href="taylor-series_natural-base.html"><img src=img/a10.png width=300></a></td><td>Osculating circles: <em>y = x</em><sup>2</sup><br><br><a href="osculating-circle_x^2.html"><img src=img/a12.png width=300></a></td></tr>
-<tr><td>Osculating circles: <em>y = </em>sin <em>x</em><br><br><a href="osculating-circle_sin(x).html"><img src=img/a13.png width=300></a></td><td></td><td></td></tr>
+<script>
+create_table([
+  '<td width=365>Animating a derivative<br><br><a href="animating-a-derivative.html"><img src=img/a5.png width=200></a></td>',
+  '<td width=365>Exploring tangent lines<br><br><a href="explore-tangent-lines.html"><img src=img/a4.png width=200></a></td>',
+  '<td width=365>Animating a definite integral<br><br><a href="animating-a-definite-integral.html"><img src=img/a6.png width=250></a></td>',
+  '<td>Animating a double integral<br><br><a href="animating-a-double-integral.html"><img src=img/a7.png width=250></a></td>',
+  '<td>Sequence: approximating natural base <em>e</em><br><br><a href="sequence_natural-base.html"><img src=img/a8.png width=300></a></td>',
+  '<td>Taylor series: approximating <em>e<sup>x</sup></em><br><br><a href="taylor-series_exp.html"><img src=img/a9.png width=200></a></td>',
+  '<td>Taylor series: approximating sin <em>x</em><br><br><a href="taylor-series_sine.html"><img src=img/a11.png width=300></a></td>',
+  '<td>Taylor series: approximating natural base <em>e</em><br><br><a href="taylor-series_natural-base.html"><img src=img/a10.png width=300></a></td>',
+  '<td>Osculating circles: <em>y = x</em><sup>2</sup><br><br><a href="osculating-circle_x^2.html"><img src=img/a12.png width=300></a></td>',
+  '<td>Osculating circles: <em>y = </em>sin <em>x</em><br><br><a href="osculating-circle_sin(x).html"><img src=img/a13.png width=300></a></td>',
+  '<td></td>',
+  '<td></td>'
+], 3);
+</script>
 </table>
 
 <h3><a name=Parametric href=#top>Parametric Curves</a></h3>
