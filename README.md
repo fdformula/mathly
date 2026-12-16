@@ -59,7 +59,7 @@ f = ff('@(x) 0.5*x^2') -- f(x) = 0.5 x^2
 x0 = 2
 plot(f, '-r', '@(x) f(x0) + diff(f, x0)*(x - x0)')
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/dp.png" width="300"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/dp.png" width="250"></p>
 
 ## It is easy to implement animations.
 ```Lua
