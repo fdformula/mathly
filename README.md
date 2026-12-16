@@ -13,7 +13,7 @@ x = linspace(0, pi, 200) -- prepare data
 y = x * sin(x^2)         -- process data
 plot(x, y, '-r')         -- plot data
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/plot_0.png" width="250"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/plot_0.png" width="200"></p>
 
 ## Elementwise operations make it easy to process data.
 
@@ -38,7 +38,7 @@ function f(x) return a1*x + a0 end
 axisnotsquare()
 plot(x, y, 'ob', f)
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="250"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="200"></p>
 
 ## Code can be much simpler if we know more about MathLua.
 ```Lua
@@ -51,7 +51,7 @@ corr(x, y) -- 0.9569...
 axisnotsquare()
 plot(x, y, 'ob', '@(x) ' .. s)
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="250"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/pf1.png" width="200"></p>
 
 ## MathLua can do calculus.
 ```Lua
@@ -59,7 +59,7 @@ f = ff('@(x) 0.5*x^2') -- f(x) = 0.5 x^2
 x0 = 2
 plot(f, '-r', '@(x) f(x0) + diff(f, x0)*(x - x0)')
 ```
-<p><img src="https://github.com/fdformula/mathly/blob/main/img/dp.png" width="250"></p>
+<p><img src="https://github.com/fdformula/mathly/blob/main/img/dp.png" width="200"></p>
 
 ## It is easy to implement animations.
 ```Lua
