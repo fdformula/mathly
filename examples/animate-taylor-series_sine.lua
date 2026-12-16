@@ -63,7 +63,7 @@ opts = {
     title = 'Approximating <em>sin</em>(<em>x</em>)'
   },
   enhancements = {
-    {x = '@(t) t', y = '@(t) taylor(t)'}
+    {x = '@(t) t', y = '@(t) taylor(t)', color = 'red', width = 2}
   }
 }
 manipulate(fstr, opts)
