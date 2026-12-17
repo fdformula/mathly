@@ -2957,7 +2957,7 @@ local function _write_manipulate_html(fname, cs, rs, xr, yr, tr, title, xexpr, y
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=0.8">
 <title>MathLua Function Animation</title>
 <script src="%s"></script>
 <!-- <script src="https://cdn.plot.ly/plotly-latest.min.js"></script> -->
