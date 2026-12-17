@@ -26,7 +26,7 @@ function create_table(lst, column) {
 
 // window.matchMedia("(orientation: portrait)").matches? Portrait : Landscape
 window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
-  location.reload(); // e.matches? P : L 
+  window.location.reload(); //location.reload(); // e.matches? P : L 
 });
 </script>
 </head>
