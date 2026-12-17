@@ -37,10 +37,15 @@ function update_tables() {
   }
 }
 
-// window.matchMedia("(orientation: portrait)").matches? Portrait : Landscape
-window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
-  //location.reload(); // e.matches? P : L 
-  update_tables();
+// window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
+  // bad: location.reload(); // e.matches? Portrait : Landscape
+let lastWidth = window.innerWidth;
+window.addEventListener("resize", () => {
+  const w = window.innerWidth;
+  if (w !== lastWidth) {
+    lastWidth = w;
+    update_tables();
+  }
 });
 </script>
 </head>
