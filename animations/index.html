@@ -6,20 +6,20 @@
 <LINK REL="stylesheet" TYPE="text/css" HREF="../img/mathlua.css">
 <title>MathLua Gallery of Math Animations</title>
 <style>
-td{width:380px;} /* <=== the width of each column */
+td{width:370px;} /* <== the width of each column */
 </style>
 <script>
 function create_table(lst) {
   var s = "", i = 0
-  const w = document.documentElement.clientWidth, column = Math.floor(w / 380);
+  const w = document.documentElement.clientWidth, col = Math.max(Math.floor(w / 370), 1); // <== the width of each column
   while (i < lst.length) {
     s += "<tr>";
     var j = 0;
-    while (i < lst.length && j < column) {
+    while (i < lst.length && j < col) {
       s += '<td>' + lst[i] + '</td>';
       i++; j++;
     }
-    while (j < column) {
+    while (j < col) {
       s += '<td></td>'; j++;
     }
     s += "</tr>";
