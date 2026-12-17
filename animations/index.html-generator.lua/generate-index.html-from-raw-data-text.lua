@@ -16,14 +16,15 @@ width_of_column = 365 -- the number of pixels for each column
 file = io.open("index.html", "w")
 if not file then error('Fail to create file index.html') end
 
-tableq, count, firstrowq, txt = false, 0, true, ''
+tableq, count, firstrowq, txt, id = false, 0, true, '', 0
 for s in io.lines("./index-raw-data.txt") do
   if string.match(s, '^item:%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*$') then
     title, html, img, width = string.match(s, '^item:%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*$')
     title = string.gsub(title, "'", "\\'")
     html = string.gsub(html, "'", "\\'")
     if count == 0 and not tableq then
-      file:write('<table>\n<script>\ncreate_table([\n')
+      file:write('<table id=table' .. id .. '></table>\n<script>\nfunction create_table' .. id .. '() {\nreturn create_table([\n')
+      id = id + 1
       tableq = true
     end
     if firstrowq then
@@ -31,7 +32,7 @@ for s in io.lines("./index-raw-data.txt") do
     else
       txt = txt .. '<td>'
     end
-    txt = txt .. title .. '<br><br><a href="' .. html .. '"><img src=img/' .. img .. ' width=' .. tostring(width) .. '></a></td>'
+    txt = txt .. title .. '<br><br><a href="' .. html .. '" target=_blank><img src=img/' .. img .. ' width=' .. width .. '></a></td>'
     file:write("'" .. txt .. "',\n"); txt = ''
     count = count + 1
     if count == num_of_columns then
@@ -47,10 +48,12 @@ for s in io.lines("./index-raw-data.txt") do
           file:write("'<td></td>',\n")
         end
       end
-      file:write('], ' .. num_of_columns .. ');\n</script>\n</table>\n')
+      file:write('], ' .. num_of_columns .. ');\n};\n</script>\n')
       tableq, count, firstrowq = false, 0, true
     end
-    file:write(s .. '\n')
+    if not string.match(s, '^////') then -- remove comments in index-raw-data.txt
+      file:write(s .. '\n')
+    end
   end
 end
 

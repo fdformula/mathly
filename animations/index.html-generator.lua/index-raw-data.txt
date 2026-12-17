@@ -10,10 +10,10 @@ a { text-decoration: none; }
 a:hover { text-decoration: underline }
 </style>
 <script>
-// lst = ['<td>title<br><br><a href="my.html"><img src=img/my.png></a></td>'], ...]
+//// lst = ['<td>title<br><br><a href="my.html"><img src=img/my.png></a></td>'], ...]
 function create_table(lst, column) {
   var s = "", i = 0
-  if (window.screen.availWidth < 900) { column = 1; } // phone?
+  if (window.screen.availWidth < 800) { column = 1; } // phone?
   while (i < lst.length) {
     s += "<tr>";
     for (let j = 0; j < column; j++) {
@@ -21,8 +21,34 @@ function create_table(lst, column) {
     }
     s += "</tr>";
   }
-  document.write(s);
+  return s;
 }
+
+function update_tables() {
+  var i = 0;
+  while (true) {
+    const f = "create_table" + i;
+    if (typeof window[f] === "function") {
+      document.getElementById("table" + i).innerHTML = window[f]();
+      i++;
+    } else {
+      break;
+    }
+  }
+}
+////let lastWidth = window.innerWidth; // doesn't work?!
+////window.addEventListener("resize", () => {
+////  const w = window.innerWidth;
+////  if (w !== lastWidth) {
+////    lastWidth = w;
+////    update_tables();
+////  }
+////});
+//// window.matchMedia("(orientation: portrait)").matches? Portrait : Landscape
+window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
+////  bad: location.reload(); // e.matches? Portrait : Landscape
+  update_tables();
+});
 </script>
 </head>
 <body>
@@ -104,5 +130,6 @@ item: Shooting method by computing guesses || shooting-method-by-computing_guess
 <h3><a name=Miscellaneous href=#top>Miscellaneous</a></h3>
 item: Smiley face || smiley_face.html || a40.png || 100
 
+<script>update_tables();</script>
 </body>
 </html>
