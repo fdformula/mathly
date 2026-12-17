@@ -1,4 +1,4 @@
--- Generate index.html from index-raw-data.txt
+-- Generates index.html from index-raw-data.txt. Works for both phones and computers.
 
 -- If more animations are added to animations/index.html, do not add manually. Instead,
 -- add to index-raw-data.txt. Then, run this Lua script, and its output can be
@@ -9,7 +9,7 @@
 
 
 num_of_columns  = 3   -- the number of images on each row
-width_of_column = 350 -- the number of pixels for each column
+width_of_column = 365 -- the number of pixels for each column
 
 
 -- no need to change the following code segment
@@ -20,21 +20,21 @@ tableq, count, firstrowq, txt = false, 0, true, ''
 for s in io.lines("./index-raw-data.txt") do
   if string.match(s, '^item:%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*$') then
     title, html, img, width = string.match(s, '^item:%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*||%s*(.-)%s*$')
+    title = string.gsub(title, "'", "\\'")
+    html = string.gsub(html, "'", "\\'")
     if count == 0 and not tableq then
-      file:write('<table>\n')
+      file:write('<table>\n<script>\ncreate_table([\n')
       tableq = true
     end
-    if count == 0 then txt = '<tr>' end
     if firstrowq then
       txt = txt .. '<td width=' .. width_of_column .. '>'
     else
       txt = txt .. '<td>'
     end
     txt = txt .. title .. '<br><br><a href="' .. html .. '"><img src=img/' .. img .. ' width=' .. tostring(width) .. '></a></td>'
+    file:write("'" .. txt .. "',\n"); txt = ''
     count = count + 1
     if count == num_of_columns then
-      txt = txt .. '</tr>'
-      file:write(txt .. '\n'); txt = ''
       count = 0
       firstrowq = false
     end
@@ -43,10 +43,11 @@ for s in io.lines("./index-raw-data.txt") do
   else
     if tableq then
       if count > 0 then
-        txt = txt .. string.rep('<td></td>', num_of_columns - count) .. '</tr>'
+        for i = 1, num_of_columns - count do
+          file:write("'<td></td>',\n")
+        end
       end
-      if txt ~= '' then file:write(txt .. '\n') end
-      file:write('</table>\n')
+      file:write('], ' .. num_of_columns .. ');\n</script>\n</table>\n')
       tableq, count, firstrowq = false, 0, true
     end
     file:write(s .. '\n')
