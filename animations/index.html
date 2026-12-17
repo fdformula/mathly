@@ -36,13 +36,8 @@ function update_tables() {
   }
 }
 
-let lastWidth = window.innerWidth;
-window.addEventListener("resize", () => {
-  const w = window.innerWidth;
-  if (w !== lastWidth) {
-    lastWidth = w;
-    update_tables();
-  }
+window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
+  update_tables();
 });
 </script>
 </head>
