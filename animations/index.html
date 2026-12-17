@@ -13,7 +13,7 @@ a:hover { text-decoration: underline }
 // lst = ['<td>title<br><br><a href="my.html"><img src=img/my.png></a></td>'], ...]
 function create_table(lst, column) {
   var s = "", i = 0
-  if (window.screen.availWidth < 900) { column = 1; } // phone?
+  if (window.screen.availWidth < 800) { column = 1; } // phone?
   while (i < lst.length) {
     s += "<tr>";
     for (let j = 0; j < column; j++) {
@@ -23,9 +23,10 @@ function create_table(lst, column) {
   }
   document.write(s);
 }
+
 // window.matchMedia("(orientation: portrait)").matches? Portrait : Landscape
 window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
-  location.reload(); // e.matches? Rotated-2-Portrait : Rotated-2-Landscape
+  location.reload(); // e.matches? P : L 
 });
 </script>
 </head>
