@@ -10,7 +10,6 @@ a { text-decoration: none; }
 a:hover { text-decoration: underline }
 </style>
 <script>
-// lst = ['<td>title<br><br><a href="my.html"><img src=img/my.png></a></td>'], ...]
 function create_table(lst, column) {
   var s = "", i = 0
   if (window.screen.availWidth < 800) { column = 1; } // phone?
@@ -37,8 +36,6 @@ function update_tables() {
   }
 }
 
-// window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
-  // bad: location.reload(); // e.matches? Portrait : Landscape
 let lastWidth = window.innerWidth;
 window.addEventListener("resize", () => {
   const w = window.innerWidth;
