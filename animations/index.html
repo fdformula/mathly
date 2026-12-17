@@ -23,6 +23,10 @@ function create_table(lst, column) {
   }
   document.write(s);
 }
+// window.matchMedia("(orientation: portrait)").matches? Portrait : Landscape
+window.matchMedia("(orientation: portrait)").addEventListener("change", (e) => {
+  location.reload(); // e.matches? Rotated-2-Portrait : Rotated-2-Landscape
+});
 </script>
 </head>
 <body>
