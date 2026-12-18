@@ -8,7 +8,7 @@
 <body>
 <div>
 <h1><a name=top href=#m>MathLua - A Daily Computing Tool</a></h1>
-<h3>&rArr; <a href=lua5_5.html>Lua 5.5 Manual</a> &nbsp; &nbsp; &rArr; <a href=https://www.lua.org/docs.html target="_blank">Official Lua Doc</a> &nbsp; &nbsp; &rArr; <a href=mathlua.html target="_blank">Getting Started with MathLua</a> &nbsp; &nbsp; &rArr; <a href=https://mathlua.github.io target="_blank">MathLua.github.io</a></h3>
+<h3>&rArr; <a href=lua5_5.html target=_blank>Lua 5.5 Manual</a> &nbsp; &nbsp; &rArr; <a href=https://www.lua.org/docs.html target=_blank>Official Lua Doc</a> &nbsp; &nbsp; &rArr; <a href=mathlua.html target=_blank>Getting Started with MathLua</a> &nbsp; &nbsp; &rArr; <a href=https://mathlua.github.io target=_blank>MathLua.github.io</a></h3>
 <ol>
 <li><a href=#intro>Introduction</a></li>
 <li><a href=#version>Which version of Lua is needed?</a></li>
@@ -249,10 +249,10 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <a href=#fzero>fzero</a>, <a href=#gcd>gcd</a>, <a href=#ge>ge</a>, <a href=#gt>gt</a>, <a href=#hasindex>hasindex</a>, <a href=#help>help</a>, <a href=#input>input</a>, <a href=#integral>integral</a>,
 <a href=#integral2>integral2</a>, <a href=#integral3>integral3</a>, <a href=#inv>inv</a>, <a href=#isempty>isempty</a>, <a href=#isinteger>isinteger</a>,
 <a href=#iseven>iseven</a>, <a href=#isodd>isodd</a>, <a href=#ismatrix>ismatrix</a>, <a href=#ismember>ismember</a>, <a href=#isvector>isvector</a>,
-<a href=img/misc.html#lagrangepoly>lagrangepoly</a>, <a href=#le>le</a>, <a href=#length>length</a>, <a href=#linsolve>linsolve</a>, <a href=#linspace>linspace</a>, <a href=#lt>lt</a>, <a href=#lu>lu</a>,
+<a href=img/polyn.html#lagrangepoly>lagrangepoly</a>, <a href=#le>le</a>, <a href=#length>length</a>, <a href=#linsolve>linsolve</a>, <a href=#linspace>linspace</a>, <a href=#lt>lt</a>, <a href=#lu>lu</a>,
 <a href=#map>map</a>, <a href=#map1>map1</a>, <a href=#match>match</a>, <a href=#mlua>mathlua (mlua, or mathly)</a>, <a href=#max>max</a>, <a href=#mean>mean</a>, <a href=#merge>merge</a>,
-<a href=#min>min</a>, <a href=#namedargs>namedargs</a>, <a href=#nck>nchoosek</a>, <a href=#nck>nck</a>, <a href=img/misc.html#newtonpoly>newtonpoly</a>,
-<a href=#norm>norm</a>, <a href=#nck>npk</a>, <a href=#ones>ones</a>, <a href=img/misc.html#polyfit>polyfit</a>, <a href=img/misc.html#polynomial>polynomial</a>, <a href=img/misc.html#polyval>polyval</a>,
+<a href=#min>min</a>, <a href=#namedargs>namedargs</a>, <a href=#nck>nchoosek</a>, <a href=#nck>nck</a>, <a href=img/polyn.html#newtonpoly>newtonpoly</a>,
+<a href=#norm>norm</a>, <a href=#nck>npk</a>, <a href=#ones>ones</a>, <a href=img/polyn.html#polyfit>polyfit</a>, <a href=img/polyn.html#polynomial>polynomial</a>, <a href=img/polyn.html#polyval>polyval</a>,
 <a href=#powermod>powermod</a>, <a href=#printf>printf</a>, <a href=#prod>prod</a>, <a href=#qq>qq</a>,
 <a href=#qr>qr</a>, <a href=#rand>rand</a>, <a href=#randi>randi</a>, <a href=#randn>randn</a>, <a href=#range>range</a> (or <a href=#seq>seq</a>),
 <a href=#remake>remake</a>, <a href=#repmat>repmat</a>, <a href=#reshape>reshape</a>, <a href=#reverse>reverse</a>, <a href=#round>round</a>, <a href=#rr>rr</a>,
@@ -338,7 +338,7 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <tr><td><a href=#ismember><code>ismember(x, table)</code></a></td><td> </td><td>Check if <code>x</code> is a member of <code>table</code>.</td></tr>
 <tr><td><a name=isvector></a><code>isvector(x)</code></td><td> </td><td>Check if <code>x</code> is a row/column vector of two or more numbers.</td></tr>
 <tr><td><a href=#iswindows><code>iswindows()</code></a></td><td> </td><td>Check if the operating system is Microsoft Windows.</td></tr>
-<tr><td><a href=img/misc.html#lagrangepoly><code>lagrangepoly(...)</code></a></td><td> </td><td>Return the Lagrange interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/polyn.html#lagrangepoly><code>lagrangepoly(...)</code></a></td><td> </td><td>Return the Lagrange interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
 <tr><td><a name=length></a><code>length(x)</code></td><td> </td><td>Return the length of a table or string.</td></tr>
 <tr><td><a href=img/gobjs.html><code>line(point1, point2, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a straight line.</td></tr>
 <tr><td><a href=#linsolve><code>linsolve(A, b, opt)</code></a></td><td> </td><td>Solve a linear system <code>Ax = b</code> and return the solution.</td></tr>
@@ -358,7 +358,7 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <tr><td><a href=#namedargs><code>namedargs(data, opts)</code></a></td><td> </td><td>Provide support for named arguments.</td></tr>
 <tr><td><a href=#nck><code>nchoosek(n, k, permq)</code></a></td><td> </td><td>Return the number of combinations or permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
 <tr><td><a href=#nck><code>nck(n, k)</code></a></td><td> </td><td>Return the number of combinations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
-<tr><td><a href=img/misc.html#newtonpoly><code>newtonpoly(...)</code></a></td><td> </td><td>Return the Newton interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/polyn.html#newtonpoly><code>newtonpoly(...)</code></a></td><td> </td><td>Return the Newton interpolating polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
 <tr><td><a href=#norm><code>norm(x)</code></a></td><td> </td><td>Return the Euclidean norm of a row/column vector <code>x</code>.</td></tr>
 <tr><td><a href=#nck><code>npk(n, k)</code></a></td><td> </td><td>Return the number of permutations of <code>n</code> items taken <code>k</code> at a time.</td></tr>
 <tr><td><a href=#ones><code>ones(m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> MathLua matrix of which each element is 1. If <code>m = 1</code>, return a table.</td></tr>
@@ -375,10 +375,10 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <tr><td><a href=#div><code>plus, minus, times, divide, div, mod</code></a></td><td> </td><td>The names of operations <code>+, -, *, /, //</code>, and <code>%</code>, respectively.</td></tr>
 <tr><td><a href=img/gobjs.html><code>point(x, y, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a point.</td></tr>
 <tr><td><a href=img/gobjs.html><code>polarcurve(r(t), trange, style, resolution, orientationq)</code></a></td><td> </td><td>Return a graphics object for <code><a href=img/plot.html>plot</a></code> to plot a polar curve.</td></tr>
-<tr><td><a href=img/misc.html#polyfit><code>polyfit(...)</code></a></td><td> </td><td>Return a polynomial of specified degree that best fits given data in a least-squares sense, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/polyn.html#polyfit><code>polyfit(...)</code></a></td><td> </td><td>Return a polynomial of specified degree that best fits given data in a least-squares sense, or the values of the polynomial at specified points.</td></tr>
 <tr><td><a href=img/gobjs.html><code>polygon(vertices, style)</code></a></td><td> </td><td>Return a graphics object for <code>plot</code> to plot a polygon.</td></tr>
-<tr><td><a href=img/misc.html#polynomial><code>polynomial(...)</code></a></td><td> </td><td>Return the polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
-<tr><td><a href=img/misc.html#polyval><code>polyval(coefs, x)</code></a></td><td> </td><td>Evaluate at <code>x</code> the value of a polynomial of which the coefficients are specified in a table <code>coefs</code>.</td></tr>
+<tr><td><a href=img/polyn.html#polynomial><code>polynomial(...)</code></a></td><td> </td><td>Return the polynomial, defined by given data, or the values of the polynomial at specified points.</td></tr>
+<tr><td><a href=img/polyn.html#polyval><code>polyval(coefs, x)</code></a></td><td> </td><td>Evaluate at <code>x</code> the value of a polynomial of which the coefficients are specified in a table <code>coefs</code>.</td></tr>
 <tr><td><a href=#powermod><code>powermod(b, n, m)</code></a></td><td> </td><td>Return the modular exponentiation <code>b<sup>n</sup> mod m</code>, i.e., the remainder of <code>b<sup>n</sup></code> divided by <code>m</code>.</td></tr>
 <tr><td><a href=#printf><code>printf(...)</code></a></td><td> </td><td>Print formatted text like <code>printf</code> in C/C++.</td></tr>
 <tr><td><a href=#prod><code>prod(A)</code></a></td><td> </td><td>If <code>A</code> is a table or MathLua row/column vector, return the product of its elements; if A is a <code>mxn</code> matrix, ...</td></tr>
@@ -936,7 +936,7 @@ MathLua: copy(A, {1, -1, 2}, B, {1, -1, 3})
 <li>If <code>A</code> is a <code>mxn</code> matrix with <code>n > 2</code> and <code>B = corr(A)</code>, <code>B</code> is a <code>nxn</code> symmetric
 matrix with <code>B[i][j]</code> being the linear correlation coefficient of the i-th and j-th columns of <code>A</code>.</li>
 </ol>
-<p>See also: <code><a href=img/misc.html#polyfit>polyfit</a></code>.</p>
+<p>See also: <code><a href=img/polyn.html#polyfit>polyfit</a></code>.</p>
 <pre>
 axisnotsquare()
 x = {0, 10, 20, 30, 40, 50, 60, 70, 80}
@@ -2922,6 +2922,8 @@ It can take two or more "named" arguments which can occur before an unnamed argu
 clear()
 plot({layout={width=600, height=400}}, sin, {xrange={0, 2*pi}})
 </pre>
+<hr>
+<h3>&rArr; <a href=lua5_5.html target=_blank>Lua 5.5 Manual</a> &nbsp; &nbsp; &rArr; <a href=https://www.lua.org/docs.html target=_blank>Official Lua Doc</a> &nbsp; &nbsp; &rArr; <a href=mathlua.html target=_blank>Getting Started with MathLua</a> &nbsp; &nbsp; &rArr; <a href=https://mathlua.github.io target=_blank>MathLua.github.io</a></h3>
 <hr>
 <h2 style="margin-left: 20px;"><a href=#top>Note</a></h2>
 <ol>
