@@ -2,8 +2,8 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MathLua Function Animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=0.8">
+<title>MathLua Animation</title>
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <style>
 label {
@@ -36,7 +36,7 @@ input:focus {outline: none;}
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
-function displaytitle() { return "Approximating <em>sin</em>(<em>x</em>)"; }
+function displaytitle() { return "<h3>Taylor series: Approximating <em>sin</em>(<em>x</em>)</h3>"; }
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 function mluaINext(x) {
 	x = I + x*mluaIStep;
