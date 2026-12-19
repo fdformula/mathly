@@ -87,9 +87,9 @@ function mluaUpdateTraces() {
 		let stpx2 = 6.2831853071795862, stpx1 = 0;
 		let stpx = (stpx2 - stpx1) / 500;
 		if (stpx > 0.0001) { for (let i = 0; i <= 6.2831853071795862; i += stpx) { t.push(i); }}
-		mluaTraces.push({ x: t.map(t => 2.2 + 1.6 * Math.cos(t)), y: t.map(t => 2.2 + 1.6 * Math.sin(t)), mode: 'lines', line: { simplify: false, color: 'white', width: 0.000000  }, fill: 'toself' });
+		mluaTraces.push({ x: t.map(t => 2.64 + 1.4 * Math.cos(t)), y: t.map(t => 2.64 + 1.4 * Math.sin(t)), mode: 'lines', line: { simplify: false, color: 'white', width: 0.000000  }, fill: 'toself' });
 	}
-	mluaTraces.push({ x: [0], y: [0.45], text: 'Math', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'white', size: 64.000000  } });
+	mluaTraces.push({ x: [0], y: [0.65], text: 'Math', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'white', size: 64.000000  } });
 	if (true) {
 		mluaTraces.push({ x: t.map(t => (5 + 2.9)*Math.cos(t + Math.PI/6)), y: t.map(t => (5 + 2.9)*Math.sin(t + Math.PI/6)), mode: 'lines', line: { simplify: false, color: 'grey', width: 2.000000 , dash: 'dash' }, fill: 'none' });
 	}
