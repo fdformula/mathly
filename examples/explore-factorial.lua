@@ -20,7 +20,7 @@ opts = {
     yaxis = { showgrid = false, zeroline = false, showticklabels = false }
   },
   enhancements = { -- data and functions to be converted to JavaScript code by MathLua
-    {x = 50, y = 64, text = '!"" + n + "!=" + factorial(n)', color = 'red', size = 20}
+    {x = 50, y = 64, text = '!!"" + n + "!=" + factorial(n)', color = 'red', size = 20}
   }
 }
 manipulate(fstr, opts)
