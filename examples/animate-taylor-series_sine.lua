@@ -60,7 +60,7 @@ opts = {
   javascript = string.format(jcode, maxI),
   layout = {
     width = 600, height = 300, square = false,
-    title = 'Approximating <em>sin</em>(<em>x</em>)'
+    title = '<h3>Taylor series: Approximating <em>sin</em>(<em>x</em>)</h3>'
   },
   enhancements = {
     {x = '@(t) t', y = '@(t) taylor(t)', color = 'red', width = 2}
