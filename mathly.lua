@@ -2892,7 +2892,7 @@ local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = 
 				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
 			elseif obj.text ~= nil then
 				local txt, s = obj.text, "'"
-				if txt:sub(1, 1) == '!' then txt, s = _to_jscript_expr(txt:sub(2)), '' end
+				if txt:sub(1, 2) == '!!' then txt, s = _to_jscript_expr(txt:sub(3)), '' end
 				trace = fmt("{ x: [%s], y: [%s], text: " .. s .. "%s" .. s .. ", mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: '%s', size: %f %s } }",
 										toJS(obj.x), toJS(obj.y), txt, color, obj.size or 10, style)
 				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
