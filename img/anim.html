@@ -100,6 +100,10 @@ With each parametric curve in <code>enhancements</code>, field <code>resolution<
 <li>For the parametric curve defined by <code>fstr</code> as in <code>animate(fstr, ...)</code>, if the range of the parameter <code>t = {a, b, ...}</code> varys as controls change,
 use a string containing controls for <code>a</code> and/or <code>b</code>. See <a href=../examples/square-spiral.lua target=_blank>examples/square-spiral.lua</a> and <a href=../examples/cycloid.lua target=_blank>examples/cycloid.lua</a>.
 </li>
+
+<li>If a component in <code>enhancements</code> is <code>text</code> and its string value starts with <code>!<code>, the substring following <code>!</code> is JavaScript code that returns a string. See <a href=../examples/explore-nk.lua target=_blank>examples/explore-nk.lua</a>.
+</li>
+
 </ol></p>
 
 <p>&#x2713; &nbsp; Let <code>animate</code> start playing an animation</p>
@@ -169,8 +173,8 @@ opts = {
     yaxis = { showgrid = false, zeroline = false, showticklabels = false }},
   enhancements = { -- data and functions to be converted to JavaScript code by MathLua
     {x = '@(t) 5.5 * cos(t)', y = '@(t) 5.5 * sin(t)', t = {0, 2 * pi}, color = 'darkblue', width = 0, fill = 'fs'},
-    {x = '@(t) 2.2 + 1.6 * cos(t)', y = '@(t) 2.2 + 1.6 * sin(t)', t = {0, 2 * pi}, color = 'white', width = 0, fill = 'fs'},
-    {x = 0, y = 0.45, text = 'Math', color = 'white', size = 64},
+    {x = '@(t) 2.64 + 1.4 * cos(t)', y = '@(t) 2.64 + 1.4 * sin(t)', t = {0, 2 * pi}, color = 'white', width = 0, fill = 'fs'},
+    {x = 0, y = 0.65, text = 'Math', color = 'white', size = 64},
     {x = '@(t) (5 + 2.9)*cos(t + Math.PI/6)', y = '@(t) (5 + 2.9)*sin(t + Math.PI/6)', color = 'grey', width = 2, style = "dash: 'dash'"},
     {x = '@(t) (5 + 2.9)*cos(T + Math.PI/4) + 1.6 * cos(t)', y = '@(t) (5 + 2.9)*sin(T + Math.PI/4) + 1.6 * sin(t)', color = 'darkblue', width = 0, t = {0, 2 * pi}, fill = 'fs'},
     {x = '(5 + 2.9)*cos(T + Math.PI/4)', y = '(5 + 2.9)*sin(T + Math.PI/4) + 0.5', text = 'Lua', color = 'white', size = 22}
