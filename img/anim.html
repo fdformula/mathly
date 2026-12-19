@@ -159,7 +159,7 @@ opts = {
 animate({'@(t) 2*cos(-t)', '@(t) 3*sin(-t)'}, opts)
 --<p><a href=../animations/ellipse.html target=_blank><img src=a3.png width=200></a>
 
--- Mathly around Lua
+-- Lua for Math
 fstr = {'@(t) 5 * cos(t)', '@(t) 5 * sin(t)'}
 opts = {
   p = {0, 1, 0.4}, t = {0, 2 * pi, 0.01}, xrange = {-10, 10}, width = 0, color = 'darkblue',
@@ -170,10 +170,10 @@ opts = {
   enhancements = { -- data and functions to be converted to JavaScript code by MathLua
     {x = '@(t) 5.5 * cos(t)', y = '@(t) 5.5 * sin(t)', t = {0, 2 * pi}, color = 'darkblue', width = 0, fill = 'fs'},
     {x = '@(t) 2.2 + 1.6 * cos(t)', y = '@(t) 2.2 + 1.6 * sin(t)', t = {0, 2 * pi}, color = 'white', width = 0, fill = 'fs'},
-    {x = 0, y = 0.7, text = 'Lua', color = 'white', size = 75},
-    {x = '@(t) (5 + 2.9) * cos(t + Math.PI/6)', y = '@(t) (5 + 2.9) * sin(t + Math.PI/6)', color = 'grey', width = 2, style = "dash: 'dash'"},
+    {x = 0, y = 0.45, text = 'Math', color = 'white', size = 64},
+    {x = '@(t) (5 + 2.9)*cos(t + Math.PI/6)', y = '@(t) (5 + 2.9)*sin(t + Math.PI/6)', color = 'grey', width = 2, style = "dash: 'dash'"},
     {x = '@(t) (5 + 2.9)*cos(T + Math.PI/4) + 1.6 * cos(t)', y = '@(t) (5 + 2.9)*sin(T + Math.PI/4) + 1.6 * sin(t)', color = 'darkblue', width = 0, t = {0, 2 * pi}, fill = 'fs'},
-    {x = '(5 + 2.9)*cos(T + Math.PI/4)', y = '(5 + 2.9)*sin(T + Math.PI/4) + 0.3', text = 'Mathly', color = 'white', size = 14}
+    {x = '(5 + 2.9)*cos(T + Math.PI/4)', y = '(5 + 2.9)*sin(T + Math.PI/4) + 0.5', text = 'Lua', color = 'white', size = 22}
   }
 }
 animate(fstr, opts)
