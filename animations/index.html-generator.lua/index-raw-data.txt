@@ -131,6 +131,7 @@ item: Shooting method by computing guesses || shooting-method-by-computing_guess
 
 <h3><a name=Miscellaneous href=#top>Miscellaneous</a></h3>
 item: Smiley face || smiley_face.html || a40.png || 100
+item: Have fun! || have-fun.html || fun.png || 100
 
 <script>update_tables();</script>
 <p></p>
