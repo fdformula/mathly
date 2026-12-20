@@ -70,6 +70,7 @@ Their MathLua source code might be found in the folder, <a href=https://github.c
 
 <h3><a name=Algebra href=#top>Algebra</a></h3>
 item: Animating <em>y = f</em>(<em>x</em>) || y=f(x).html || a1.png || 200
+item: Exploring linear functions || explore-linear-function.html || lf.png || 160
 item: Manipulating <em>y = a</em> (<em>x - h</em>)<sup>2</sup> + <em>k</em> || y=a(x-h)^2+k.html || a2.png || 250
 item: Manipulating <em>y = a</em> sin(<em>mx - h</em>) + <em>k</em> || y=asin(mx-h)+k.html || a3.png || 250
 item: Exploring <em>n<sup>k</sup></em> || explore-nk.html || nk.png || 160
