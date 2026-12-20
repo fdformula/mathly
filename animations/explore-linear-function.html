@@ -32,7 +32,7 @@ input:focus {outline: none;}
 <button type="button" title="Previous value" onclick="mluaaNext(-1)" style="width:48px;left:348px;top:60px;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mluaaNext(1)" style="width:48px;left:399px;top:60px;position:absolute">Next</button>
 <label for="mluaCtrla" style='top:60px;'>a:</label>
-<input type="range" id="mluaCtrla" min="-3" max="3" value="-3" style='left:72px;top:60px;' step="0.01"></input><span id="mluaCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
+<input type="range" id="mluaCtrla" min="-15" max="15" value="-15" style='left:72px;top:60px;' step="0.01"></input><span id="mluaCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
 <button type="button" title="Previous value" onclick="mluahNext(-1)" style="width:48px;left:348px;top:90px;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mluahNext(1)" style="width:48px;left:399px;top:90px;position:absolute">Next</button>
 <label for="mluaCtrlh" style='top:90px;'>h:</label>
@@ -104,7 +104,7 @@ var mluaTraces = [];
 const mluaxMin = -15, mluaxMax = 15, mluaxStep = 1;
 const mluayMin = -15, mluayMax = 15;
 const mluatMin = -15, mluatMax = 15, mluatStep = 1;
-const mluaaMin = -3, mluaaMax = 3, mluaaStep = 0.01;
+const mluaaMin = -15, mluaaMax = 15, mluaaStep = 0.01;
 const mluahMin = -15, mluahMax = 15, mluahStep = 0.5;
 const mluakMin = -15, mluakMax = 15, mluakStep = 1;
 
