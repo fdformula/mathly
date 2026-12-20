@@ -3040,8 +3040,10 @@ input:focus {outline: none;}
 	file:write(fmt(s, 74, top))
 	file:write(fmt([[
 <script type="text/javascript">
-function displaytext() { return ""; } // to be overwritten
-function displaytitle() { return "%s"; }
+function initialize(){} // all 3 can be overwritten
+function displaytitle(){return "%s"}
+function displaytext(){return ""}
+
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 ]], title or ''))
 	for i = qq(_anmt_animateq, 2, 1), #cs do
@@ -3151,9 +3153,8 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 			file:write("const mlua" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mlua" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mlua" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
-	file:write("\nfunction mluaUpdateTraces() {\n	mluaTraces = [];\n") -- // mluaTraces = new Array(); mluaTraces.splice(0); ... no good
+	file:write("\nfunction mluaUpdateTraces() {\n  initialize();\n  mluaTraces = [];\n") -- // mluaTraces = new Array(); mluaTraces.splice(0); ... no good
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
-
 	if type(tr[2]) == 'string' then
 		if type(tr[1]) == 'string' then
 			file:write(fmt(
@@ -3170,8 +3171,8 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements, resolution)
 	if _anmt_animateq then file:write("	mluaPlayButtnTxt();\n") end
 	file:write([[
-	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
+	document.getElementById("displaytext").innerHTML = displaytext();
 }
 
 mluaUpdateTraces();
