@@ -101,8 +101,10 @@ With each parametric curve in <code>enhancements</code>, field <code>resolution<
 use a string containing controls for <code>a</code> and/or <code>b</code>. See <a href=../examples/square-spiral.lua target=_blank>examples/square-spiral.lua</a> and <a href=../examples/cycloid.lua target=_blank>examples/cycloid.lua</a>.<br><br></li>
 
 <li>If a component in <code>enhancements</code> is <code>text</code> and its string value starts with <code>!<code>, the substring following <code>!</code> is JavaScript code that returns a string.
-This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>exploring n<sup>k</sup></a> and <a href=../examples/explore-factorial.lua target=_blank>exploring n!</a>.
-</li>
+This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>exploring n<sup>k</sup></a> and <a href=../examples/explore-factorial.lua target=_blank>exploring n!</a>.<br><br></li>
+
+<li>Though it can be very rare, we can define a JavaScript function <code>initialize()</code> to do some operations before <code>animate(...)</code> or <code>manipulate(...)</code> plots a new frame.
+Because <code>displaytext()</code> is the last command for updating a frame, we can redefine the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
 
 </ol></p>
 
