@@ -3001,7 +3001,7 @@ input:focus {outline: none;}
 	end
 	file:write(fmt(s, plotly_engine, w, h, 50 + 30 * qq(#cs > 1, #cs - 2, 0), w))
 	local top, shift = 60, 0
-	if #cs > 0 then shift = max(map(function(x) return #x end, _anmt_cs_labels)) end
+	if #cs > 0 then shift = max(map(function(s) return #(s:gsub('<.->', '')) end, _anmt_cs_labels)) end
 	shift = 8 * shift
 	for i = 1, #cs do
 		s = ''
