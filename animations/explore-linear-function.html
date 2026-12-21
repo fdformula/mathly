@@ -29,22 +29,22 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:500px;height:600px;display:inline-block;top:80px;position:absolute;"></div>
 <span id='title' style="width:500px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mluaaNext(-1)" style="width:48px;left:348px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluaaNext(1)" style="width:48px;left:399px;top:60px;position:absolute">Next</button>
-<label for="mluaCtrla" style='top:60px;'>a:</label>
-<input type="range" id="mluaCtrla" min="-15" max="15" value="-15" style='left:72px;top:60px;' step="0.01"></input><span id="mluaCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
-<button type="button" title="Previous value" onclick="mluahNext(-1)" style="width:48px;left:348px;top:90px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluahNext(1)" style="width:48px;left:399px;top:90px;position:absolute">Next</button>
-<label for="mluaCtrlh" style='top:90px;'>h:</label>
-<input type="range" id="mluaCtrlh" min="-15" max="15" value="-15" style='left:72px;top:90px;' step="0.5"></input><span id="mluaCtrlhvalue" style="left:293px;top:90px;position:absolute">&nbsp;</span>
-<button type="button" title="Previous value" onclick="mluakNext(-1)" style="width:48px;left:348px;top:120px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluakNext(1)" style="width:48px;left:399px;top:120px;position:absolute">Next</button>
-<label for="mluaCtrlk" style='top:120px;'>k:</label>
-<input type="range" id="mluaCtrlk" min="-15" max="15" value="-15" style='left:72px;top:120px;' step="1"></input><span id="mluaCtrlkvalue" style="left:293px;top:120px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mluaaNext(-1)" style="width:48px;left:356px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluaaNext(1)" style="width:48px;left:407px;top:60px;position:absolute">Next</button>
+<label for="mluaCtrla" style='top:60px;'>k:</label>
+<input type="range" id="mluaCtrla" min="-15" max="15" value="-15" style='left:80px;top:60px;' step="0.01"></input><span id="mluaCtrlavalue" style="left:301px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mluahNext(-1)" style="width:48px;left:356px;top:90px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluahNext(1)" style="width:48px;left:407px;top:90px;position:absolute">Next</button>
+<label for="mluaCtrlh" style='top:90px;'>x<sub>0</sub>:</label>
+<input type="range" id="mluaCtrlh" min="-15" max="15" value="-15" style='left:80px;top:90px;' step="0.5"></input><span id="mluaCtrlhvalue" style="left:301px;top:90px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mluakNext(-1)" style="width:48px;left:356px;top:120px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mluakNext(1)" style="width:48px;left:407px;top:120px;position:absolute">Next</button>
+<label for="mluaCtrlk" style='top:120px;'>y<sub>0</sub>:</label>
+<input type="range" id="mluaCtrlk" min="-15" max="15" value="-15" style='left:80px;top:120px;' step="1"></input><span id="mluaCtrlkvalue" style="left:301px;top:120px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:150px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // all 3 can be overwritten
-function displaytitle(){return "<em>y = a</em> (<em>x - h</em>) + <em>k</em>"}
+function displaytitle(){return "<em>y = k</em> (<em>x - x<sub>0</sub></em>) + <em>y<sub>0</sub></em>"}
 function displaytext(){return ""}
 
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
