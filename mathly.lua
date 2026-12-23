@@ -2741,6 +2741,30 @@ function _to_jscript_expr(s)
 	return s
 end
 
+local _to_jscript_expr_str = [[
+function to_jscript_expr(s) {
+	var p = [
+		["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+		"abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
+		"pow", "random", "round", "sqrt", "trunc",
+		["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
+		["ArcS", "Math.asin"], ["ArcC", "Math.acos"], ["ArcT", "Math.atan"]
+	];
+	for (let i = 0; i < p.length; i++) {
+	  var r, n;
+		if (typeof p[i] === 'string') {
+			r = new RegExp(p[i], 'g');
+			n = "Math." + p[i]
+		} else {
+			r = new RegExp(p[i][0], 'g');
+			n = p[i][1]
+		}
+		s = s.replaceAll(r, n)
+	}
+	return s
+}
+]]
+
 local function _anmt_adjust_traces(traces)
 	if type(traces) ~= 'table' or type(traces[1]) ~= 'table' then
 		error(_anmt_act .. '(...): enhancements must be a list of lists.')
@@ -2786,6 +2810,8 @@ local function _anmt_scan_controls(str, cs, rs, opts)
 	end
 end
 
+local mluaFx, mluaFy = nil, nil
+
 local function _anmt_parse_args(fstr, opts)
 	_anmt_cs_labels = {} -- ~[i], label of ith control
 	local cs, rs = {}, {} -- ~[i], ith control, range of ith control
@@ -2822,8 +2848,9 @@ local function _anmt_parse_args(fstr, opts)
 		if x ~= '' then
 			_, xexpr = string.match(x, _anmt_fregex)
 			_, yexpr = string.match(y, _anmt_fregex)
+
 			s = x .. ' ' .. yexpr
-		elseif type(fstr[1]) == 'table' then -- fstr = {{...}, {...}, ...}
+		elseif type(fstr[1]) == 'table' then
 			error(_anmt_act .. "(fstr, ...): fstr can't be a table of tables.")
 		end
 	elseif fstr ~= nil then
@@ -2855,6 +2882,7 @@ local function _anmt_parse_args(fstr, opts)
 
 	local title = nil
 	if type(opts.layout) == 'table' then title = opts.layout.title end
+	mluaFx, mluaFy = jxexpr, jyexpr
 	return cs, rs, xr, opts.yrange, tr, title, xexpr, yexpr, jxexpr, jyexpr, opts.enhancements, jscode
 end -- _anmt_parse_args
 
@@ -2926,9 +2954,9 @@ local function _amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enh
 	if jyexpr ~= nil then -- fstr is nil
 		local fmt, s = string.format, '{ '
 		if xexpr == nil then
-			s = s .. fmt("x: x, y: x.map(x => %s),", jyexpr)
+			s = s .. "x: x, y: x.map(x => (function(x) { const f = new Function('x', 'return ' + mluaFy); return f(x)})(x)),"
 		else -- parametric eqs
-			s = s .. fmt("x: t.map(t => %s), y: t.map(t => %s),", jxexpr, jyexpr)
+			s = s .. "x: t.map(t => (function(t) { const f = new Function('t', 'return ' + mluaFx); return f(t)})(t)), y: t.map(t => (function(t) { const f = new Function('t', 'return ' + mluaFy); return f(t)})(t)),"
 		end
 		s = s .. " mode: 'lines', line: { simplify: false"
 		if opts.color ~= nil then s = s .. ", color: '" .. opts.color .. "'" end
@@ -2990,7 +3018,7 @@ input:focus {outline: none;}
 <span id='title' style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 ]]
-	local w, h, optsq, layout, resolution = 800, 600, type(opts) == 'table', nil, 500
+	local w, h, optsq, layout, resolution, tboxq = 800, 600, type(opts) == 'table', nil, 500, false
 	if optsq then
 		if opts.resolution ~= nil and type(opts.resolution) == 'number' then
 			resolution = max({500, abs(opts.resolution)})
@@ -3011,6 +3039,7 @@ input:focus {outline: none;}
 		if opts[c] and opts[c].checkbox then
 			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mluaCtrl' .. c .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[c].label or '') .. ':</label>\n')
 		elseif opts[c] and opts[c].textbox then
+			tboxq = true
 			file:write(
 				'<label for=mluaCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
 				'<input type=text id=mluaCtrl' .. c .. ' style="left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
@@ -3054,6 +3083,7 @@ function displaytext(){return ""}
 
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 ]], title or ''))
+	if tboxq then file:write(_to_jscript_expr_str) end
 	for i = qq(_anmt_animateq, 2, 1), #cs do
 		local c = cs[i]
 		if opts[c] and _is_slider(c, opts) then
@@ -3072,6 +3102,13 @@ function mlua%sNext(x) {
 ]], c, c, c, c, c, c, c, c, c))
 		end
 	end
+
+	if xexpr then
+		file:write('var mluaFx = "' .. mluaFx .. '", ' .. 'mluaFy = "' .. mluaFy .. '";\n')
+	else
+		file:write('var mluaFy = "' .. mluaFy .. '";\n')
+	end
+
 	if _anmt_animateq then
 		file:write([[
 
@@ -3151,9 +3188,9 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	-- X, Y, T - values at the last/present point of a curve
 	if _anmt_animateq then
 		if xexpr ~= nil then
-			file:write(fmt("let mluaTmp = t[t.length - 1];\nif (true) { const t = mluaTmp; X = %s; Y = %s; T = mluaTmp; }\n", jxexpr, jyexpr))
+			file:write("let tmp = t[t.length - 1];\nif (true) {const t = tmp; X = (function(t) {const f = new Function('t', 'return ' + mluaFx); return f(t)})(t); Y = (function(t) {const f = new Function('t', 'return ' + mluaFy); return f(t)})(t); T = tmp}\n")
 		else
-			file:write(fmt("let mluaTmp = x[x.length - 1];\nif (true) { const x = mluaTmp; X = mluaTmp; Y = %s; }\n", jyexpr))
+			file:write("let tmp = x[x.length - 1];\nif (true) {const x = tmp; X = tmp; Y = (function(x) {const f = new Function('x', 'return ' + mluaFy); return f(x)})(x)}\n")
 		end
 	end
 
@@ -3235,13 +3272,13 @@ var mluaNewCs = [], mluaOldCs = []])
 					tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
 					qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution)))
 			end
-			file:write(fmt("	if (true) { const t = T; X = %s; Y = %s; };\n", jxexpr, jyexpr))
+			file:write("	if (true) { const t = T; X = (function(t) {const f = new Function('t', 'return ' + mluaFx); return f(t)})(t); Y = (function(t) {const f = new Function('t', 'return ' + mluaFy); return f(t)})(t)};\n")
 		else
 			file:write(fmt(
 				"	x = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }; t = x;\n	X = x[x.length - 1];",
 				tostring(xr[1]), tostring(xr[2]), qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
 				qq(xr[1] > 0, '+', '-'), tostring(abs(xr[1])), tostring((xr[2] - xr[1]) / resolution)))
-			file:write(fmt("	if (true) { const x = X; Y = %s; T = x; };\n", jyexpr))
+			file:write("	if (true) { const x = X; Y = (function(x) {const f = new Function('x', 'return ' + mluaFy); return f(x)})(x); T = x; };\n")
 		end
 	end
 
@@ -3283,12 +3320,12 @@ var mluaNewCs = [], mluaOldCs = []])
 
 ]])
 	for i = 1, #cs do -- slider event handlers
-		local evt = (type(opts.javascript_slider_events) == 'table' and opts.javascript_slider_events[cs[i]]) or ''
+		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[cs[i]]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
 			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
 		elseif opts[cs[i]] and opts[cs[i]].textbox then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mluaCtrl' .. cs[i] .. '.value}});\n')
+			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mluaCtrl' .. cs[i] .. '.value; ' .. evt .. '}});\n')
 		else
 			s = [[
 document.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value;
