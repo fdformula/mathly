@@ -1,9 +1,10 @@
 letter_width = 3
-txt = 'Have Fun!                  ' -- trimming spaces? in case users edit the generated HTML file
+title = 'Have Fun!'
+max_count = 36
 
 jscode = [[
 function updateX() {
-  const txt = ']] .. txt .. [[';
+  const txt = a;
   if (mluaGlobal1.length == 0 || mluaGlobal1[0] == false) {
     if (mluaGlobal.length > 0) { mluaGlobal.length = 0; }
     for (let i = 0; i < txt.length; i++) {
@@ -24,22 +25,15 @@ function f(i) {
 }
 
 function displaytext() {
-  if (mluaGlobal1.length == 0) { // x values must be updated next
-    mluaGlobal1.push(false);
-  } else {
-    mluaGlobal1[0] = false;
-  };
+   if (mluaGlobal1.length == 0) { // x values must be updated next
+     mluaGlobal1.push(false);
+   } else {
+     mluaGlobal1[0] = false;
+   };
   return '';
 }
 ]]
 
-function letter(c)
-  if c == '!' then
-    return '\\!'
-  else
-    return c
-  end
-end
 
 function color()
   local names = {
@@ -77,43 +71,19 @@ end
 fstr = {'@(t) t', '@(t) sin(t)'}
 opts = {
   t = {0, 100, 0.01}, xrange = {0, 100}, yrange = {-40, 128}, width = 1,
-  controls = 'p',
+  a = {textbox = true, label = 'Text', default = 'Have Fun!'},
+  controls = 'ap',
   javascript = jscode, color = 'white',
   layout = {
     width = 600, height = 250, -- more flat? smaller height
-    square = false, title = '<h3>' .. txt .. '</h3>',
+    square = false, title = '<h3>' .. title .. '</h3>',
     xaxis = { showgrid = false, zeroline = false, showticklabels = false },
     yaxis = { showgrid = false, zeroline = false, showticklabels = false }
   },
-  enhancements = { -- data and functions to be converted to JavaScript code by MathLua
-    {x = '105 - mluaGlobal[00]', y = '64 * ( 1 + f(00))', text = letter(txt:sub(01, 01)), color = color(), size = 28},
-    {x = '105 - mluaGlobal[01]', y = '64 * ( 1 + f(01))', text = letter(txt:sub(02, 02)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[02]', y = '64 * ( 1 + f(02))', text = letter(txt:sub(03, 03)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[03]', y = '64 * ( 1 + f(03))', text = letter(txt:sub(04, 04)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[04]', y = '64 * ( 1 + f(04))', text = letter(txt:sub(05, 05)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[05]', y = '64 * ( 1 + f(05))', text = letter(txt:sub(06, 06)), color = color(), size = 28},
-    {x = '105 - mluaGlobal[06]', y = '64 * ( 1 + f(06))', text = letter(txt:sub(07, 07)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[07]', y = '64 * ( 1 + f(07))', text = letter(txt:sub(08, 08)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[08]', y = '64 * ( 1 + f(08))', text = letter(txt:sub(09, 09)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[09]', y = '64 * ( 1 + f(09))', text = letter(txt:sub(10, 10)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[10]', y = '64 * ( 1 + f(10))', text = letter(txt:sub(11, 11)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[11]', y = '64 * ( 1 + f(11))', text = letter(txt:sub(12, 12)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[12]', y = '64 * ( 1 + f(12))', text = letter(txt:sub(13, 13)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[13]', y = '64 * ( 1 + f(13))', text = letter(txt:sub(14, 14)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[14]', y = '64 * ( 1 + f(14))', text = letter(txt:sub(15, 15)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[15]', y = '64 * ( 1 + f(15))', text = letter(txt:sub(16, 16)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[16]', y = '64 * ( 1 + f(16))', text = letter(txt:sub(17, 17)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[17]', y = '64 * ( 1 + f(17))', text = letter(txt:sub(18, 18)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[18]', y = '64 * ( 1 + f(18))', text = letter(txt:sub(19, 19)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[19]', y = '64 * ( 1 + f(19))', text = letter(txt:sub(20, 20)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[20]', y = '64 * ( 1 + f(20))', text = letter(txt:sub(21, 21)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[21]', y = '64 * ( 1 + f(21))', text = letter(txt:sub(22, 22)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[22]', y = '64 * ( 1 + f(22))', text = letter(txt:sub(23, 23)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[23]', y = '64 * ( 1 + f(23))', text = letter(txt:sub(24, 24)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[24]', y = '64 * ( 1 + f(24))', text = letter(txt:sub(25, 25)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[25]', y = '64 * ( 1 + f(25))', text = letter(txt:sub(26, 26)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[26]', y = '64 * ( 1 + f(26))', text = letter(txt:sub(27, 27)), color = color(), size = 20},
-    {x = '105 - mluaGlobal[27]', y = '64 * ( 1 + f(27))', text = letter(txt:sub(28, 28)), color = color(), size = 20},
-  }
+  enhancements = {}
 }
+for i = 1, max_count do
+  local I = i - 1
+  opts.enhancements[i] = {x = '105 - mluaGlobal[' .. I .. ']', y = '64 * ( 1 + f(' .. I .. '))', text = '!a.substring( ' .. I .. ',' .. i .. ')', color = color(), size = 20}
+end
 animate(fstr, opts)
