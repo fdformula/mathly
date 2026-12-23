@@ -2771,7 +2771,7 @@ local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y,
 			local i = #cs + 1
 			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c
 			rs[i] = opts[c]
-			if opts[c].listbox == nil and opts[c].checkbox == nil then
+			if _is_slider(c, opts) then
 				if rs[i][3] == nil then rs[i][3] = qq(rs[i][1] > rs[i][2], -1, 1) end
 			end
 		else
@@ -2949,6 +2949,8 @@ local function _anmt_layout_opts(axis, fmt, file) -- axis = layout.xaxis & yaxis
 	end
 end
 
+function _is_slider(c, opts) return not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
+
 local function _write_manipulate_html(fname, cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode, opts)
 	local file, fmt = io.open(fname, "w"), string.format
 	if file == nil then
@@ -2984,7 +2986,7 @@ input:focus {outline: none;}
 </style>
 </head>
 <body>
-<div id="mathlyDiv" style="width:%dpx;height:%dpx;display:inline-block;top:%dpx;position:absolute;"></div>
+<div id="mluaDiv" style="width:%dpx;height:%dpx;display:inline-block;top:%dpx;position:absolute;"></div>
 <span id='title' style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 ]]
@@ -3004,22 +3006,28 @@ input:focus {outline: none;}
 	if #cs > 0 then shift = max(map(function(s) return #(s:gsub('<.->', '')) end, _anmt_cs_labels)) end
 	shift = 8 * shift
 	for i = 1, #cs do
+		local c = cs[i]
 		s = ''
-		if opts[cs[i]] and opts[cs[i]].checkbox then
-			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mluaCtrl' .. cs[i] .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[cs[i]].label or '') .. ':</label>\n')
-		elseif opts[cs[i]] and opts[cs[i]].listbox then
-			file:write('<label for=mluaCtrl' .. cs[i] .. ' style="top:' .. top .. 'px;">' .. (opts[cs[i]].label or '') .. ':</label>\n')
-			file:write('<select id=mluaCtrl' .. cs[i] .. ' size=' .. (opts[cs[i]].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
-			local default = opts[cs[i]].default or 1
-			for j = 1, #(opts[cs[i]].listbox) do
-				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[cs[i]].listbox[j] .. '</option>\n')
+		if opts[c] and opts[c].checkbox then
+			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mluaCtrl' .. c .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[c].label or '') .. ':</label>\n')
+		elseif opts[c] and opts[c].textbox then
+			file:write(
+				'<label for=mluaCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
+				'<input type=text id=mluaCtrl' .. c .. ' style="left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
+		elseif opts[c] and opts[c].listbox then
+			file:write(
+				'<label for=mluaCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
+				'<select id=mluaCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
+			local default = opts[c].default or 1
+			for j = 1, #(opts[c].listbox) do
+				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[c].listbox[j] .. '</option>\n')
 			end
 			file:write('</select>\n')
 		else
 			s = [[<label for="mluaCtrl%s" style='top:%dpx;'>%s:</label>
 <input type="range" id="mluaCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mluaCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
 ]]
-			s = fmt(s, cs[i], top, _anmt_cs_labels[i], cs[i], tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), cs[i], 285 + shift, top)
+			s = fmt(s, c, top, _anmt_cs_labels[i], c, tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), c, 285 + shift, top)
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
@@ -3027,11 +3035,11 @@ input:focus {outline: none;}
 <button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
 <button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
 ]], 340+shift, top, 411+shift, top, 474+shift, top))
-		elseif opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
+		elseif opts[c] and _is_slider(c, opts) then
 			file:write(fmt([[
 <button type="button" title="Previous value" onclick="mlua%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mlua%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
-]], cs[i], 340+shift, top, cs[i], 391+shift, top))
+]], c, 340+shift, top, c, 391+shift, top))
 		end
 		top = top + 30
 		file:write(s)
@@ -3047,7 +3055,8 @@ function displaytext(){return ""}
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 ]], title or ''))
 	for i = qq(_anmt_animateq, 2, 1), #cs do
-	  if opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
+		local c = cs[i]
+		if opts[c] and _is_slider(c, opts) then
 			file:write(fmt([[
 function mlua%sNext(x) {
 	x = %s + x*mlua%sStep;
@@ -3060,7 +3069,7 @@ function mlua%sNext(x) {
 	mluaCtrl%s.value = x;
 	document.getElementById("mluaCtrl%svalue").innerHTML = x;
 }
-]], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i], cs[i]))
+]], c, c, c, c, c, c, c, c, c))
 		end
 	end
 	if _anmt_animateq then
@@ -3109,15 +3118,18 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	end
 
 	for i = 1, #cs do -- values of controls
-		local v = rs[i].default;
-		if (opts[cs[i]] and opts[cs[i]].checkbox) then
+		local c, v = cs[i], rs[i].default;
+		if (opts[c] and opts[c].checkbox) then
 		  v = v or false
-			file:write(fmt("mluaCtrl%s.checked = %s;\nvar %s = %s;\n", cs[i], tostring(v), cs[i], tostring(v)))
+			file:write(fmt("mluaCtrl%s.checked = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
+		elseif (opts[c] and opts[c].textbox) then
+		  v = v or ''
+			file:write(fmt("mluaCtrl%s.value = '%s';\nvar %s = '%s';\n", c, tostring(v), c, v))
 		else
-			v = v or (opts[cs[i]] and opts[cs[i]].listbox and 1) or rs[i][1]
-			file:write(fmt("mluaCtrl%s.value = %s;\nvar %s = %s;\n", cs[i], tostring(v), cs[i], tostring(v)))
+			v = v or (opts[c] and opts[c].listbox and 1) or rs[i][1]
+			file:write(fmt("mluaCtrl%s.value = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
 		end
-	end -- why Number(...)? Values of sliders in JavaScript are STRINGS!
+	end
 
 	if not _anmt_animateq then file:write("p = 1;\n") end
 	if xexpr ~= nil then -- parametric eqs
@@ -3149,7 +3161,7 @@ var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 						 ";\nconst mluayMin = " .. tostring(yr[1]) .. ", mluayMax = " .. tostring(yr[2]) .. ";\n")
 	file:write("const mluatMin = " .. tostring(tr[1]) .. ", mluatMax = " .. tostring(tr[2]) .. ", mluatStep = " .. tostring(tr[3] or 1) .. ";\n")
 	for i = 1, #cs do
-		if opts[cs[i]] and opts[cs[i]].listbox == nil and opts[cs[i]].checkbox == nil then
+		if opts[cs[i]] and _is_slider(cs[i], opts) then
 			file:write("const mlua" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mlua" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mlua" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
@@ -3181,7 +3193,7 @@ const mluaInitData = mluaTraces;
 var mluaNewCs = [], mluaOldCs = []])
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
-		file:write("99999999") -- each control is numeric
+		file:write(qq(opts[cs[i]] and opts[cs[i]].textbox, '"!!!!!!"', "9999999"))
 	end
 	file:write("];\n\nfunction mluaAnimatePlot() {\n")
 	if _anmt_animateq then
@@ -3197,8 +3209,10 @@ var mluaNewCs = [], mluaOldCs = []])
 	end
 
 	for i = 1, #cs do -- values of controls
-		local s = '	%s = ' .. qq(opts[cs[i]] and opts[cs[i]].checkbox, "mluaCtrl%s.checked;\n", "Number(mluaCtrl%s.value);\n")
-		file:write(fmt(s, cs[i], cs[i]))
+		local c = cs[i]
+		if opts[c] == nil or opts[c].textbox == nil then -- reset a textbox variable only when Enter is hit
+			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mluaCtrl' .. c .. '.checked', 'Number(mluaCtrl' .. c .. '.value)') .. ';\n')
+		end -- why Number(..)? Values of sliders in JScript are strings
 	end
 
 	if _anmt_animateq then
@@ -3231,7 +3245,7 @@ var mluaNewCs = [], mluaOldCs = []])
 		end
 	end
 
-	file:write("	// has any controls changed?\n	mluaNewCs = [") -- new values of controls
+	file:write("\n	// has any control changed?\n	mluaNewCs = [") -- new values of controls
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
 		file:write(cs[i])
@@ -3239,27 +3253,26 @@ var mluaNewCs = [], mluaOldCs = []])
 	file:write("];\n")
 
 	if #cs == 1 then
-		file:write("	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }\n")
+		file:write("	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return }\n")
 	else
 		file:write(fmt([[
-	var unchangedq = true;
+	var cq = false; // any change?
 	for (let i = 0; i < %d; i++) {
-		if (Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001) {
-			unchangedq = false; break;
+		if (typeof mluaNewCs[i] === "string") {
+			cq = mluaOldCs[i] != mluaNewCs[i]
+		} else {
+			cq = Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001
 		}
+		if (cq) { break }
 	}
-	if (unchangedq) { return; }
+	if (!cq) { return }
 ]], #cs))
 	end
 
-	file:write("	mluaOldCs = [") -- new values of controls
-	for i = 1, #cs do
-		if i > 1 then file:write(", ") end
-		file:write(cs[i])
-	end
-	file:write([[]; // update values of controls
+	file:write("	mluaOldCs = [...mluaNewCs];\n\n")
+	file:write([[
 	mluaUpdateTraces();
-	Plotly.animate('mathlyDiv', {
+	Plotly.animate('mluaDiv', {
 		data: mluaTraces,
 		traces: mluaTraces.keys() // update all traces
 	}, {
@@ -3273,18 +3286,20 @@ var mluaNewCs = [], mluaOldCs = []])
 		local evt = (type(opts.javascript_slider_events) == 'table' and opts.javascript_slider_events[cs[i]]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() { ' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '; });\n')
+			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
+		elseif opts[cs[i]] and opts[cs[i]].textbox then
+			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mluaCtrl' .. cs[i] .. '.value}});\n')
 		else
 			s = [[
 document.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value;
-mluaCtrl%s.addEventListener("input", function() { %sdocument.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value; });
+mluaCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value});
 ]]
 			file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
 		end
 	end
 	file:write([[
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+Plotly.newPlot('mluaDiv', mluaInitData, mluaLayout);
 mluaAnimatePlot();
 mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
