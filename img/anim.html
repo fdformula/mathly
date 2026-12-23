@@ -57,7 +57,11 @@ Besides, to change the status of a control, we must assign a new value to the la
 
 &#x2713; &nbsp; If a math expression is entered in a text box, we may call JavaScript function <code>to_jscript_expr(expr)</code> to convert it to a JavaScript math expression. Say, <code>sin, acos, pi</code> etc. will be converted to
 <code>Math.sin, Math.acos, Math.PI</code>, respectively. And the commonly used exponentiation (power) operator <code>^</code> will also be converted to <code>**</code>. Do NOT enter the prefix <code>Math.</code> for any JavaScript math
-function because, say, <code>Math.exp</code> will simply be converted to <code>Math.Math.exp</code>.
+function because, say, <code>Math.exp</code> will simply be converted to <code>Math.Math.exp</code>.<br><br>
+
+Global variables <code>mluaFx</code> and <code>mluaFy</code> are accessible to JavaScript code. In <code>animate(fstr, ...)</code>, if <code>fstr = '@(x) 5*x*sin(x^2)'</code> is a string defining <code>y = f(x)</code>, <code>mluaFx</code> is
+undefined, while <code>mluaFy</code> is a JavaScript math expression, <code>'5*x*Math.sin(x**2)'</code>. If, say, <code>fstr = {'@(t) cos(t)', '@(t) 2*sin(t)'}</code> is a table defining a parametric curve,
+<code>mluaFx = 'Math.cos(t)'</code> and <code>mluaFy = '2*Math.sin(t)'</code> are <code>x(t)</code> and <code>y(t)</code>, respectively.
 <pre>
 fstr = '@(x) (b - 1)*sin(a*x)'
 opts = {
@@ -127,8 +131,7 @@ Because <code>displaytext()</code> is the last command for updating a frame, we 
 <p>Click the Pause button first. Then, click the Play slider and drag all the way to the end of the slider to show the entire graph if necessary. Now, manipulate the parameters.
 </blockquote>
 
-<pre>require('mathly')
-
+<pre>
 fstr = '@(x) x^2'
 opts = {
   xrange = {-6, 6}, yrange = {-2, 40},
