@@ -26,7 +26,7 @@ input:focus {outline: none;}
 </style>
 </head>
 <body>
-<div id="mathlyDiv" style="width:600px;height:250px;display:inline-block;top:50px;position:absolute;"></div>
+<div id="mluaDiv" style="width:600px;height:250px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
@@ -34,10 +34,14 @@ input:focus {outline: none;}
 <button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
 <label for="mluaCtrlp" style='top:60px;'>Play:</label>
 <input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
-<span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
+<label for=mluaCtrla style="top:90px;">Text:</label>
+<input type=text id=mluaCtrla style="left:96px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<span id="displaytext" style="left:74px;top:120px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
-function displaytext() { return ""; } // to be overwritten
-function displaytitle() { return "<h3>Have Fun!                  </h3>"; }
+function initialize(){} // all 3 can be overwritten
+function displaytitle(){return "<h3>Have Fun!</h3>"}
+function displaytext(){return ""}
+
 var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
 
 var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
@@ -60,8 +64,11 @@ const mluaLayout = {
 };
 
 var mluaCtrlp = document.getElementById('mluaCtrlp');
+var mluaCtrla = document.getElementById('mluaCtrla');
 mluaCtrlp.value = 0;
 var p = 0;
+mluaCtrla.value = 'Have Fun!';
+var a = 'Have Fun!';
 for (let i = 0; i <= p * (100 + 0) - 0; i += 0.2) { t.push(i); }
 let mluaTmp = t[t.length - 1];
 if (true) { const t = mluaTmp; X = t; Y = Math.sin(t); T = mluaTmp; }
@@ -72,11 +79,12 @@ const mluayMin = -40, mluayMax = 128;
 const mluatMin = 0, mluatMax = 100, mluatStep = 0.01;
 
 function mluaUpdateTraces() {
-	mluaTraces = [];
+  initialize();
+  mluaTraces = [];
 
   // vvvvv user's javascript vvvvv
 function updateX() {
-  const txt = 'Have Fun!                  ';
+  const txt = a;
   if (mluaGlobal1.length == 0 || mluaGlobal1[0] == false) {
     if (mluaGlobal.length > 0) { mluaGlobal.length = 0; }
     for (let i = 0; i < txt.length; i++) {
@@ -97,53 +105,61 @@ function f(i) {
 }
 
 function displaytext() {
-  if (mluaGlobal1.length == 0) { // x values must be updated next
-    mluaGlobal1.push(false);
-  } else {
-    mluaGlobal1[0] = false;
-  };
+   if (mluaGlobal1.length == 0) { // x values must be updated next
+     mluaGlobal1.push(false);
+   } else {
+     mluaGlobal1[0] = false;
+   };
   return '';
 }
   // ^^^^^ user's javascript ^^^^^
 
 	mluaTraces.push({ x: t.map(t => t), y: t.map(t => Math.sin(t)), mode: 'lines', line: { simplify: false, color: 'white', width: 1 }, fill: 'none' });
-	mluaTraces.push({ x: [105 - mluaGlobal[00]], y: [64 * ( 1 + f(00))], text: 'H', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Blue', size: 28.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[01]], y: [64 * ( 1 + f(01))], text: 'a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Goldenrod', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[02]], y: [64 * ( 1 + f(02))], text: 'v', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Cyan', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[03]], y: [64 * ( 1 + f(03))], text: 'e', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Aquamarine', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[04]], y: [64 * ( 1 + f(04))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'OrangeRed', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[05]], y: [64 * ( 1 + f(05))], text: 'F', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkOrange', size: 28.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[06]], y: [64 * ( 1 + f(06))], text: 'u', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Red', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[07]], y: [64 * ( 1 + f(07))], text: 'n', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightSalmon', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[08]], y: [64 * ( 1 + f(08))], text: '\!', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'SlateBlue', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[09]], y: [64 * ( 1 + f(09))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkTurquoise', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[10]], y: [64 * ( 1 + f(10))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumAquamarine', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[11]], y: [64 * ( 1 + f(11))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'BlueViolet', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[12]], y: [64 * ( 1 + f(12))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkSeaGreen', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[13]], y: [64 * ( 1 + f(13))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Maroon', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[14]], y: [64 * ( 1 + f(14))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'BlanchedAlmond', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[15]], y: [64 * ( 1 + f(15))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Chartreuse', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[16]], y: [64 * ( 1 + f(16))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Tomato', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[17]], y: [64 * ( 1 + f(17))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightBlue', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[18]], y: [64 * ( 1 + f(18))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'RoyalBlue', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[19]], y: [64 * ( 1 + f(19))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkOrange', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[20]], y: [64 * ( 1 + f(20))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Wheat', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[21]], y: [64 * ( 1 + f(21))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'GreenYellow', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[22]], y: [64 * ( 1 + f(22))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Aquamarine', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[23]], y: [64 * ( 1 + f(23))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Bisque', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[24]], y: [64 * ( 1 + f(24))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightSlateGray', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[25]], y: [64 * ( 1 + f(25))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkCyan', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[26]], y: [64 * ( 1 + f(26))], text: ' ', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Blue', size: 20.000000  } });
-	mluaTraces.push({ x: [105 - mluaGlobal[27]], y: [64 * ( 1 + f(27))], text: '', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Sienna', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[0]], y: [64 * ( 1 + f(0))], text: a.substring( 0,1), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkViolet', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[1]], y: [64 * ( 1 + f(1))], text: a.substring( 1,2), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Lime', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[2]], y: [64 * ( 1 + f(2))], text: a.substring( 2,3), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumPurple', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[3]], y: [64 * ( 1 + f(3))], text: a.substring( 3,4), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Gold', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[4]], y: [64 * ( 1 + f(4))], text: a.substring( 4,5), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightPink', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[5]], y: [64 * ( 1 + f(5))], text: a.substring( 5,6), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'YellowGreen', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[6]], y: [64 * ( 1 + f(6))], text: a.substring( 6,7), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumAquamarine', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[7]], y: [64 * ( 1 + f(7))], text: a.substring( 7,8), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DimGray', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[8]], y: [64 * ( 1 + f(8))], text: a.substring( 8,9), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Silver', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[9]], y: [64 * ( 1 + f(9))], text: a.substring( 9,10), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Gold', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[10]], y: [64 * ( 1 + f(10))], text: a.substring( 10,11), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumTurquoise', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[11]], y: [64 * ( 1 + f(11))], text: a.substring( 11,12), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Aquamarine', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[12]], y: [64 * ( 1 + f(12))], text: a.substring( 12,13), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightGray', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[13]], y: [64 * ( 1 + f(13))], text: a.substring( 13,14), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Brown', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[14]], y: [64 * ( 1 + f(14))], text: a.substring( 14,15), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Lime', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[15]], y: [64 * ( 1 + f(15))], text: a.substring( 15,16), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'BurlyWood', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[16]], y: [64 * ( 1 + f(16))], text: a.substring( 16,17), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Cyan', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[17]], y: [64 * ( 1 + f(17))], text: a.substring( 17,18), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightPink', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[18]], y: [64 * ( 1 + f(18))], text: a.substring( 18,19), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'RosyBrown', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[19]], y: [64 * ( 1 + f(19))], text: a.substring( 19,20), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Peru', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[20]], y: [64 * ( 1 + f(20))], text: a.substring( 20,21), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Fuchsia', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[21]], y: [64 * ( 1 + f(21))], text: a.substring( 21,22), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumSlateBlue', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[22]], y: [64 * ( 1 + f(22))], text: a.substring( 22,23), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Tan', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[23]], y: [64 * ( 1 + f(23))], text: a.substring( 23,24), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Coral', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[24]], y: [64 * ( 1 + f(24))], text: a.substring( 24,25), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightCoral', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[25]], y: [64 * ( 1 + f(25))], text: a.substring( 25,26), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkOrchid', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[26]], y: [64 * ( 1 + f(26))], text: a.substring( 26,27), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'SeaGreen', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[27]], y: [64 * ( 1 + f(27))], text: a.substring( 27,28), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'LightSkyBlue', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[28]], y: [64 * ( 1 + f(28))], text: a.substring( 28,29), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'MediumAquamarine', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[29]], y: [64 * ( 1 + f(29))], text: a.substring( 29,30), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'RebeccaPurple', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[30]], y: [64 * ( 1 + f(30))], text: a.substring( 30,31), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Violet', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[31]], y: [64 * ( 1 + f(31))], text: a.substring( 31,32), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'DarkSlateBlue', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[32]], y: [64 * ( 1 + f(32))], text: a.substring( 32,33), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Gray', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[33]], y: [64 * ( 1 + f(33))], text: a.substring( 33,34), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'CornflowerBlue', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[34]], y: [64 * ( 1 + f(34))], text: a.substring( 34,35), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Aqua', size: 20.000000  } });
+	mluaTraces.push({ x: [105 - mluaGlobal[35]], y: [64 * ( 1 + f(35))], text: a.substring( 35,36), mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'Fuchsia', size: 20.000000  } });
 	mluaPlayButtnTxt();
-	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
+	document.getElementById("displaytext").innerHTML = displaytext();
 }
 
 mluaUpdateTraces();
 const mluaInitData = mluaTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999];
+var mluaNewCs = [], mluaOldCs = [9999999, "!!!!!!"];
 
 function mluaAnimatePlot() {
 	if (mluaAutoPlayq) {
@@ -152,16 +168,27 @@ function mluaAnimatePlot() {
 		if (x > 1) { mluaCtrlp.value = '0'; }
 		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
 	}
-	p = Number(mluaCtrlp.value);
+  p = Number(mluaCtrlp.value);
 	t = []; for (let i = 0; i <= p * (100 + 0) - 0; i += 0.2) { t.push(i); };
 	T = t[t.length - 1];
 	if (true) { const t = T; X = t; Y = Math.sin(t); };
-	// has any controls changed?
-	mluaNewCs = [p];
-	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
-	mluaOldCs = [p]; // update values of controls
+
+	// has any control changed?
+	mluaNewCs = [p, a];
+	var cq = false; // any change?
+	for (let i = 0; i < 2; i++) {
+		if (typeof mluaNewCs[i] === "string") {
+			cq = mluaOldCs[i] != mluaNewCs[i]
+		} else {
+			cq = Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001
+		}
+		if (cq) { break }
+	}
+	if (!cq) { return }
+	mluaOldCs = [...mluaNewCs];
+
 	mluaUpdateTraces();
-	Plotly.animate('mathlyDiv', {
+	Plotly.animate('mluaDiv', {
 		data: mluaTraces,
 		traces: mluaTraces.keys() // update all traces
 	}, {
@@ -171,9 +198,10 @@ function mluaAnimatePlot() {
 }
 
 document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
-mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
+mluaCtrlp.addEventListener("input", function() {document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value});
+document.getElementById("mluaCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mluaCtrla.value}});
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
+Plotly.newPlot('mluaDiv', mluaInitData, mluaLayout);
 mluaAnimatePlot();
 mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
 </script>
