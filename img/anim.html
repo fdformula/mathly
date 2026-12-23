@@ -48,12 +48,16 @@ We can use <code>opts.controls</code> to control the order of controls displayed
 <li>When the value or status of a control is affected by the change of some other controls, we can use option <code>javascript_slider_events</code> to
 handle such kind of events. See example <a href=../examples/standard-normal-distribution.lua>standard-normal-distribution.lua</a>.<br><br>
 
-A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mluaCtrl</code>. A control, say, <code>c</code> and its full name <code>mluaCtrlc</code> are both accessible by JavaScript.
+&#x2713; &nbsp; A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mluaCtrl</code>. A control, say, <code>c</code> and its full name <code>mluaCtrlc</code> are both accessible by JavaScript.
 We may change the value or status of a control like <code>mluaCtrlc.value = 100</code> if control <code>c</code> is a slider, a list box, a text box, or <code>mluaCtrlc.checked = true</code> if control <code>c</code> is a check box.
 <br><br>For any control <code>c</code>, though <code>c</code> and <code>mluaCtrlc.value</code> (or <code>mluaCtrlc.checked</code>) usually are the same, the latter always has the newest value.
 Besides, to change the status of a control, we must assign a new value to the latter.<br><br>
 
-New input in a text box is accepted (or submitted) only when the Enter key is hit.
+&#x2713; &nbsp; New input in a text box is accepted (or submitted) only when the Enter key is hit.<br><br>
+
+&#x2713; &nbsp; If a math expression is entered in a text box, we may call JavaScript function <code>to_jscript_expr(expr)</code> to convert it to a JavaScript math expression. Say, <code>sin, acos, pi</code> etc. will be converted to
+<code>Math.sin, Math.acos, Math.PI</code>, respectively. And the commonly used exponentiation (power) operator <code>^</code> will also be converted to <code>**</code>. Do NOT enter the prefix <code>Math.</code> for any JavaScript math
+function because, say, <code>Math.exp</code> will simply be converted to <code>Math.Math.exp</code>.
 <pre>
 fstr = '@(x) (b - 1)*sin(a*x)'
 opts = {
