@@ -14,7 +14,7 @@ function displaytext() {
     y.push((1 + 1/i)**i);
   }
   x.push(I); y.push(v);
-  mluaTraces.push({x: x, y: y, mode: "markers", marker: {size: 4, color: 'green'}});
+  mlTraces.push({x: x, y: y, mode: "markers", marker: {size: 4, color: 'green'}});
   return '(1 + 1/' + I + ')<sup>' + I + '</sup> = ' + v + ' (error: ' + Math.abs(Math.E - v) + ')';
 }
 ]]

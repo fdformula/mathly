@@ -10,11 +10,11 @@ jcode = [[
   function plotgrids(hx, hy) {
     let x = a, y = c;
     for (i = 0; i <= m; i++) {
-      mluaTraces.push({ x: [x, x], y: [c, d], mode: 'lines', line: { color: 'green', width: 1  } });
+      mlTraces.push({ x: [x, x], y: [c, d], mode: 'lines', line: { color: 'green', width: 1  } });
       x += hx;
     }
     for (i = 0; i <= n; i++) {
-      mluaTraces.push({ x: [a, b], y: [y, y], mode: 'lines', line: { color: 'green', width: 1  } });
+      mlTraces.push({ x: [a, b], y: [y, y], mode: 'lines', line: { color: 'green', width: 1  } });
       y += hy;
     }
   }
@@ -43,7 +43,7 @@ jcode = [[
         y = c;
         for (j = 0; j < n; j++ ) {
           let X = x + hx * Math.random(), Y = y + hy * Math.random();
-          mluaTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 6  } });
+          mlTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 6  } });
           s += f(X, Y);
           y += hy;
         }
@@ -53,7 +53,7 @@ jcode = [[
       for (i = 1; i <= m; i++) {
         let y = ystart;
         for (j = 1; j <= n; j++) {
-          mluaTraces.push({ x: [x], y: [y], mode: 'markers', marker: { color: 'red', size: 6  } });
+          mlTraces.push({ x: [x], y: [y], mode: 'markers', marker: { color: 'red', size: 6  } });
           s += f(x, y);
           y += hy;
         }
@@ -62,11 +62,11 @@ jcode = [[
     }
 
     // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-    x = mluaxMax + 1;
-    for (i = 0; i < mluamMax; i++) {
-      y = mluayMax + 1
-      for (j = 0; j < mluanMax; j++) {
-        mluaTraces.push({ x: [x], y: [y], mode: 'markers'});
+    x = mlxMax + 1;
+    for (i = 0; i < mlmMax; i++) {
+      y = mlyMax + 1
+      for (j = 0; j < mlnMax; j++) {
+        mlTraces.push({ x: [x], y: [y], mode: 'markers'});
         y += hy;
       }
       x += hx;
@@ -77,7 +77,7 @@ jcode = [[
   function displaytext() { const s = sum(); return s + ' (Exact value: 48)'; }
 ]]
 
-fstr = '@(x) mluayMax + 5' -- any curve outside of the graph
+fstr = '@(x) mlyMax + 5' -- any curve outside of the graph
 opts = {
   m = {1, 32, 1, default = 8, label = 'X Subintervals'},
   n = {1, 32, 1, default = 8, label = 'Y Subintervals'},

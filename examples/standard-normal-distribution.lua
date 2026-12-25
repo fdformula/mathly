@@ -1,10 +1,10 @@
 maxx = 6
 
 slider_event_handler_jcode = {
-  a = 'if (k == 1) { mluaCtrla.value = -' .. tostring(maxx) .. '}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrla.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}', -- events on control a
-  b = 'if (k == 2) { mluaCtrlb.value = ' .. tostring(maxx) .. '}; if (mluaCtrlc.checked && k > 2) { let a = Math.abs(mluaCtrlb.value); mluaCtrla.value = -a; mluaCtrlb.value = a;}',  -- events on control b
-  c = 'if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }',
-  k = 'if (mluaCtrlc.checked && mluaCtrlk.value > 2) { let a = Math.min(Math.abs(mluaCtrla.value), Math.abs(mluaCtrlb.value)); mluaCtrla.value = -a; mluaCtrlb.value = a;}; if (mluaCtrlk.value < 3) { mluaCtrlc.checked = false; }'
+  a = 'if (k == 1) { mlCtrla.value = -' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrla.value); mlCtrla.value = -a; mlCtrlb.value = a;}', -- events on control a
+  b = 'if (k == 2) { mlCtrlb.value = ' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrlb.value); mlCtrla.value = -a; mlCtrlb.value = a;}',  -- events on control b
+  c = 'if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }',
+  k = 'if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }'
 }
 
 jcode = [[
@@ -69,10 +69,10 @@ jcode = [[
     } else if (k == 2) {
       b = maxx;
     }
-    mluaCtrla.value = a;
-    document.getElementById("mluaCtrlavalue").innerHTML = a;
-    mluaCtrlb.value = b;
-    document.getElementById("mluaCtrlbvalue").innerHTML = b;
+    mlCtrla.value = a;
+    document.getElementById("mlCtrlavalue").innerHTML = a;
+    mlCtrlb.value = b;
+    document.getElementById("mlCtrlbvalue").innerHTML = b;
 
     var s = ''
     if (a < b) {

@@ -16,12 +16,12 @@ jcode = [[
 ]]
 fstr = '@(x) a * (x - h) + k'
 opts = {
-  a = {-3, 3, 0.01, default = 3}, h = {-15, 15, 0.5, default = 1}, k = {-15, 15, default = 0},
+  a = {-15, 15, 0.01, default = 3, label = 'k'}, h = {-15, 15, 0.5, default = 1, label = 'x<sub>0</sub>'}, k = {-15, 15, default = 0, label = 'y<sub>0</sub>'},
   xrange = {-15, 15}, yrange = {-15, 15},
   javascript = jcode,
   layout = {
     width = 500, height = 600, square = true,
-    title = "<em>y = a</em> (<em>x - h</em>) + <em>k</em>"
+    title = "<em>y = k</em> (<em>x - x<sub>0</sub></em>) + <em>y<sub>0</sub></em>"
   },
   enhancements = {
     {x = 'h', y = 'k', point = true, color = 'red', size = 10},

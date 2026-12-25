@@ -43,7 +43,7 @@ jcode = [[
   newcurve.x = newcurve.x.map(x => x + c)
   newcurve.y = newcurve.y.map(y => y + d)
   newcurve.mode  = 'lines'; newcurve.line  = {simplify: false};
-  mluaTraces.push(newcurve);
+  mlTraces.push(newcurve);
   function displaytext() { return 'A shear is applied ' + (q? 'before' : 'after') + ' a rotation.'; }
 ]]
 

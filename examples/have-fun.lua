@@ -5,30 +5,30 @@ max_count = 36
 jscode = [[
 function updateX() {
   const txt = a;
-  if (mluaGlobal1.length == 0 || mluaGlobal1[0] == false) {
-    if (mluaGlobal.length > 0) { mluaGlobal.length = 0; }
+  if (mlGlobal1.length == 0 || mlGlobal1[0] == false) {
+    if (mlGlobal.length > 0) { mlGlobal.length = 0; }
     for (let i = 0; i < txt.length; i++) {
-      mluaGlobal.push(100 - X - i*]] .. letter_width .. [[);
+      mlGlobal.push(100 - X - i*]] .. letter_width .. [[);
     };
-    if (mluaGlobal1.length == 0) {
-      mluaGlobal1.push(true);
+    if (mlGlobal1.length == 0) {
+      mlGlobal1.push(true);
     } else {
-      mluaGlobal1[0] = true;
+      mlGlobal1[0] = true;
     }
   }
 }
 function f(i) {
-  if (mluaGlobal1.length == 0 || mluaGlobal1[0] == false) {
+  if (mlGlobal1.length == 0 || mlGlobal1[0] == false) {
     updateX();
   }
-  return Math.sin(0.1*mluaGlobal[i]); // 0.1? more flat
+  return Math.sin(0.1*mlGlobal[i]); // 0.1? more flat
 }
 
 function displaytext() {
-   if (mluaGlobal1.length == 0) { // x values must be updated next
-     mluaGlobal1.push(false);
+   if (mlGlobal1.length == 0) { // x values must be updated next
+     mlGlobal1.push(false);
    } else {
-     mluaGlobal1[0] = false;
+     mlGlobal1[0] = false;
    };
   return '';
 }
@@ -84,6 +84,6 @@ opts = {
 }
 for i = 1, max_count do
   local I = i - 1
-  opts.enhancements[i] = {x = '105 - mluaGlobal[' .. I .. ']', y = '64 * ( 1 + f(' .. I .. '))', text = '!a.substring( ' .. I .. ',' .. i .. ')', color = color(), size = 20}
+  opts.enhancements[i] = {x = '105 - mlGlobal[' .. I .. ']', y = '64 * ( 1 + f(' .. I .. '))', text = '!a.substring( ' .. I .. ',' .. i .. ')', color = color(), size = 20}
 end
 animate(fstr, opts)

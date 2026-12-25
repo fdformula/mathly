@@ -16,12 +16,12 @@ jscode = [[
     for (let i = 1; i < I; i++) {
       yi = yi + f(xi, yi)*h; ys.push(yi);
       xi = xi + h; xs.push(xi);
-      mluaTraces.push({x: [xs[i-1], xs[i] ], y: [ys[i-1], ys[i] ], mode: 'lines+markers', line: style});
+      mlTraces.push({x: [xs[i-1], xs[i] ], y: [ys[i-1], ys[i] ], mode: 'lines+markers', line: style});
     }
 
     // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-    for (let i = 1; i <= mluaIMax; i ++) {
-      mluaTraces.push({x: [mluaxMax + 10], y: [mluayMax + 10], mode: 'markers'})
+    for (let i = 1; i <= mlIMax; i ++) {
+      mlTraces.push({x: [mlxMax + 10], y: [mlyMax + 10], mode: 'markers'})
     }
   }
 

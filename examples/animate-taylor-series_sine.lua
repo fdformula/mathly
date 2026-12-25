@@ -8,23 +8,23 @@ mathly = require('mathly')
 jcode = [[
 const maxI = %d;
 function taylorCoeffs() { // coefficients of the first maxI terms of the Taylor series
-  // mluaGlobal = []; // unnecessary
+  // mlGlobal = []; // unnecessary
   var sign = 1;
   let factorial = 1;
   for(let i = 0; i < maxI; i++) {
     const I = 2 * i;
     if (I > 0) { factorial *= I * (I + 1); }
-    mluaGlobal.push(sign / factorial);  // global variable mluaGlobal is used to save the coefficients of Taylor series
+    mlGlobal.push(sign / factorial);  // global variable mlGlobal is used to save the coefficients of Taylor series
     sign *= -1;
   }
 }
 
-if (mluaGlobal.length == 0) { taylorCoeffs(); }
+if (mlGlobal.length == 0) { taylorCoeffs(); }
 
 function taylor(x) { // evaluate the first I terms of the Taylor series at x
   var sum = 0, X = x, xx = x * x;
   for(let i = 0; i < I; i++) {
-    sum += mluaGlobal[i] * X;
+    sum += mlGlobal[i] * X;
     X *= xx;
   }
   return sum;
