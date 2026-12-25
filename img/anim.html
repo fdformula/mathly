@@ -8,7 +8,7 @@
 </head>
 <body>
 <div>
-<h2><a href=../mathly.html#m>MathLua: </a><code><a href=#animate>animate</a>, <a href=#manipulate>manipulate</a></code></a></h2>
+<h2><a href=../mathly.html#m>MathLua: </a><code><a href=#animate>animate</a>, <a href=#manipulate>manipulate</a></code></a>, <a href=#tools>JavaScript Tools</a></h2>
 <p></p>
 <h3>&bull; &nbsp; <a name=animate href=../mathly.html#m><code>animate(fstr, opts)</code></a></h3>
 <p>See also: <code><a href=#manipulate>manipulate</a></code>, <a href=../animations/index.html target=_blank>Gallery of Math Animations</a>.</p>
@@ -123,7 +123,8 @@ Because <code>displaytext()</code> is the last command for updating a frame, we 
 <blockquote>
 <p>At a specific moment? Set the <code>default</code> value of the reserved control <code>p</code>, hooked to the Play slider, like <code>p = { default = x }</code> where <code>x</code> is between 0 (beginning, default) and 1 (end).</p>
 <p>At a specific speed? Add option <code>speed = n</code>. It is equivalent to pressing the button Slower (Faster) <code>|n|</code> times if <code>n</code> is negative (positive).</p>
-<p>See <a href="../examples/smiley_face.lua">smiley_face.lua</a>.</p>
+<p>By waiting, i.e., on pause. Add option <code>stop = true</code> for the pursoe.</p>
+<p>See <a href="../examples/smiley_face.lua">smiley_face.lua</a> and <a href="../examples/parametric-curves-general.lua">parametric-curves-general.lua</a>.</p>
 </blockquote>
 
 <p>&#x2713; &nbsp; Let <code>animate</code> work like <code>manipulate</code>.
@@ -433,6 +434,26 @@ manipulate(fstr, opts)
 </pre>
 </div>
 <p></p>
+<h3>&bull; &nbsp; <a href=#top name=tools>MathLua JavaScript Tools</a></h3>
+<p>If JavaScript code is needed, it can call the following JavaScript functions provided by Lua.</p>
+<table><tbody>
+<tr><td width=250><code>to_jscript_expr(s)</code></td><td>Convert a math expression in string s and return a JavaScript expression. E.g., ^, sin, and pi are converted to **, Math.sin and Math.PI, respectively.</td></tr>
+<tr><td><code>update_ranges(s, tq)</code></td><td>Scan string s for information about the ranges of parameter <code>t</code> (of parametric and polar curves), <code>x</code>, and <code>y</code>, and update automatically if needed. For parametric and polar curves, <code>tq = true</code>. Otherwise, <code>tq = false</code>.</td></tr>
+<tr><td><code>update_size(s)</code></td><td>Scan string s for information about the width and height of the region in which graphs are plotted, and update automatically if needed.</td></tr>
+<tr><td><code>set_square_aspect_ratio(b)</code></td><td>Set the square aspect ratio to 1 if <code>b = true</code>. Otherwise, it is removed.</td></tr>
+<tr><td><code>show_axes(b)</code></td><td>Show, if <code>b = true</code>, or hide axes.</td></tr>
+<tr><td><code>change_color(i)</code></td><td>Change the color of the (main) graph. It chooses the i-th color of the list of Aquamarine, Black, Blue, Brown, Cyan, DarkBlue, Gray, Green, LightBlue,
+    Lime, Magenta, Maroon, Olive, Orange, Pink, Purple, Red, Silver, and Yellow.</td></tr>
+</tbody></table>
+<p>See the following examples:</p>
+<table><tbody>
+<tr><td>1. <a href="..\examples\f(x)-general.lua" target=_blank>f(x)-general.lua</a><br><br>
+<a href="../animations/f(x)-general.html" target=_blank><img src=../animations/img/fg.png width=90></a><br><br></td></tr>
+<tr><td>2. <a href="..\examples\parametric-curves-general.lua" target=_blank>parametric-curves-general.lua</a><br><br>
+<a href="../animations/parametric-curves-general.html" target=_blank><img src=../animations/img/pag.png width=90></a><br><br></td></tr>
+<tr><td>3. <a href="..\examples\polar-curves-general.lua" target=_blank>polar-curves-general.lua</a><br><br>
+<a href="../animations/polar-curves-general.html" target=_blank><img src=../animations/img/pog.png width=90></a></td></tr>
+</tbody></table>
 <hr>
 <h3>&rArr; <a href=../mathly.html target=_blank>MathLua Manual</a> &nbsp; &nbsp; &rArr; <a href=../mathlua.html target=_blank>Getting Started with MathLua</a> &nbsp; &nbsp; &rArr; <a href=https://mathlua.github.io target=_blank>MathLua.github.io</a></h3>
 </body>
