@@ -4,7 +4,7 @@ opts = {
   a = {textbox = true, default = 't', label = 'x(t)'},
   b = {textbox = true, default = 't^2', label = 'y(t)'},
   c = {textbox = true, default = 'trange={-6, 6}, xrange={-6, 6}, yrange={-40, 40}, resolution=500', label = 'Ranges'},
-  d = {textbox = true, default = 'width=500, height=500', label = 'Size'},
+  d = {textbox = true, default = 'width=450, height=450', label = 'Size'},
   e = {checkbox = true, default = false, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
   i = {listbox = {

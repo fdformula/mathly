@@ -3,7 +3,7 @@ opts = {
   xrange = {-6, 6}, yrange = {-2, 36},
   a = {textbox = true, default = 'x^2', label = 'f(x)'},
   b = {textbox = true, default = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500', label = 'Ranges'},
-  c = {textbox = true, default = 'width=500, height=500', label = 'Size'},
+  c = {textbox = true, default = 'width=450, height=450', label = 'Size'},
   d = {checkbox = true, default = false, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
   i = {listbox = {

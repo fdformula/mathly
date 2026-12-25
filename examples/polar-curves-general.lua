@@ -6,7 +6,7 @@ opts = {
   b = {textbox = true, default = 'cos(3*t)*cos(t)', label = 'x(t)'},
   c = {textbox = true, default = 'cos(3*t)*sin(t)', label = 'y(t)'},
   d = {textbox = true, default = 'trange={0, 2*pi}, xrange={-1.1, 1.1}, yrange={-1.1, 1.1}, resolution=500', label = 'Ranges'},
-  e = {textbox = true, default = 'width=500, height=500', label = 'Size'},
+  e = {textbox = true, default = 'width=450, height=450', label = 'Size'},
   f = {checkbox = true, default = true, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
   i = {listbox = {
