@@ -57,6 +57,7 @@ window.addEventListener("resize", () => {
 Their MathLua source code might be found in the folder, <a href=https://github.com/fdformula/mathly/tree/main/examples>examples</a>.</p>
 <h3>Contents</h3>
 <ol>
+<li><a href=#General>General Graphing Tools</a><br><br></li>
 <li><a href=#Algebra>Algebra</a></li>
 <li><a href=#Calculus>Calculus</a></li>
 <li><a href=#Parametric>Parametric Curves</a></li>
@@ -67,6 +68,11 @@ Their MathLua source code might be found in the folder, <a href=https://github.c
 <li><a href=#Miscellaneous>Miscellaneous</a></li>
 <p></p>
 </ol>
+
+<h3><a href=#top name=General>General Graphing Tools</a></h3>
+item: Plotting y = f(x) || f(x)-general.html || fg.png || 100
+item: Plotting parametric curves || parametric-curves-general.html || pag.png || 80
+item: Plotting polar curves || polar-curves-general.html || pog.png || 120
 
 <h3><a name=Algebra href=#top>Algebra</a></h3>
 item: Exploring y = k(x - x<sub>0</sub>) + y<sub>0</sub> || explore-linear-function.html || lf.png || 160
