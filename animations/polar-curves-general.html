@@ -26,21 +26,26 @@ input:focus {outline:none;}
 </style>
 </head>
 <body>
-<div id=mlDiv style="width:450px;height:450px;display:inline-block;top:230px;position:absolute;"></div>
+<div id=mlDiv style="width:450px;height:450px;display:inline-block;top:260px;position:absolute;"></div>
 <span id='title' style="width:450px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<label for=mlCtrla style="top:60px;">r(t):</label>
-<input type=text id=mlCtrla style="left:112px;top:60px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlb style="top:90px;">x(t):</label>
-<input type=text id=mlCtrlb style="left:112px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlc style="top:120px;">y(t):</label>
-<input type=text id=mlCtrlc style="left:112px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrld style="top:150px;">Ranges:</label>
-<input type=text id=mlCtrld style="left:112px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrle style="top:180px;">Size:</label>
-<input type=text id=mlCtrle style="left:112px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrli style="top:210px;">Color:</label>
-<select id=mlCtrli size=1 style="position:absolute;left:112px;top:210px;">
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:388px;top:60px;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:459px;top:60px;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:522px;top:60px;position:absolute">Faster</button>
+<label for="mlCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:112px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:333px;top:60px;position:absolute">&nbsp;</span>
+<label for=mlCtrla style="top:90px;">r(t):</label>
+<input type=text id=mlCtrla style="left:112px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlb style="top:120px;">x(t):</label>
+<input type=text id=mlCtrlb style="left:112px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlc style="top:150px;">y(t):</label>
+<input type=text id=mlCtrlc style="left:112px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrld style="top:180px;">Ranges:</label>
+<input type=text id=mlCtrld style="left:112px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrle style="top:210px;">Size:</label>
+<input type=text id=mlCtrle style="left:112px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrli style="top:240px;">Color:</label>
+<select id=mlCtrli size=1 style="position:absolute;left:112px;top:240px;">
 	<option value=1 selected></option>
 	<option value=2>Aquamarine</option>
 	<option value=3>Black</option>
@@ -62,9 +67,9 @@ input:focus {outline:none;}
 	<option value=19>Silver</option>
 	<option value=20>Yellow</option>
 </select>
-<label style="top:240px;"><input type="checkbox" id="mlCtrlf" style="left:58px;width:auto;flex-shrink:0;" checked>Square:</label>
-<label style="top:270px;"><input type="checkbox" id="mlCtrlg" style="left:58px;width:auto;flex-shrink:0;" checked>Axes:</label>
-<span id="displaytext" style="left:74px;top:300px;position:absolute">&nbsp;</span>
+<label style="top:270px;"><input type="checkbox" id="mlCtrlf" style="left:58px;width:auto;flex-shrink:0;" checked>Square:</label>
+<label style="top:300px;"><input type="checkbox" id="mlCtrlg" style="left:58px;width:auto;flex-shrink:0;" checked>Axes:</label>
+<span id="displaytext" style="left:74px;top:330px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // all 3 can be overwritten
 function displaytitle(){return "<h3>Polar Curves: r = r(t)</h3>"}
@@ -158,7 +163,19 @@ function change_color(i) {
 
 var mlFx = "Math.cos(3*t)*Math.cos(t)";
 var mlFy = "Math.cos(3*t)*Math.sin(t)";
-
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() {mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'}
+function mlPlay() {mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt()}
+function mlSpeedUp(step) {
+  mlAutoPlayq = true; mlPlayButtnTxt();
+  if (mlIntervalId != null) clearInterval(mlIntervalId);
+  mlInterval -= step;
+  if (mlInterval <= 0) mlInterval = 10;
+  mlIntervalId = setInterval(mlAnimatePlot, mlInterval)
+}
+var mlCtrlpstep = 0.01;
+mlAutoPlayq = false
 var mlLayout = {
   xaxis:{range:[-1.1, 1.1]},
   yaxis:{range:[-1.1, 1.1], scaleanchor:'x', scaleratio:1},
@@ -170,6 +187,7 @@ var mlxMin = -1.1, mlxMax = 1.1, mlxStep = 0.00044;
 var mlyMin = -1.1, mlyMax = 1.1;
 var mlResolution = 5000;
 
+var mlCtrlp = document.getElementById('mlCtrlp');
 var mlCtrla = document.getElementById('mlCtrla');
 var mlCtrlb = document.getElementById('mlCtrlb');
 var mlCtrlc = document.getElementById('mlCtrlc');
@@ -178,6 +196,8 @@ var mlCtrle = document.getElementById('mlCtrle');
 var mlCtrli = document.getElementById('mlCtrli');
 var mlCtrlf = document.getElementById('mlCtrlf');
 var mlCtrlg = document.getElementById('mlCtrlg');
+mlCtrlp.value = 1;
+var p = 1;
 mlCtrla.value = 'cos(3*t)';
 var a = 'cos(3*t)';
 mlCtrlb.value = 'cos(3*t)*cos(t)';
@@ -198,13 +218,16 @@ var g = true;
 var mltMin = 0, mltMax = 6.2831853071795862;
 var mltStep = (mltMax - mltMin) / mlResolution;
 
-p = 1;
 for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
+let tmp = t[t.length - 1];
+if (true) {const t = tmp; X = eval(mlFx); Y = eval(mlFy); T = tmp}
+const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
 
 function mlUpdateTraces() {
   initialize();
   mlTraces = [];
   mlTraces.push({x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)), mode:'lines', line:{simplify:false}, fill: 'none'});
+  mlPlayButtnTxt();
   document.getElementById("title").innerHTML = displaytitle();
   document.getElementById("displaytext").innerHTML = displaytext();
 }
@@ -212,17 +235,27 @@ function mlUpdateTraces() {
 mlUpdateTraces();
 const mlInitData = mlTraces;
 
-var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
+  if (mlAutoPlayq) {
+    let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+    mlCtrlp.value = String(x);
+    if (x > 1) mlCtrlp.value = '0';
+    document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
+  }
+  p = Number(mlCtrlp.value);
   i = Number(mlCtrli.value);
   f = mlCtrlf.checked;
   g = mlCtrlg.checked;
+  t = []; for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
+  T = t[t.length - 1];
+  if (true) {const t = T; X = eval(mlFx); Y = eval(mlFy)};
 
   // has any control changed?
-  mlNewCs = [a, b, c, d, e, i, f, g];
+  mlNewCs = [p, a, b, c, d, e, i, f, g];
   var cq = false; // any change?
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 9; i++) {
     if (typeof mlNewCs[i] === "string")
       cq = mlOldCs[i] != mlNewCs[i];
     else
@@ -242,6 +275,8 @@ function mlAnimatePlot() {
   });
 }
 
+document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
+mlCtrlp.addEventListener("input", function() {document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value});
 document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mlCtrla.value; a = a.trim(); mlCtrla.value = a; b = '(' + a + ') * cos(t)'; mlCtrlb.value = b; mlFx = to_jscript_expr(b); c = '(' + a + ') * sin(t)'; mlCtrlc.value = c; mlFy = to_jscript_expr(c);; }});
 document.getElementById("mlCtrlb").addEventListener("keydown", function(e) {if (e.key === "Enter") {b = mlCtrlb.value; a = a.trim(); mlCtrla.value = a; b = '(' + a + ') * cos(t)'; mlCtrlb.value = b; mlFx = to_jscript_expr(b); c = '(' + a + ') * sin(t)'; mlCtrlc.value = c; mlFy = to_jscript_expr(c);; }});
 document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter") {c = mlCtrlc.value; a = a.trim(); mlCtrla.value = a; b = '(' + a + ') * cos(t)'; mlCtrlb.value = b; mlFx = to_jscript_expr(b); c = '(' + a + ') * sin(t)'; mlCtrlc.value = c; mlFy = to_jscript_expr(c);; }});
