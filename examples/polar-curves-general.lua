@@ -1,6 +1,6 @@
 fstr = {'@(t) cos(3*t)*cos(t)', '@(t) cos(3*t)*sin(t)'}
 opts = {
-  t = {0, 2*pi},
+  t = {0, 2*pi}, p = { default = 1, stop = true },
   xrange = {-1.1, 1.1}, yrange = {-1.1, 1.1}, resolution=5000,
   a = {textbox = true, default = 'cos(3*t)', label = 'r(t)'},
   b = {textbox = true, default = 'cos(3*t)*cos(t)', label = 'x(t)'},
@@ -24,6 +24,6 @@ opts = {
     i = "change_color(mlCtrli.value);",
   },
   layout = {width = 450, height = 450, square = true, title = '<h3>Polar Curves: r = r(t)</h3>'},
---  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
+  --enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
 }
-manipulate(fstr, opts)
+animate(fstr, opts)

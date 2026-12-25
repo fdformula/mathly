@@ -1,6 +1,6 @@
 fstr = {'@(t) t', '@(t) t^2'}
 opts = {
-  t = {-6, 6, label = 't'}, xrange = {-6, 6}, yrange = {-1, 36},
+  t = {-6, 6, label = 't'}, xrange = {-6, 6}, yrange = {-1, 36}, p = { default = 1, stop = true },
   a = {textbox = true, default = 't', label = 'x(t)'},
   b = {textbox = true, default = 't^2', label = 'y(t)'},
   c = {textbox = true, default = 'trange={-6, 6}, xrange={-6, 6}, yrange={-40, 40}, resolution=500', label = 'Ranges'},
@@ -23,4 +23,4 @@ opts = {
   layout = {width = 450, height = 450, square = false, title = '<h3>Parametric curve: x = x(t), y = y(t)</h3>'},
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
 }
-manipulate(fstr, opts)
+animate(fstr, opts)
