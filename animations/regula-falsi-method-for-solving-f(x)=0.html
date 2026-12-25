@@ -29,47 +29,47 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:640px;height:640px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:640px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mluaINext(-1)" style="width:48px;left:420px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluaINext(1)" style="width:48px;left:471px;top:60px;position:absolute">Next</button>
-<label for="mluaCtrlI" style='top:60px;'>Iterations:</label>
-<input type="range" id="mluaCtrlI" min="1" max="12" value="1" style='left:144px;top:60px;' step="1"></input><span id="mluaCtrlIvalue" style="left:365px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlINext(-1)" style="width:48px;left:420px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlINext(1)" style="width:48px;left:471px;top:60px;position:absolute">Next</button>
+<label for="mlCtrlI" style='top:60px;'>Iterations:</label>
+<input type="range" id="mlCtrlI" min="1" max="12" value="1" style='left:144px;top:60px;' step="1"></input><span id="mlCtrlIvalue" style="left:365px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<font size=4>Regula falsi method for 3cos <em>x</em> - 0.3<em>x</em><sup>2</sup> + 2 = 0 starting on [-1.6, 5.5]</font>"; }
-var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
-function mluaINext(x) {
-  x = I + x*mluaIStep;
-  if (x < mluaIMin) {
-    x = mluaIMax;
-  } else if (x > mluaIMax) {
-    x = mluaIMin;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [];
+function mlINext(x) {
+  x = I + x*mlIStep;
+  if (x < mlIMin) {
+    x = mlIMax;
+  } else if (x > mlIMax) {
+    x = mlIMin;
   }
   x = Math.round(x * 1000) / 1000;
-  mluaCtrlI.value = x;
-  document.getElementById("mluaCtrlIvalue").innerHTML = x;
+  mlCtrlI.value = x;
+  document.getElementById("mlCtrlIvalue").innerHTML = x;
 }
 
-const mluaLayout = {
+const mlLayout = {
   xaxis: { range: [-2.5, 6.1]}, // plot with fixed axes
   yaxis: { range: [-6, 6] },
   showlegend: false
 };
 
-var mluaCtrlI = document.getElementById('mluaCtrlI');
-mluaCtrlI.value = 1;
+var mlCtrlI = document.getElementById('mlCtrlI');
+mlCtrlI.value = 1;
 var I = 1;
 p = 1;
 for (let i = -5; i <= p * (5 + 5) - 5; i += 0.02) { t.push(i); }
 
-var mluaTraces = [];
-const mluaxMin = -2.5, mluaxMax = 6.1, mluaxStep = 1;
-const mluayMin = -6, mluayMax = 6;
-const mluatMin = -5, mluatMax = 5, mluatStep = 0.1;
-const mluaIMin = 1, mluaIMax = 12, mluaIStep = 1;
+var mlTraces = [];
+const mlxMin = -2.5, mlxMax = 6.1, mlxStep = 1;
+const mlyMin = -6, mlyMax = 6;
+const mltMin = -5, mltMax = 5, mltStep = 0.1;
+const mlIMin = 1, mlIMax = 12, mlIStep = 1;
 
-function mluaUpdateTraces() {
-  mluaTraces = [];
+function mlUpdateTraces() {
+  mlTraces = [];
 
   // vvvvv user's javascript vvvvv
   let a = -1.6, b = 5.5;
@@ -93,53 +93,53 @@ function mluaUpdateTraces() {
   function displaytext() { return 'Interval [' + ab[I-1][0] + ', ' + ab[I-1][1] + '], <em>x</em>-intercept = ' + midpts[I-1]; }
   // ^^^^^ user's javascript ^^^^^
 
-  mluaTraces.push({ x: t.map(t => t), y: t.map(t => f(ab[I-1][0]) + (f(ab[I-1][1]) - f(ab[I-1][0])) / (ab[I-1][1] - ab[I-1][0]) * (t - ab[I-1][0])), mode: 'lines', line: { simplify: false }, fill: 'none' });
-  mluaTraces.push({ x: [ab[I-1][0], ab[I-1][1]], y: [f(ab[I-1][0]), f(ab[I-1][1])], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mlTraces.push({ x: t.map(t => t), y: t.map(t => f(ab[I-1][0]) + (f(ab[I-1][1]) - f(ab[I-1][0])) / (ab[I-1][1] - ab[I-1][0]) * (t - ab[I-1][0])), mode: 'lines', line: { simplify: false }, fill: 'none' });
+  mlTraces.push({ x: [ab[I-1][0], ab[I-1][1]], y: [f(ab[I-1][0]), f(ab[I-1][1])], mode: 'lines', line: { color: 'grey', width: 1  } });
   if (true) {
     const t = [];
     for (let i = -2.5; i <= 6.1; i += 0.0172) { t.push(i); }
-    mluaTraces.push({ x: t.map(t => t), y: t.map(t => 3*Math.cos(t) - 0.3*t**2 + 2), mode: 'lines', line: { simplify: false, color: 'orange', width: 3.000000  }, fill: 'none' });
+    mlTraces.push({ x: t.map(t => t), y: t.map(t => 3*Math.cos(t) - 0.3*t**2 + 2), mode: 'lines', line: { simplify: false, color: 'orange', width: 3.000000  }, fill: 'none' });
   }
-  mluaTraces.push({ x: [ab[I-1][0], ab[I-1][0]], y: [f(ab[I-1][0]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
-  mluaTraces.push({ x: [ab[I-1][0]], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
-  mluaTraces.push({ x: [ab[I-1][0]], y: [f(ab[I-1][0])], mode: 'markers', marker: { color: 'green', size: 12.000000 , 'symbol': 'circle-open' } });
-  mluaTraces.push({ x: [ab[I-1][1], ab[I-1][1]], y: [f(ab[I-1][1]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
-  mluaTraces.push({ x: [ab[I-1][1]], y: [0], mode: 'markers', marker: { color: 'blue', size: 8.000000  } });
-  mluaTraces.push({ x: [ab[I-1][1]], y: [f(ab[I-1][1])], mode: 'markers', marker: { color: 'blue', size: 12.000000 , 'symbol': 'circle-open' } });
-  mluaTraces.push({ x: [midpts[I-1]], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
-  mluaTraces.push({ x: [ab[I-1][0]], y: [-0.25], text: 'a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
-  mluaTraces.push({ x: [ab[I-1][1]], y: [0.5], text: 'b', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [ab[I-1][0], ab[I-1][0]], y: [f(ab[I-1][0]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mlTraces.push({ x: [ab[I-1][0]], y: [0], mode: 'markers', marker: { color: 'green', size: 8.000000  } });
+  mlTraces.push({ x: [ab[I-1][0]], y: [f(ab[I-1][0])], mode: 'markers', marker: { color: 'green', size: 12.000000 , 'symbol': 'circle-open' } });
+  mlTraces.push({ x: [ab[I-1][1], ab[I-1][1]], y: [f(ab[I-1][1]), 0], mode: 'lines', line: { color: 'grey', width: 1  } });
+  mlTraces.push({ x: [ab[I-1][1]], y: [0], mode: 'markers', marker: { color: 'blue', size: 8.000000  } });
+  mlTraces.push({ x: [ab[I-1][1]], y: [f(ab[I-1][1])], mode: 'markers', marker: { color: 'blue', size: 12.000000 , 'symbol': 'circle-open' } });
+  mlTraces.push({ x: [midpts[I-1]], y: [0], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+  mlTraces.push({ x: [ab[I-1][0]], y: [-0.25], text: 'a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [ab[I-1][1]], y: [0.5], text: 'b', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
   document.getElementById("displaytext").innerHTML = displaytext();
   document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999];
+var mlNewCs = [], mlOldCs = [99999999];
 
-function mluaAnimatePlot() {
-  I = Number(mluaCtrlI.value);
+function mlAnimatePlot() {
+  I = Number(mlCtrlI.value);
   // has any controls changed?
-  mluaNewCs = [I];
-  if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
-  mluaOldCs = [I]; // update values of controls
-  mluaUpdateTraces();
+  mlNewCs = [I];
+  if (Math.abs(mlOldCs[0] - mlNewCs[0]) < 0.00001) { return; }
+  mlOldCs = [I]; // update values of controls
+  mlUpdateTraces();
   Plotly.animate('mathlyDiv', {
-    data: mluaTraces,
-    traces: mluaTraces.keys() // update all traces
+    data: mlTraces,
+    traces: mlTraces.keys() // update all traces
   }, {
     transition: { duration: 0 },
     frame: { duration: 0 }
   });
 }
 
-document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value;
-mluaCtrlI.addEventListener("input", function() { document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value; });
+document.getElementById("mlCtrlIvalue").innerHTML = mlCtrlI.value;
+mlCtrlI.addEventListener("input", function() { document.getElementById("mlCtrlIvalue").innerHTML = mlCtrlI.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

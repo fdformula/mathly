@@ -29,47 +29,47 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:600px;height:400px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mluaaNext(-1)" style="width:48px;left:348px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluaaNext(1)" style="width:48px;left:399px;top:60px;position:absolute">Next</button>
-<label for="mluaCtrla" style='top:60px;'>x:</label>
-<input type="range" id="mluaCtrla" min="-2.9" max="2.9" value="-2.9" style='left:72px;top:60px;' step="0.1"></input><span id="mluaCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlaNext(-1)" style="width:48px;left:348px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlaNext(1)" style="width:48px;left:399px;top:60px;position:absolute">Next</button>
+<label for="mlCtrla" style='top:60px;'>x:</label>
+<input type="range" id="mlCtrla" min="-2.9" max="2.9" value="-2.9" style='left:72px;top:60px;' step="0.1"></input><span id="mlCtrlavalue" style="left:293px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<h3>Exploring tangent lines: y = x<sup>2</sup></h3>"; }
-var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
-function mluaaNext(x) {
-	x = a + x*mluaaStep;
-	if (x < mluaaMin) {
-		x = mluaaMax;
-	} else if (x > mluaaMax) {
-		x = mluaaMin;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [];
+function mlaNext(x) {
+	x = a + x*mlaStep;
+	if (x < mlaMin) {
+		x = mlaMax;
+	} else if (x > mlaMax) {
+		x = mlaMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mluaCtrla.value = x;
-	document.getElementById("mluaCtrlavalue").innerHTML = x;
+	mlCtrla.value = x;
+	document.getElementById("mlCtrlavalue").innerHTML = x;
 }
 
-const mluaLayout = {
+const mlLayout = {
 	xaxis: { range: [-3, 3]}, // plot with fixed axes
 	yaxis: { range: [-0.3, 9]	},
 	showlegend: false
 };
 
-var mluaCtrla = document.getElementById('mluaCtrla');
-mluaCtrla.value = -2;
+var mlCtrla = document.getElementById('mlCtrla');
+mlCtrla.value = -2;
 var a = -2;
 p = 1;
 for (let i = -3; i <= p * (3 + 3) - 3; i += 0.012) { x.push(i); }; t = x;
 
-var mluaTraces = [];
-const mluaxMin = -3, mluaxMax = 3, mluaxStep = 1;
-const mluayMin = -0.3, mluayMax = 9;
-const mluatMin = -3, mluatMax = 3, mluatStep = 1;
-const mluaaMin = -2.9, mluaaMax = 2.9, mluaaStep = 0.1;
+var mlTraces = [];
+const mlxMin = -3, mlxMax = 3, mlxStep = 1;
+const mlyMin = -0.3, mlyMax = 9;
+const mltMin = -3, mltMax = 3, mltStep = 1;
+const mlaMin = -2.9, mlaMax = 2.9, mlaStep = 0.1;
 
-function mluaUpdateTraces() {
-	mluaTraces = [];
+function mlUpdateTraces() {
+	mlTraces = [];
 
   // vvvvv user's javascript vvvvv
   function displaytext() {
@@ -86,44 +86,44 @@ function mluaUpdateTraces() {
   }
   // ^^^^^ user's javascript ^^^^^
 
-	mluaTraces.push({ x: x, y: x.map(x => a**2 + (2*a)*(x - a)), mode: 'lines', line: { simplify: false, color: 'orange' }, fill: 'none' });
+	mlTraces.push({ x: x, y: x.map(x => a**2 + (2*a)*(x - a)), mode: 'lines', line: { simplify: false, color: 'orange' }, fill: 'none' });
 	if (true) {
 		const t = [];
 		for (let i = -3; i <= 3; i += 0.012) { t.push(i); }
-		mluaTraces.push({ x: t.map(t => t), y: t.map(t => t**2), mode: 'lines', line: { simplify: false, color: 'green', width: 2.000000  }, fill: 'none' });
+		mlTraces.push({ x: t.map(t => t), y: t.map(t => t**2), mode: 'lines', line: { simplify: false, color: 'green', width: 2.000000  }, fill: 'none' });
 	}
-	mluaTraces.push({ x: [a], y: [a**2], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
+	mlTraces.push({ x: [a], y: [a**2], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999];
+var mlNewCs = [], mlOldCs = [99999999];
 
-function mluaAnimatePlot() {
-	a = Number(mluaCtrla.value);
+function mlAnimatePlot() {
+	a = Number(mlCtrla.value);
 	// has any controls changed?
-	mluaNewCs = [a];
-	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
-	mluaOldCs = [a]; // update values of controls
-	mluaUpdateTraces();
+	mlNewCs = [a];
+	if (Math.abs(mlOldCs[0] - mlNewCs[0]) < 0.00001) { return; }
+	mlOldCs = [a]; // update values of controls
+	mlUpdateTraces();
 	Plotly.animate('mathlyDiv', {
-		data: mluaTraces,
-		traces: mluaTraces.keys() // update all traces
+		data: mlTraces,
+		traces: mlTraces.keys() // update all traces
 	}, {
 		transition: { duration: 0 },
 		frame: { duration: 0 }
 	});
 }
 
-document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value;
-mluaCtrla.addEventListener("input", function() { document.getElementById("mluaCtrlavalue").innerHTML = mluaCtrla.value; });
+document.getElementById("mlCtrlavalue").innerHTML = mlCtrla.value;
+mlCtrla.addEventListener("input", function() { document.getElementById("mlCtrlavalue").innerHTML = mlCtrla.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

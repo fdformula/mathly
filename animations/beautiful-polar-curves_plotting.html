@@ -29,122 +29,122 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:640px;height:540px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:640px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
-<button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
-<button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
-<label for="mluaCtrlp" style='top:60px;'>Play:</label>
-<input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
-<button type="button" title="Previous value" onclick="mluanNext(-1)" style="width:48px;left:372px;top:90px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluanNext(1)" style="width:48px;left:423px;top:90px;position:absolute">Next</button>
-<label for="mluaCtrln" style='top:90px;'>n:</label>
-<input type="range" id="mluaCtrln" min="1" max="12" value="1" style='left:96px;top:90px;' step="1"></input><span id="mluaCtrlnvalue" style="left:317px;top:90px;position:absolute">&nbsp;</span>
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
+<label for="mlCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlnNext(-1)" style="width:48px;left:372px;top:90px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlnNext(1)" style="width:48px;left:423px;top:90px;position:absolute">Next</button>
+<label for="mlCtrln" style='top:90px;'>n:</label>
+<input type="range" id="mlCtrln" min="1" max="12" value="1" style='left:96px;top:90px;' step="1"></input><span id="mlCtrlnvalue" style="left:317px;top:90px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:120px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<font size=5>Polar curve: <em>r</em>(<em>&theta;</em>) = sin<sup>2</sup>(1.6<em>&theta;</em>) + cos<sup>5</sup>(<em>n&theta;</em>)</font>"; }
-var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
-function mluanNext(x) {
-	x = n + x*mluanStep;
-	if (x < mluanMin) {
-		x = mluanMax;
-	} else if (x > mluanMax) {
-		x = mluanMin;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [];
+function mlnNext(x) {
+	x = n + x*mlnStep;
+	if (x < mlnMin) {
+		x = mlnMax;
+	} else if (x > mlnMax) {
+		x = mlnMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mluaCtrln.value = x;
-	document.getElementById("mluaCtrlnvalue").innerHTML = x;
+	mlCtrln.value = x;
+	document.getElementById("mlCtrlnvalue").innerHTML = x;
 }
 
-var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
-const mluaPlayButtn = document.getElementById('mluaPlayButtn');
-function mluaPlayButtnTxt() { mluaPlayButtn.textContent = mluaAutoPlayq? 'Pause' : 'Resume'; }
-function mluaPlay() { mluaAutoPlayq = !mluaAutoPlayq; mluaPlayButtnTxt(); }
-function mluaSpeedUp(step) {
-	mluaAutoPlayq = true; mluaPlayButtnTxt();
-	if (mluaIntervalId != null) { clearInterval(mluaIntervalId); }
-	mluaInterval -= step;
-	if (mluaInterval <= 0) { mluaInterval = 10; }
-	mluaIntervalId = setInterval(mluaAnimatePlot, mluaInterval);
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() { mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'; }
+function mlPlay() { mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt(); }
+function mlSpeedUp(step) {
+	mlAutoPlayq = true; mlPlayButtnTxt();
+	if (mlIntervalId != null) { clearInterval(mlIntervalId); }
+	mlInterval -= step;
+	if (mlInterval <= 0) { mlInterval = 10; }
+	mlIntervalId = setInterval(mlAnimatePlot, mlInterval);
 }
-var mluaCtrlpstep = 0.01;
+var mlCtrlpstep = 0.01;
 
-const mluaLayout = {
+const mlLayout = {
 	xaxis: { range: [-2, 2], visible: false}, // plot with fixed axes
 	yaxis: { range: [-2, 2], visible: false, scaleanchor: 'x', scaleratio: 1	},
 	showlegend: false
 };
 
-var mluaCtrlp = document.getElementById('mluaCtrlp');
-var mluaCtrln = document.getElementById('mluaCtrln');
-mluaCtrlp.value = 0;
+var mlCtrlp = document.getElementById('mlCtrlp');
+var mlCtrln = document.getElementById('mlCtrln');
+mlCtrlp.value = 0;
 var p = 0;
-mluaCtrln.value = 1;
+mlCtrln.value = 1;
 var n = 1;
 for (let i = 0; i <= p * (31.415926535897931 + 0) - 0; i += 0.0052359877559829881) { t.push(i); }
-let mluaTmp = t[t.length - 1];
-if (true) { const t = mluaTmp; X = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.cos(t); Y = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.sin(t); T = mluaTmp; }
+let mlTmp = t[t.length - 1];
+if (true) { const t = mlTmp; X = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.cos(t); Y = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.sin(t); T = mlTmp; }
 
-var mluaTraces = [];
-const mluaxMin = -2, mluaxMax = 2, mluaxStep = 1;
-const mluayMin = -2, mluayMax = 2;
-const mluatMin = 0, mluatMax = 31.415926535897931, mluatStep = 0.01;
-const mluapMin = 0, mluapMax = 1, mluapStep = 0.01;
-const mluanMin = 1, mluanMax = 12, mluanStep = 1;
+var mlTraces = [];
+const mlxMin = -2, mlxMax = 2, mlxStep = 1;
+const mlyMin = -2, mlyMax = 2;
+const mltMin = 0, mltMax = 31.415926535897931, mltStep = 0.01;
+const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
+const mlnMin = 1, mlnMax = 12, mlnStep = 1;
 
-function mluaUpdateTraces() {
-	mluaTraces = [];
-	mluaTraces.push({ x: t.map(t => (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.cos(t)), y: t.map(t => (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.sin(t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
-	mluaTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
-	mluaPlayButtnTxt();
+function mlUpdateTraces() {
+	mlTraces = [];
+	mlTraces.push({ x: t.map(t => (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.cos(t)), y: t.map(t => (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.sin(t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
+	mlTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+	mlPlayButtnTxt();
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999, 99999999];
+var mlNewCs = [], mlOldCs = [99999999, 99999999];
 
-function mluaAnimatePlot() {
-	if (mluaAutoPlayq) {
-		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
-		mluaCtrlp.value = String(x);
-		if (x > 1) { mluaCtrlp.value = '0'; }
-		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
+function mlAnimatePlot() {
+	if (mlAutoPlayq) {
+		let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+		mlCtrlp.value = String(x);
+		if (x > 1) { mlCtrlp.value = '0'; }
+		document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
 	}
-	p = Number(mluaCtrlp.value);
-	n = Number(mluaCtrln.value);
+	p = Number(mlCtrlp.value);
+	n = Number(mlCtrln.value);
 	t = []; for (let i = 0; i <= p * (31.415926535897931 + 0) - 0; i += 0.0052359877559829881) { t.push(i); };
 	T = t[t.length - 1];
 	if (true) { const t = T; X = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.cos(t); Y = (Math.sin(1.6 * t)**2 + Math.cos(n*t)**5) * Math.sin(t); };
 	// has any controls changed?
-	mluaNewCs = [p, n];
+	mlNewCs = [p, n];
 	var unchangedq = true;
 	for (let i = 0; i < 2; i++) {
-		if (Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001) {
+		if (Math.abs(mlOldCs[i] - mlNewCs[i]) > 0.00001) {
 			unchangedq = false; break;
 		}
 	}
 	if (unchangedq) { return; }
-	mluaOldCs = [p, n]; // update values of controls
-	mluaUpdateTraces();
+	mlOldCs = [p, n]; // update values of controls
+	mlUpdateTraces();
 	Plotly.animate('mathlyDiv', {
-		data: mluaTraces,
-		traces: mluaTraces.keys() // update all traces
+		data: mlTraces,
+		traces: mlTraces.keys() // update all traces
 	}, {
 		transition: { duration: 0 },
 		frame: { duration: 0 }
 	});
 }
 
-document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
-mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
-document.getElementById("mluaCtrlnvalue").innerHTML = mluaCtrln.value;
-mluaCtrln.addEventListener("input", function() { document.getElementById("mluaCtrlnvalue").innerHTML = mluaCtrln.value; });
+document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
+mlCtrlp.addEventListener("input", function() { document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value; });
+document.getElementById("mlCtrlnvalue").innerHTML = mlCtrln.value;
+mlCtrln.addEventListener("input", function() { document.getElementById("mlCtrlnvalue").innerHTML = mlCtrln.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

@@ -29,94 +29,94 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:500px;height:500px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:500px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
-<button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
-<button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
-<label for="mluaCtrlp" style='top:60px;'>Play:</label>
-<input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
+<label for="mlCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "Polar curve: <em>r</em>(<em>&theta;</em>) = <em>e</em><sup>sin <em>&theta;</em></sup> - 2 cos(4<em>&theta;</em>) + sin<sup>5</sup>(<em>&theta;/</em>12)"; }
 var x = [], t = [], X, Y, T, p;
 
-var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
-const mluaPlayButtn = document.getElementById('mluaPlayButtn');
-function mluaPlayButtnTxt() { mluaPlayButtn.textContent = mluaAutoPlayq? 'Pause' : 'Resume'; }
-function mluaPlay() { mluaAutoPlayq = !mluaAutoPlayq; mluaPlayButtnTxt(); }
-function mluaSpeedUp(step) {
-  mluaAutoPlayq = true; mluaPlayButtnTxt();
-  if (mluaIntervalId != null) { clearInterval(mluaIntervalId); }
-  mluaInterval -= step;
-  if (mluaInterval <= 0) { mluaInterval = 10; }
-  mluaIntervalId = setInterval(mluaAnimatePlot, mluaInterval);
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() { mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'; }
+function mlPlay() { mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt(); }
+function mlSpeedUp(step) {
+  mlAutoPlayq = true; mlPlayButtnTxt();
+  if (mlIntervalId != null) { clearInterval(mlIntervalId); }
+  mlInterval -= step;
+  if (mlInterval <= 0) { mlInterval = 10; }
+  mlIntervalId = setInterval(mlAnimatePlot, mlInterval);
 }
-var mluaCtrlpstep = 0.01;
+var mlCtrlpstep = 0.01;
 
-const mluaLayout = {
+const mlLayout = {
   xaxis: { range: [-4, 4], visible: false }, // plot with fixed axes
   yaxis: { range: [-4, 4], visible: false, scaleanchor: 'x', scaleratio: 1 },
   showlegend: false
 };
 
-var mluaCtrlp = document.getElementById('mluaCtrlp');
-mluaCtrlp.value = 0;
+var mlCtrlp = document.getElementById('mlCtrlp');
+mlCtrlp.value = 0;
 var p = 0;
 for (let i = 0; i <= p * (31.415926535898 + 0) - 0; i += 0.031415926535898) { t.push(i); }
-let mluaTmp = t[t.length - 1];
-if (true) { const t = mluaTmp; X = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.cos(t); Y = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.sin(t); T = mluaTmp; }
+let mlTmp = t[t.length - 1];
+if (true) { const t = mlTmp; X = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.cos(t); Y = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.sin(t); T = mlTmp; }
 
-var mluaTraces = [];
-const mluaxMin = -4, mluaxMax = 4, mluaxStep = 1;
-const mluayMin = -4, mluayMax = 4;
-const mluatMin = 0, mluatMax = 31.415926535898, mluatStep = 0.01;
-const mluapMin = 0, mluapMax = 1, mluapStep = 0.01;
+var mlTraces = [];
+const mlxMin = -4, mlxMax = 4, mlxStep = 1;
+const mlyMin = -4, mlyMax = 4;
+const mltMin = 0, mltMax = 31.415926535898, mltStep = 0.01;
+const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
 
-function mluaUpdateTraces() {
-  mluaTraces = [];
-  mluaTraces.push({ x: t.map(t => (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.cos(t)), y: t.map(t => (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.sin(t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
-  mluaTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
-  mluaPlayButtnTxt();
+function mlUpdateTraces() {
+  mlTraces = [];
+  mlTraces.push({ x: t.map(t => (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.cos(t)), y: t.map(t => (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.sin(t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
+  mlTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
+  mlPlayButtnTxt();
   document.getElementById("displaytext").innerHTML = displaytext();
   document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999];
+var mlNewCs = [], mlOldCs = [99999999];
 
-function mluaAnimatePlot() {
-  if (mluaAutoPlayq) {
-    let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
-    mluaCtrlp.value = String(x);
-    if (x > 1) { mluaCtrlp.value = '0'; }
-    document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
+function mlAnimatePlot() {
+  if (mlAutoPlayq) {
+    let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+    mlCtrlp.value = String(x);
+    if (x > 1) { mlCtrlp.value = '0'; }
+    document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
   }
-  p = Number(mluaCtrlp.value);
+  p = Number(mlCtrlp.value);
   t = []; for (let i = 0; i <= p * (31.415926535898 + 0) - 0; i += 0.031415926535898) { t.push(i); };
   T = t[t.length - 1];
   if (true) { const t = T; X = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.cos(t); Y = (Math.exp(Math.sin(t)) - 2*Math.cos(4*t) + Math.sin(t/12)**5) * Math.sin(t); };
   // has any controls changed?
-  mluaNewCs = [p];
-  if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
-  mluaOldCs = [p]; // update values of controls
-  mluaUpdateTraces();
+  mlNewCs = [p];
+  if (Math.abs(mlOldCs[0] - mlNewCs[0]) < 0.00001) { return; }
+  mlOldCs = [p]; // update values of controls
+  mlUpdateTraces();
   Plotly.animate('mathlyDiv', {
-    data: mluaTraces,
-    traces: mluaTraces.keys() // update all traces
+    data: mlTraces,
+    traces: mlTraces.keys() // update all traces
   }, {
     transition: { duration: 0 },
     frame: { duration: 0 }
   });
 }
 
-document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
-mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
+document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
+mlCtrlp.addEventListener("input", function() { document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

@@ -29,47 +29,47 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:600px;height:500px;display:inline-block;top:50px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button type="button" title="Previous value" onclick="mluaINext(-1)" style="width:48px;left:412px;top:60px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluaINext(1)" style="width:48px;left:463px;top:60px;position:absolute">Next</button>
-<label for="mluaCtrlI" style='top:60px;'>Guess No.:</label>
-<input type="range" id="mluaCtrlI" min="1" max="20" value="1" style='left:136px;top:60px;' step="1"></input><span id="mluaCtrlIvalue" style="left:357px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlINext(-1)" style="width:48px;left:412px;top:60px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlINext(1)" style="width:48px;left:463px;top:60px;position:absolute">Next</button>
+<label for="mlCtrlI" style='top:60px;'>Guess No.:</label>
+<input type="range" id="mlCtrlI" min="1" max="20" value="1" style='left:136px;top:60px;' step="1"></input><span id="mlCtrlIvalue" style="left:357px;top:60px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:90px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "Shooting method for <i>y</i>\" = -2<i>y</i> + 5sqrt(<i>x</i>) + 2<i>x</i> - 5, <i>y</i>(0) = 1, <i>y</i>(5) = 2 on [0, 5]<br>&rArr; Solved as <i>w</i>' = -2<i>y</i> + 5sqrt(<i>x</i>) + 2<i>x</i> - 5, <i>w</i>(0) = <i>w</i><sub>0</sub> and <i>y</i>' = <i>w</i>, <i>y</i>(0) = 1"; }
 var x = [], t = [], X, Y, T, p;
-function mluaINext(x) {
-  x = I + x*mluaIStep;
-  if (x < mluaIMin) {
-    x = mluaIMax;
-  } else if (x > mluaIMax) {
-    x = mluaIMin;
+function mlINext(x) {
+  x = I + x*mlIStep;
+  if (x < mlIMin) {
+    x = mlIMax;
+  } else if (x > mlIMax) {
+    x = mlIMin;
   }
   x = Math.round(x * 1000) / 1000;
-  mluaCtrlI.value = x;
-  document.getElementById("mluaCtrlIvalue").innerHTML = x;
+  mlCtrlI.value = x;
+  document.getElementById("mlCtrlIvalue").innerHTML = x;
 }
 
-const mluaLayout = {
+const mlLayout = {
   xaxis: { range: [-0.1, 5.1]}, // plot with fixed axes
   yaxis: { range: [-10, 18] },
   showlegend: false
 };
 
-var mluaCtrlI = document.getElementById('mluaCtrlI');
-mluaCtrlI.value = 1;
+var mlCtrlI = document.getElementById('mlCtrlI');
+mlCtrlI.value = 1;
 var I = 1;
 p = 1;
 for (let i = -0.1; i <= p * (5.1 + 0.1) - 0.1; i += 0.0104) { x.push(i); }; t = x;
 
-var mluaTraces = [];
-const mluaxMin = -0.1, mluaxMax = 5.1, mluaxStep = 1;
-const mluayMin = -10, mluayMax = 18;
-const mluatMin = -0.1, mluatMax = 5.1, mluatStep = 1;
-const mluaIMin = 1, mluaIMax = 20, mluaIStep = 1;
+var mlTraces = [];
+const mlxMin = -0.1, mlxMax = 5.1, mlxStep = 1;
+const mlyMin = -10, mlyMax = 18;
+const mltMin = -0.1, mltMax = 5.1, mltStep = 1;
+const mlIMin = 1, mlIMax = 20, mlIStep = 1;
 
-function mluaUpdateTraces() {
-  mluaTraces = [];
+function mlUpdateTraces() {
+  mlTraces = [];
 
   // vvvvv user's javascript vvvvv
 const a = 0.000000, b = 5.000000, Ya = 1.000000, Yb = 2.000000;
@@ -106,8 +106,8 @@ function iterate() {
       // w[I] = w[i] + 0.5 * (fwv + fw(x[I], y[I], w[I])) * h;
     }
     const E = y[n] - Yb;
-    mluaTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (Math.abs(E) < tol || j == I - 1)? 4 : 1 }, fill: 'none' });
-    mluaTraces.push({ x: [5.000000], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 6 } });
+    mlTraces.push({ x: x, y: y, mode: 'lines', line: { simplify: false, width: (Math.abs(E) < tol || j == I - 1)? 4 : 1 }, fill: 'none' });
+    mlTraces.push({ x: [5.000000], y: [y[n] ], mode: 'markers', marker: { color: 'grey', size: 6 } });
 
     if (j == 0) {
       E1 = E;
@@ -120,8 +120,8 @@ function iterate() {
     if (Math.abs(E) < tol) { return [W, y[n], j + 1]; }
   }
   // plot enough extra objects outside the graph so that no old traces will stay - ugly, but works!
-  for (i = 0; i < 2*(mluaIMax - mluaIMin + 1) / mluaIStep; i++) {
-    mluaTraces.push({ x: [a], y: [mluayMax + 5], mode: 'markers'});
+  for (i = 0; i < 2*(mlIMax - mlIMin + 1) / mlIStep; i++) {
+    mlTraces.push({ x: [a], y: [mlyMax + 5], mode: 'markers'});
   }
   return [w[0], y[n] ]
 }
@@ -136,42 +136,42 @@ function displaytext() {
 }
   // ^^^^^ user's javascript ^^^^^
 
-  mluaTraces.push({ x: [5.0], y: [2.0], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
-  mluaTraces.push({ x: [3.6], y: [-3], text: 'Note: The red point is the target, and a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
-  mluaTraces.push({ x: [3.8], y: [-4.5], text: 'new guess is a linear function of', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
-  mluaTraces.push({ x: [3.85], y: [-6], text: 'the errors at x = 5 corresponding', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
-  mluaTraces.push({ x: [3.6], y: [-7.5], text: 'to the previous 2 guesses.', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [5.0], y: [2.0], mode: 'markers', marker: { color: 'red', size: 10.000000  } });
+  mlTraces.push({ x: [3.6], y: [-3], text: 'Note: The red point is the target, and a', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [3.8], y: [-4.5], text: 'new guess is a linear function of', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [3.85], y: [-6], text: 'the errors at x = 5 corresponding', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
+  mlTraces.push({ x: [3.6], y: [-7.5], text: 'to the previous 2 guesses.', mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: 'black', size: 12.000000  } });
   document.getElementById("displaytext").innerHTML = displaytext();
   document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999];
+var mlNewCs = [], mlOldCs = [99999999];
 
-function mluaAnimatePlot() {
-  I = Number(mluaCtrlI.value);
+function mlAnimatePlot() {
+  I = Number(mlCtrlI.value);
   // has any controls changed?
-  mluaNewCs = [I];
-  if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return; }
-  mluaOldCs = [I]; // update values of controls
-  mluaUpdateTraces();
+  mlNewCs = [I];
+  if (Math.abs(mlOldCs[0] - mlNewCs[0]) < 0.00001) { return; }
+  mlOldCs = [I]; // update values of controls
+  mlUpdateTraces();
   Plotly.animate('mathlyDiv', {
-    data: mluaTraces,
-    traces: mluaTraces.keys() // update all traces
+    data: mlTraces,
+    traces: mlTraces.keys() // update all traces
   }, {
     transition: { duration: 0 },
     frame: { duration: 0 }
   });
 }
 
-document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value;
-mluaCtrlI.addEventListener("input", function() { document.getElementById("mluaCtrlIvalue").innerHTML = mluaCtrlI.value; });
+document.getElementById("mlCtrlIvalue").innerHTML = mlCtrlI.value;
+mlCtrlI.addEventListener("input", function() { document.getElementById("mlCtrlIvalue").innerHTML = mlCtrlI.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>

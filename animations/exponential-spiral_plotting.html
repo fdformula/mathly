@@ -29,145 +29,145 @@ input:focus {outline: none;}
 <div id="mathlyDiv" style="width:600px;height:600px;display:inline-block;top:80px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
-<button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
-<button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
-<label for="mluaCtrlp" style='top:60px;'>Play:</label>
-<input type="range" id="mluaCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mluaCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
-<button type="button" title="Previous value" onclick="mluakNext(-1)" style="width:48px;left:372px;top:90px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluakNext(1)" style="width:48px;left:423px;top:90px;position:absolute">Next</button>
-<label for="mluaCtrlk" style='top:90px;'>k:</label>
-<input type="range" id="mluaCtrlk" min="1" max="20" value="1" style='left:96px;top:90px;' step="1"></input><span id="mluaCtrlkvalue" style="left:317px;top:90px;position:absolute">&nbsp;</span>
-<button type="button" title="Previous value" onclick="mluamNext(-1)" style="width:48px;left:372px;top:120px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mluamNext(1)" style="width:48px;left:423px;top:120px;position:absolute">Next</button>
-<label for="mluaCtrlm" style='top:120px;'>m:</label>
-<input type="range" id="mluaCtrlm" min="-4" max="-0.1" value="-4" style='left:96px;top:120px;' step="0.1"></input><span id="mluaCtrlmvalue" style="left:317px;top:120px;position:absolute">&nbsp;</span>
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:372px;top:60px;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:443px;top:60px;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:506px;top:60px;position:absolute">Faster</button>
+<label for="mlCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlkNext(-1)" style="width:48px;left:372px;top:90px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlkNext(1)" style="width:48px;left:423px;top:90px;position:absolute">Next</button>
+<label for="mlCtrlk" style='top:90px;'>k:</label>
+<input type="range" id="mlCtrlk" min="1" max="20" value="1" style='left:96px;top:90px;' step="1"></input><span id="mlCtrlkvalue" style="left:317px;top:90px;position:absolute">&nbsp;</span>
+<button type="button" title="Previous value" onclick="mlmNext(-1)" style="width:48px;left:372px;top:120px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mlmNext(1)" style="width:48px;left:423px;top:120px;position:absolute">Next</button>
+<label for="mlCtrlm" style='top:120px;'>m:</label>
+<input type="range" id="mlCtrlm" min="-4" max="-0.1" value="-4" style='left:96px;top:120px;' step="0.1"></input><span id="mlCtrlmvalue" style="left:317px;top:120px;position:absolute">&nbsp;</span>
 <span id="displaytext" style="left:74px;top:150px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function displaytext() { return ""; } // to be overwritten
 function displaytitle() { return "<font size=4>Exponential spiral: <em>x</em>(<em>t</em>) = sin(<em>kt</em>) <em>e<sup>mt</sup></em>, <em>y</em>(<em>t</em>) = cos(<em>kt</em>) <em>e<sup>mt</sup></em></font>"; }
-var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
-function mluakNext(x) {
-	x = k + x*mluakStep;
-	if (x < mluakMin) {
-		x = mluakMax;
-	} else if (x > mluakMax) {
-		x = mluakMin;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [];
+function mlkNext(x) {
+	x = k + x*mlkStep;
+	if (x < mlkMin) {
+		x = mlkMax;
+	} else if (x > mlkMax) {
+		x = mlkMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mluaCtrlk.value = x;
-	document.getElementById("mluaCtrlkvalue").innerHTML = x;
+	mlCtrlk.value = x;
+	document.getElementById("mlCtrlkvalue").innerHTML = x;
 }
-function mluamNext(x) {
-	x = m + x*mluamStep;
-	if (x < mluamMin) {
-		x = mluamMax;
-	} else if (x > mluamMax) {
-		x = mluamMin;
+function mlmNext(x) {
+	x = m + x*mlmStep;
+	if (x < mlmMin) {
+		x = mlmMax;
+	} else if (x > mlmMax) {
+		x = mlmMin;
 	}
 	x = Math.round(x * 1000) / 1000;
-	mluaCtrlm.value = x;
-	document.getElementById("mluaCtrlmvalue").innerHTML = x;
+	mlCtrlm.value = x;
+	document.getElementById("mlCtrlmvalue").innerHTML = x;
 }
 
-var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
-const mluaPlayButtn = document.getElementById('mluaPlayButtn');
-function mluaPlayButtnTxt() { mluaPlayButtn.textContent = mluaAutoPlayq? 'Pause' : 'Resume'; }
-function mluaPlay() { mluaAutoPlayq = !mluaAutoPlayq; mluaPlayButtnTxt(); }
-function mluaSpeedUp(step) {
-	mluaAutoPlayq = true; mluaPlayButtnTxt();
-	if (mluaIntervalId != null) { clearInterval(mluaIntervalId); }
-	mluaInterval -= step;
-	if (mluaInterval <= 0) { mluaInterval = 10; }
-	mluaIntervalId = setInterval(mluaAnimatePlot, mluaInterval);
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() { mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'; }
+function mlPlay() { mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt(); }
+function mlSpeedUp(step) {
+	mlAutoPlayq = true; mlPlayButtnTxt();
+	if (mlIntervalId != null) { clearInterval(mlIntervalId); }
+	mlInterval -= step;
+	if (mlInterval <= 0) { mlInterval = 10; }
+	mlIntervalId = setInterval(mlAnimatePlot, mlInterval);
 }
-var mluaCtrlpstep = 0.01;
-mluaSpeedUp(-100.000000);
+var mlCtrlpstep = 0.01;
+mlSpeedUp(-100.000000);
 
-const mluaLayout = {
+const mlLayout = {
 	xaxis: { range: [-1.2, 1.2], visible: false}, // plot with fixed axes
 	yaxis: { range: [-1.2, 1.2], visible: false, scaleanchor: 'x', scaleratio: 1	},
 	showlegend: false
 };
 
-var mluaCtrlp = document.getElementById('mluaCtrlp');
-var mluaCtrlk = document.getElementById('mluaCtrlk');
-var mluaCtrlm = document.getElementById('mluaCtrlm');
-mluaCtrlp.value = 0;
+var mlCtrlp = document.getElementById('mlCtrlp');
+var mlCtrlk = document.getElementById('mlCtrlk');
+var mlCtrlm = document.getElementById('mlCtrlm');
+mlCtrlp.value = 0;
 var p = 0;
-mluaCtrlk.value = 4;
+mlCtrlk.value = 4;
 var k = 4;
-mluaCtrlm.value = -0.4;
+mlCtrlm.value = -0.4;
 var m = -0.4;
 for (let i = 0; i <= p * (50.26548245743669 + 0) - 0; i += 0.0050265482457436689) { t.push(i); }
-let mluaTmp = t[t.length - 1];
-if (true) { const t = mluaTmp; X = Math.sin(k*t)*Math.exp(m*t); Y = Math.cos(k*t)*Math.exp(m*t); T = mluaTmp; }
+let mlTmp = t[t.length - 1];
+if (true) { const t = mlTmp; X = Math.sin(k*t)*Math.exp(m*t); Y = Math.cos(k*t)*Math.exp(m*t); T = mlTmp; }
 
-var mluaTraces = [];
-const mluaxMin = -1.2, mluaxMax = 1.2, mluaxStep = 1;
-const mluayMin = -1.2, mluayMax = 1.2;
-const mluatMin = 0, mluatMax = 50.26548245743669, mluatStep = 0.01;
-const mluapMin = 0, mluapMax = 1, mluapStep = 0.01;
-const mluakMin = 1, mluakMax = 20, mluakStep = 1;
-const mluamMin = -4, mluamMax = -0.1, mluamStep = 0.1;
+var mlTraces = [];
+const mlxMin = -1.2, mlxMax = 1.2, mlxStep = 1;
+const mlyMin = -1.2, mlyMax = 1.2;
+const mltMin = 0, mltMax = 50.26548245743669, mltStep = 0.01;
+const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
+const mlkMin = 1, mlkMax = 20, mlkStep = 1;
+const mlmMin = -4, mlmMax = -0.1, mlmStep = 0.1;
 
-function mluaUpdateTraces() {
-	mluaTraces = [];
-	mluaTraces.push({ x: t.map(t => Math.sin(k*t)*Math.exp(m*t)), y: t.map(t => Math.cos(k*t)*Math.exp(m*t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
-	mluaTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
-	mluaPlayButtnTxt();
+function mlUpdateTraces() {
+	mlTraces = [];
+	mlTraces.push({ x: t.map(t => Math.sin(k*t)*Math.exp(m*t)), y: t.map(t => Math.cos(k*t)*Math.exp(m*t)), mode: 'lines', line: { simplify: false }, fill: 'none' });
+	mlTraces.push({ x: [X], y: [Y], mode: 'markers', marker: { color: 'red', size: 8.000000  } });
+	mlPlayButtnTxt();
 	document.getElementById("displaytext").innerHTML = displaytext();
 	document.getElementById("title").innerHTML = displaytitle();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = [99999999, 99999999, 99999999];
+var mlNewCs = [], mlOldCs = [99999999, 99999999, 99999999];
 
-function mluaAnimatePlot() {
-	if (mluaAutoPlayq) {
-		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
-		mluaCtrlp.value = String(x);
-		if (x > 1) { mluaCtrlp.value = '0'; }
-		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
+function mlAnimatePlot() {
+	if (mlAutoPlayq) {
+		let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+		mlCtrlp.value = String(x);
+		if (x > 1) { mlCtrlp.value = '0'; }
+		document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
 	}
-	p = Number(mluaCtrlp.value);
-	k = Number(mluaCtrlk.value);
-	m = Number(mluaCtrlm.value);
+	p = Number(mlCtrlp.value);
+	k = Number(mlCtrlk.value);
+	m = Number(mlCtrlm.value);
 	t = []; for (let i = 0; i <= p * (50.26548245743669 + 0) - 0; i += 0.0050265482457436689) { t.push(i); };
 	T = t[t.length - 1];
 	if (true) { const t = T; X = Math.sin(k*t)*Math.exp(m*t); Y = Math.cos(k*t)*Math.exp(m*t); };
 	// has any controls changed?
-	mluaNewCs = [p, k, m];
+	mlNewCs = [p, k, m];
 	var unchangedq = true;
 	for (let i = 0; i < 3; i++) {
-		if (Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001) {
+		if (Math.abs(mlOldCs[i] - mlNewCs[i]) > 0.00001) {
 			unchangedq = false; break;
 		}
 	}
 	if (unchangedq) { return; }
-	mluaOldCs = [p, k, m]; // update values of controls
-	mluaUpdateTraces();
+	mlOldCs = [p, k, m]; // update values of controls
+	mlUpdateTraces();
 	Plotly.animate('mathlyDiv', {
-		data: mluaTraces,
-		traces: mluaTraces.keys() // update all traces
+		data: mlTraces,
+		traces: mlTraces.keys() // update all traces
 	}, {
 		transition: { duration: 0 },
 		frame: { duration: 0 }
 	});
 }
 
-document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value;
-mluaCtrlp.addEventListener("input", function() { document.getElementById("mluaCtrlpvalue").innerHTML = mluaCtrlp.value; });
-document.getElementById("mluaCtrlkvalue").innerHTML = mluaCtrlk.value;
-mluaCtrlk.addEventListener("input", function() { document.getElementById("mluaCtrlkvalue").innerHTML = mluaCtrlk.value; });
-document.getElementById("mluaCtrlmvalue").innerHTML = mluaCtrlm.value;
-mluaCtrlm.addEventListener("input", function() { document.getElementById("mluaCtrlmvalue").innerHTML = mluaCtrlm.value; });
+document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
+mlCtrlp.addEventListener("input", function() { document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value; });
+document.getElementById("mlCtrlkvalue").innerHTML = mlCtrlk.value;
+mlCtrlk.addEventListener("input", function() { document.getElementById("mlCtrlkvalue").innerHTML = mlCtrlk.value; });
+document.getElementById("mlCtrlmvalue").innerHTML = mlCtrlm.value;
+mlCtrlm.addEventListener("input", function() { document.getElementById("mlCtrlmvalue").innerHTML = mlCtrlm.value; });
 
-Plotly.newPlot('mathlyDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>
