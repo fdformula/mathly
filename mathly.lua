@@ -2741,27 +2741,89 @@ function _to_jscript_expr(s)
 	return s
 end
 
-local _to_jscript_expr_str = [[
+local _jscript_tools = [[
 function to_jscript_expr(s) {
-	var p = [
-		["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
-		"abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
-		"pow", "random", "round", "sqrt", "trunc",
-		["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
-		["ArcS", "Math.asin"], ["ArcC", "Math.acos"], ["ArcT", "Math.atan"]
-	];
-	for (let i = 0; i < p.length; i++) {
-	  var r, n;
-		if (typeof p[i] === 'string') {
-			r = new RegExp(p[i], 'g');
-			n = "Math." + p[i]
-		} else {
-			r = new RegExp(p[i][0], 'g');
-			n = p[i][1]
-		}
-		s = s.replaceAll(r, n)
-	}
-	return s
+  var p = [
+    ["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+    "abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
+    "pow", "random", "round", "sqrt", "trunc",
+    ["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
+    ["ArcS", "Math.asin"], ["ArcC", "Math.acos"], ["ArcT", "Math.atan"]
+  ];
+  for (let i = 0; i < p.length; i++) {
+    var r, n;
+    if (typeof p[i] === 'string') {
+      r = new RegExp(p[i], 'g');
+      n = "Math." + p[i]
+    } else {
+      r = new RegExp(p[i][0], 'g');
+      n = p[i][1]
+    }
+    s = s.replaceAll(r, n)
+  }
+  return s
+}
+
+// set new ranges of t, x, and/or y
+function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
+  var v = s.match(/(x|xrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/), q = 0;
+  if (v) {
+    v[2] = Number(v[2]); v[3] = Number(v[3]);
+    if (mlxMin != v[2]) {mlxMin = v[2]; q = 1}
+    if (mlxMax != v[3]) {mlxMax = v[3]; q = 1}
+    if (q == 1) mlLayout.xaxis = {range: [mlxMin, mlxMax]}
+  }
+  v = s.match(/(y|yrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+  if (v) {
+    v[2] = Number(v[2]); v[3] = Number(v[3]);
+    if (mlyMin != v[2]) {mlyMin = v[2]; q = 1}
+    if (mlyMax != v[3]) {mlyMax = v[3]; q = 1}
+    if (q == 1) mlLayout.yaxis = {range: [mlyMin, mlyMax]}
+  }
+  if (tq) {
+    v = s.match(/(t|trange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+    if (v) {
+      let a = to_jscript_expr(v[2]), b = to_jscript_expr(v[3]);
+      mltMin = eval(a); mltMax = eval(b)
+    }
+  }
+  v = s.match(/resolution\s*=\s*([+-]{0,1}[\d]+)/);
+  if (v) {
+    v = Math.max(500, Math.abs(Number(v[1])));
+    if (v != mlResolution) {mlResolution = v; q = 1}
+  }
+  mlxStep = (mlxMax - mlxMin) / mlResolution; mltStep = (mltMax - mltMin) / mlResolution;
+  if (q == 0) return;
+  Plotly.relayout(mlDiv, mlLayout)
+}
+
+function update_size(s) { // set new canvas size. s: text in a textbox
+  var v = s.match(/\b(w|width)\s*=\s*([+-]{0,1}[\d]+)/), q = 0;
+  if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlWidth) mlWidth = v; q = 1}
+  v = s.match(/\b(h|height)\s*=\s*([+-]{0,1}[\d]+)/);
+  if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlHeight) mlHeight = v; q = 1}
+  if (q == 0) return;
+  Plotly.relayout(mlDiv, {width:mlWidth, height:mlHeight})
+}
+
+function set_square_aspect_ratio(b) {
+  var v = {'xaxis.range':[mlxMin, mlxMax]};
+  if (b)
+    v = {...v, 'yaxis.scaleanchor':'x', 'yaxis.scaleratio':1};
+  else
+    v = {...v, 'yaxis.range':[mlyMin, mlyMax], 'yaxis.scaleanchor':null, 'yaxis.scaleanchor':null};
+  Plotly.relayout(mlDiv, v)
+}
+
+function show_axes(b) {
+  Plotly.relayout(mlDiv, {'xaxis.visible':b, 'yaxis.visible':b})
+}
+
+function change_color(i) {
+  const color = [
+    ' ', 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', 'DarkBlue', 'Gray', 'Green', 'LightBlue',
+    'Lime', 'Magenta', 'Maroon', 'Olive', 'Orange', 'Pink', 'Purple', 'Red', 'Silver', 'Yellow'];
+  if (i > 1) Plotly.restyle(mlDiv, {'line.color':color[i - 1]}, [0])
 }
 ]]
 
@@ -2810,7 +2872,7 @@ local function _anmt_scan_controls(str, cs, rs, opts)
 	end
 end
 
-local mluaFx, mluaFy = nil, nil
+local mlFx, mlFy = nil, nil
 
 local function _anmt_parse_args(fstr, opts)
 	_anmt_cs_labels = {} -- ~[i], label of ith control
@@ -2876,13 +2938,14 @@ local function _anmt_parse_args(fstr, opts)
 			tr = opts.t
 		end
 	end
+	mlFx, mlFy = jxexpr, jyexpr
+
 	local jscode = ''
 	if opts.javascript ~= nil then jscode = opts.javascript end
 	if opts.enhancements ~= nil then _anmt_adjust_traces(opts.enhancements) end -- point, line, parametriceqs
 
 	local title = nil
 	if type(opts.layout) == 'table' then title = opts.layout.title end
-	mluaFx, mluaFy = jxexpr, jyexpr
 	return cs, rs, xr, opts.yrange, tr, title, xexpr, yexpr, jxexpr, jyexpr, opts.enhancements, jscode
 end -- _anmt_parse_args
 
@@ -2899,7 +2962,7 @@ function _anmt_fill(s)
 	return ", fill: '" .. s
 end
 
-local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = {{...}, {...}, ...}
+local function _amnt_write_subtraces(traces, tr, file)	 -- traces = {{...}, {...}, ...}
 	if type(traces) ~= 'table' or #traces == 0 then return end
 	local fmt, head = string.format, ''
 	local function toJS(v)
@@ -2911,68 +2974,68 @@ local function _amnt_write_subtraces(traces, tr, file, resolution)	 -- traces = 
 			local color = qq(type(obj.color) == 'string', obj.color, 'black')
 			if type(obj.style) == 'string' then style = ", " .. obj.style end
 			if obj.line then
-				trace = fmt("{ x: [%s, %s], y: [%s, %s], mode: 'lines', line: { color: '%s', width: %d %s } }",
+				trace = fmt("{x:[%s, %s], y:[%s, %s], mode:'lines', line:{color:'%s', width:%d %s}}",
 										toJS(obj.x[1]), toJS(obj.x[2]), toJS(obj.y[1]), toJS(obj.y[2]), color, obj.width or 3, style)
-				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
+				file:write(fmt("  %smlTraces.push(%s);\n", head, trace))
 			elseif obj.point then
-				trace = fmt("{ x: [%s], y: [%s], mode: 'markers', marker: { color: '%s', size: %f %s } }",
+				trace = fmt("{x:[%s], y:[%s], mode:'markers', marker:{color:'%s', size:%f %s}}",
 										toJS(obj.x), toJS(obj.y), color, obj.size or 8, style)
-				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
+				file:write(fmt("  %smlTraces.push(%s);\n", head, trace))
 			elseif obj.text ~= nil then
 				local txt, s = obj.text, "'"
 				if txt:sub(1, 1) == '!' then txt, s = _to_jscript_expr(txt:sub(2)), '' end
-				trace = fmt("{ x: [%s], y: [%s], text: " .. s .. "%s" .. s .. ", mode: 'text', type: 'scatter', textposition: 'bottom center', name: '', textfont: { color: '%s', size: %f %s } }",
+				trace = fmt("{x:[%s], y:[%s], text:" .. s .. "%s" .. s .. ", mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'%s', size:%f %s}}",
 										toJS(obj.x), toJS(obj.y), txt, color, obj.size or 10, style)
-				file:write(fmt("	%smluaTraces.push(%s);\n", head, trace))
+				file:write(fmt("  %smlTraces.push(%s);\n", head, trace))
 			elseif obj.parametriceqs then
 				local tr1, res, localtrq = obj.t, 500, true
 				if tr1 == nil then
 					if tr ~= nil then localtrq = false else tr1 = {-5, 5, 0.1} end
 				end
-				file:write(head .. "	if (true) {\n") -- 'if (true) ' can be deleted)
+				file:write(head .. "  if (true) {\n") -- 'if (true) ' can be deleted)
 				if localtrq then
-					file:write(head .. "		const t = [];\n") -- local t
-					if type(obj.resolution) == 'number' then res = min({500, obj.resolution}) end
+					file:write(head .. "    const t = [];\n") -- local t
+					if type(obj.resolution) == 'number' then res = abs(obj.resolution) end
 					if tr1[3] then
-						file:write(fmt("		%slet stpx = %s;\n", head, tostring(tr1[3])))
+						file:write(fmt("    %slet stpx = %s;\n", head, tostring(tr1[3])))
 					else
-						file:write(fmt("		%slet stpx2 = %s, stpx1 = %s;\n", head, tostring(tr1[2]), tostring(tr1[1])))
-						file:write(fmt("		%slet stpx = (stpx2 - stpx1) / %s;\n", head, tostring(res)))
+						file:write(fmt("    %slet stpx2 = %s, stpx1 = %s;\n", head, tostring(tr1[2]), tostring(tr1[1])))
+						file:write(fmt("    %slet stpx = (stpx2 - stpx1) / Math.min(mlResolution, %s);\n", head, tostring(res)))
 					end
-					file:write(fmt("		%sif (stpx > 0.0001) { for (let i = %s; i <= %s; i += stpx) { t.push(i); }}\n", head, tostring(tr1[1]), tostring(tr1[2])))
+					file:write(fmt("    %sif (stpx > 0.0001) {for (let i = %s; i <= %s; i += stpx) t.push(i)}\n", head, tostring(tr1[1]), tostring(tr1[2])))
 				end
-				trace = fmt("{ x: t.map(t => %s), y: t.map(t => %s), mode: 'lines', line: { simplify: false, color: '%s', width: %f %s }%s }",
+				trace = fmt("{x:t.map(t => %s), y:t.map(t => %s), mode:'lines', line:{simplify:false, color:'%s', width:%f %s}%s}",
 										obj.x, obj.y, color, obj.width or 3, style, _anmt_fill(obj.fill))
-				file:write(fmt("		%smluaTraces.push(%s);\n	}\n", head, trace))
+				file:write(fmt("    %smlTraces.push(%s);\n	}\n", head, trace))
 			end
 		end
 	end
 	write_traces()
 end -- _amnt_write_subtraces
 
-local function _amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements, resolution)
+local function _amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if jyexpr ~= nil then -- fstr is nil
-		local fmt, s = string.format, '{ '
+		local fmt, s = string.format, '{'
 		if xexpr == nil then
-			s = s .. "x: x, y: x.map(x => (function(x) { const f = new Function('x', 'return ' + mluaFy); return f(x)})(x)),"
+			s = s .. "x:x, y:x.map(x => eval(mlFy)),"
 		else -- parametric eqs
-			s = s .. "x: t.map(t => (function(t) { const f = new Function('t', 'return ' + mluaFx); return f(t)})(t)), y: t.map(t => (function(t) { const f = new Function('t', 'return ' + mluaFy); return f(t)})(t)),"
+			s = s .. "x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)),"
 		end
-		s = s .. " mode: 'lines', line: { simplify: false"
-		if opts.color ~= nil then s = s .. ", color: '" .. opts.color .. "'" end
-		if opts.width ~= nil then s = s .. ", width: " .. opts.width end
+		s = s .. " mode:'lines', line:{simplify:false"
+		if opts.color ~= nil then s = s .. ", color:'" .. opts.color .. "'" end
+		if opts.width ~= nil then s = s .. ", width:" .. opts.width end
 		if opts.style ~= nil then s = s .. ", " .. opts.style end
-		s = s .. " }" .. _anmt_fill(opts.fill) .. " }"
-		file:write(fmt("	mluaTraces.push(%s);\n", s))
+		s = s .. "}" .. _anmt_fill(opts.fill) .. "}"
+		file:write(fmt("  mlTraces.push(%s);\n", s))
 	end
 	if type(enhancements) == 'table' then
-		_amnt_write_subtraces(enhancements, tr, file, resolution)
+		_amnt_write_subtraces(enhancements, tr, file)
 	end
 end
 
 local function _anmt_layout_opts(axis, fmt, file) -- axis = layout.xaxis & yaxis
 	if axis ~= nil then
-		map(function(k) if axis[k] ~= nil then file:write(fmt(", %s: %s", k, qq(axis[k] == true, 'true', 'false'))) end end,
+		map(function(k) if axis[k] ~= nil then file:write(fmt(", %s:%s", k, qq(axis[k] == true, 'true', 'false'))) end end,
 				{'showgrid', 'visible', 'zeroline', 'showticklabels'})
 	end
 end
@@ -2995,26 +3058,26 @@ local function _write_manipulate_html(fname, cs, rs, xr, yr, tr, title, xexpr, y
 <!-- <script src="https://cdn.plot.ly/plotly-latest.min.js"></script> -->
 <style>
 label {
-	display: inline-block;
-	width: 10px;
-	left: 50px;
-	text-align: left;
-	vertical-align: middle;
-	position: absolute;
-	white-space: nowrap;
+  display:inline-block;
+  width:10px;
+  left:50px;
+  text-align:left;
+  vertical-align:middle;
+  position:absolute;
+  white-space:nowrap;
 }
 input {
-	display: inline-block;
-	width: 200px;
-	left: 65px;
-	vertical-align: middle;
-	position: absolute;
+  display:inline-block;
+  width:200px;
+  left:65px;
+  vertical-align:middle;
+  position:absolute;
 }
-input:focus {outline: none;}
+input:focus {outline:none;}
 </style>
 </head>
 <body>
-<div id="mluaDiv" style="width:%dpx;height:%dpx;display:inline-block;top:%dpx;position:absolute;"></div>
+<div id=mlDiv style="width:%dpx;height:%dpx;display:inline-block;top:%dpx;position:absolute;"></div>
 <span id='title' style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 ]]
@@ -3037,37 +3100,37 @@ input:focus {outline: none;}
 		local c = cs[i]
 		s = ''
 		if opts[c] and opts[c].checkbox then
-			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mluaCtrl' .. c .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[c].label or '') .. ':</label>\n')
+			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mlCtrl' .. c .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[c].label or '') .. ':</label>\n')
 		elseif opts[c] and opts[c].textbox then
 			tboxq = true
 			file:write(
-				'<label for=mluaCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<input type=text id=mluaCtrl' .. c .. ' style="left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
+				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
+				'<input type=text id=mlCtrl' .. c .. ' style="left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
 		elseif opts[c] and opts[c].listbox then
 			file:write(
-				'<label for=mluaCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<select id=mluaCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
+				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
+				'<select id=mlCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
 			local default = opts[c].default or 1
 			for j = 1, #(opts[c].listbox) do
 				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[c].listbox[j] .. '</option>\n')
 			end
 			file:write('</select>\n')
 		else
-			s = [[<label for="mluaCtrl%s" style='top:%dpx;'>%s:</label>
-<input type="range" id="mluaCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mluaCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
+			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
+<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mlCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
 ]]
 			s = fmt(s, c, top, _anmt_cs_labels[i], c, tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), c, 285 + shift, top)
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
-<button id='mluaPlayButtn' type="button" onclick="mluaPlay()" style="width:68px;left:%dpx;top:%dpx;position:absolute">Pause</button>
-<button type="button" onclick=mluaSpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
-<button type="button" onclick=mluaSpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:%dpx;top:%dpx;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:%dpx;top:%dpx;position:absolute">Faster</button>
 ]], 340+shift, top, 411+shift, top, 474+shift, top))
 		elseif opts[c] and _is_slider(c, opts) then
 			file:write(fmt([[
-<button type="button" title="Previous value" onclick="mlua%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mlua%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
+<button type="button" title="Previous value" onclick="ml%sNext(-1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="ml%sNext(1)" style="width:48px;left:%dpx;top:%dpx;position:absolute">Next</button>
 ]], c, 340+shift, top, c, 391+shift, top))
 		end
 		top = top + 30
@@ -3081,166 +3144,160 @@ function initialize(){} // all 3 can be overwritten
 function displaytitle(){return "%s"}
 function displaytext(){return ""}
 
-var x = [], t = [], X, Y, T, p, mluaGlobal = [], mluaGlobal1 = [], mluaGlobal2 = [], mluaGlobal3 = [], mluaGlobal4 = [], mluaGlobal5 = [];
-]], title or ''))
-	if tboxq then file:write(_to_jscript_expr_str) end
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [],]], title or ''))
+	file:write(' mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
+	if tboxq then file:write(_jscript_tools) end
 	for i = qq(_anmt_animateq, 2, 1), #cs do
 		local c = cs[i]
 		if opts[c] and _is_slider(c, opts) then
 			file:write(fmt([[
-function mlua%sNext(x) {
-	x = %s + x*mlua%sStep;
-	if (x < mlua%sMin) {
-		x = mlua%sMax;
-	} else if (x > mlua%sMax) {
-		x = mlua%sMin;
-	}
-	x = Math.round(x * 1000) / 1000;
-	mluaCtrl%s.value = x;
-	document.getElementById("mluaCtrl%svalue").innerHTML = x;
+function ml%sNext(x) {
+  x = %s + x*ml%sStep;
+  if (x < ml%sMin)
+    x = ml%sMax;
+  else if (x > ml%sMax)
+    x = ml%sMin;
+  x = Math.round(x * 1000) / 1000;
+  mlCtrl%s.value = x;
+  document.getElementById("mlCtrl%svalue").innerHTML = x
 }
 ]], c, c, c, c, c, c, c, c, c))
 		end
 	end
 
-	if xexpr then
-		file:write('var mluaFx = "' .. mluaFx .. '", ' .. 'mluaFy = "' .. mluaFy .. '";\n')
-	else
-		file:write('var mluaFy = "' .. mluaFy .. '";\n')
-	end
+	if xexpr and mlFx then file:write('\nvar mlFx = "' .. mlFx .. '";') end
+	if mlFy then file:write('\nvar mlFy = "' .. mlFy .. '";\n') end
 
 	if _anmt_animateq then
 		file:write([[
-
-var mluaAutoPlayq = true, mluaIntervalId = null, mluaInterval = 200;
-const mluaPlayButtn = document.getElementById('mluaPlayButtn');
-function mluaPlayButtnTxt() { mluaPlayButtn.textContent = mluaAutoPlayq? 'Pause' : 'Resume'; }
-function mluaPlay() { mluaAutoPlayq = !mluaAutoPlayq; mluaPlayButtnTxt(); }
-function mluaSpeedUp(step) {
-	mluaAutoPlayq = true; mluaPlayButtnTxt();
-	if (mluaIntervalId != null) { clearInterval(mluaIntervalId); }
-	mluaInterval -= step;
-	if (mluaInterval <= 0) { mluaInterval = 10; }
-	mluaIntervalId = setInterval(mluaAnimatePlot, mluaInterval);
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() {mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'}
+function mlPlay() {mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt()}
+function mlSpeedUp(step) {
+  mlAutoPlayq = true; mlPlayButtnTxt();
+  if (mlIntervalId != null) clearInterval(mlIntervalId);
+  mlInterval -= step;
+  if (mlInterval <= 0) mlInterval = 10;
+  mlIntervalId = setInterval(mlAnimatePlot, mlInterval)
 }
-var mluaCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
-		if type(opts.speed) == 'number' then file:write(fmt("mluaSpeedUp(%f);\n", opts.speed * 50)) end
+var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
+		if type(opts.speed) == 'number' then file:write(fmt("mlSpeedUp(%f);\n", opts.speed * 50)) end
 	end
 
 	local squareq, Xr1, Xr2 = true, tostring(xr[1]), tostring(xr[2])
 	if layout ~= nil and layout.square == false then squareq = false end
-	file:write(fmt("\nconst mluaLayout = {\n	xaxis: { range: [%s, %s]", Xr1, Xr2))
+	file:write(fmt("\nvar mlLayout = {\n  xaxis:{range:[%s, %s]", Xr1, Xr2))
 	if layout ~= nil then _anmt_layout_opts(layout.xaxis, fmt, file) end
-	file:write("}, // plot with fixed axes\n")
+	file:write("},\n")
 
 	if yr == nil then
 		yr = xr
 	elseif type(yr) ~= 'table' or yr[1] >= yr[2] then
 		error('Range of y is invalid.')
 	end
-	file:write(fmt("	yaxis: { range: [%s, %s]", tostring(yr[1]), tostring(yr[2])))
+	file:write("  yaxis:{range:[" .. yr[1] .. ", " .. yr[2] .. "]")
 	if layout ~= nil then _anmt_layout_opts(layout.yaxis, fmt, file) end
-	if squareq then file:write(", scaleanchor: 'x', scaleratio: 1") end -- square aspect ratio
-	file:write("	},\n	showlegend: false\n};\n\n")
+	if squareq then file:write(", scaleanchor:'x', scaleratio:1") end
+	file:write("},\n  showlegend:false\n};\n\n")
 	if title == nil then
-		if xexpr == nil then
-			title = 'y = ' .. yexpr
-		else
+		if xexpr then
 			title = 'x(t) = ' .. xexpr .. ', y(t) = ' .. yexpr
+		else
+			title = 'y = ' .. yexpr
 		end
 	end
 
+	file:write(
+		"var mlTraces = [];\nvar mlxMin = " .. Xr1 .. ", mlxMax = " .. Xr2 .. ", mlxStep = " .. ((xr[2] - xr[1])/resolution) ..
+		";\nvar mlyMin = " .. yr[1] .. ", mlyMax = " .. yr[2] ..
+		";\nvar mlResolution = " .. resolution .. ";\n\n")
+
 	for i = 1, #cs do
-		file:write(fmt("var mluaCtrl%s = document.getElementById('mluaCtrl%s');\n", cs[i], cs[i]))
+		file:write(fmt("var mlCtrl%s = document.getElementById('mlCtrl%s');\n", cs[i], cs[i]))
 	end
 
 	for i = 1, #cs do -- values of controls
 		local c, v = cs[i], rs[i].default;
 		if (opts[c] and opts[c].checkbox) then
 		  v = v or false
-			file:write(fmt("mluaCtrl%s.checked = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
+			file:write(fmt("mlCtrl%s.checked = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
 		elseif (opts[c] and opts[c].textbox) then
 		  v = v or ''
-			file:write(fmt("mluaCtrl%s.value = '%s';\nvar %s = '%s';\n", c, tostring(v), c, v))
+			file:write(fmt("mlCtrl%s.value = '%s';\nvar %s = '%s';\n", c, tostring(v), c, v))
 		else
 			v = v or (opts[c] and opts[c].listbox and 1) or rs[i][1]
-			file:write(fmt("mluaCtrl%s.value = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
+			file:write(fmt("mlCtrl%s.value = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
 		end
 	end
 
+	do
+		local TR = tr or xr
+		file:write("\nvar mltMin = " .. TR[1] .. ", mltMax = " .. TR[2] .. ";\nvar mltStep = (mltMax - mltMin) / mlResolution;\n\n")
+	end
+
 	if not _anmt_animateq then file:write("p = 1;\n") end
-	if xexpr ~= nil then -- parametric eqs
-		s = ''
-		if type(tr[1]) ~= 'string' and type(tr[2]) ~= 'string' then
-			s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); }\n",
-							tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
-							qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution))
-		end
+	if xexpr then -- parametric curve
+		s = "for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);\n"
 	else
-		s = fmt("for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }",
-						Xr1, Xr2, qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
-						qq(xr[1] > 0, '+', '-'), tostring(abs(xr[1])), tostring((xr[2] - xr[1]) / resolution))
-		if tr == nil then tr = xr; s = s .. "; t = x;" end
-		s = s .. "\n"
+		s = "for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i);\n"
+		if tr == nil then tr = xr; s = s .. "t = x;\n" end
 	end
 	file:write(s)
 
 	-- X, Y, T - values at the last/present point of a curve
 	if _anmt_animateq then
 		if xexpr ~= nil then
-			file:write("let tmp = t[t.length - 1];\nif (true) {const t = tmp; X = (function(t) {const f = new Function('t', 'return ' + mluaFx); return f(t)})(t); Y = (function(t) {const f = new Function('t', 'return ' + mluaFy); return f(t)})(t); T = tmp}\n")
+			file:write("let tmp = t[t.length - 1];\nif (true) {const t = tmp; X = eval(mlFx); Y = eval(mlFy); T = tmp}\n")
 		else
-			file:write("let tmp = x[x.length - 1];\nif (true) {const x = tmp; X = tmp; Y = (function(x) {const f = new Function('x', 'return ' + mluaFy); return f(x)})(x)}\n")
+			file:write("let tmp = x[x.length - 1];\nif (true) {const x = tmp; X = tmp; Y = eval(mlFy)}\n")
 		end
 	end
 
-	file:write("\nvar mluaTraces = [];\nconst mluaxMin = " .. Xr1 .. ", mluaxMax = " .. Xr2 .. ", mluaxStep = " .. tostring(xr[3] or 1) ..
-						 ";\nconst mluayMin = " .. tostring(yr[1]) .. ", mluayMax = " .. tostring(yr[2]) .. ";\n")
-	file:write("const mluatMin = " .. tostring(tr[1]) .. ", mluatMax = " .. tostring(tr[2]) .. ", mluatStep = " .. tostring(tr[3] or 1) .. ";\n")
 	for i = 1, #cs do
 		if opts[cs[i]] and _is_slider(cs[i], opts) then
-			file:write("const mlua" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", mlua" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", mlua" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
+			file:write("const ml" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", ml" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", ml" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
-	file:write("\nfunction mluaUpdateTraces() {\n  initialize();\n  mluaTraces = [];\n") -- // mluaTraces = new Array(); mluaTraces.splice(0); ... no good
+	file:write("\nfunction mlUpdateTraces() {\n  initialize();\n  mlTraces = [];\n") -- // mlTraces = new Array(); mlTraces.splice(0); ... no good
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
 	if type(tr[2]) == 'string' then
 		if type(tr[1]) == 'string' then
 			file:write(fmt(
-			"  t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n",
-			tr[1], tr[2], tr[1], tr[1], "(" .. tr[2] .. " - " .. tr[1] .. ") / " .. tostring(resolution)))
+			"  t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) t.push(i);\n",
+			tr[1], tr[2], tr[1], tr[1], "(" .. tr[2] .. " - " .. tr[1] .. ") / mlResolution"))
 		else
 			file:write(fmt(
-				"  t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); };\n",
+				"  t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) t.push(i);\n",
 				tostring(tr[1]), tr[2], qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
-				qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), "(" .. tr[2] .. " - " .. tostring(tr[1]) .. ") / " .. tostring(resolution)))
+				qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), "(" .. tr[2] .. " - " .. tostring(tr[1]) .. ") / mlResolution"))
 		end
 	end
 
-	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements, resolution)
-	if _anmt_animateq then file:write("	mluaPlayButtnTxt();\n") end
+	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
+	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
 	file:write([[
-	document.getElementById("title").innerHTML = displaytitle();
-	document.getElementById("displaytext").innerHTML = displaytext();
+  document.getElementById("title").innerHTML = displaytitle();
+  document.getElementById("displaytext").innerHTML = displaytext();
 }
 
-mluaUpdateTraces();
-const mluaInitData = mluaTraces;
+mlUpdateTraces();
+const mlInitData = mlTraces;
 
-var mluaNewCs = [], mluaOldCs = []])
+var mlNewCs = [], mlOldCs = []])
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
-		file:write(qq(opts[cs[i]] and opts[cs[i]].textbox, '"!!!!!!"', "9999999"))
+		file:write(qq(opts[cs[i]] and opts[cs[i]].textbox, '"!!!"', "9999999"))
 	end
-	file:write("];\n\nfunction mluaAnimatePlot() {\n")
+	file:write("];\n\nfunction mlAnimatePlot() {\n")
 	if _anmt_animateq then
 		s = [[
-	if (mluaAutoPlayq) {
-		let x = String(Number(mluaCtrlp.value) + mluaCtrlpstep);
-		mluaCtrlp.value = String(x);
-		if (x > 1) { mluaCtrlp.value = '0'; }
-		document.getElementById("mluaCtrlpvalue").innerHTML = '' + Math.round(mluaCtrlp.value*100) + '%'
-	}
+  if (mlAutoPlayq) {
+    let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+    mlCtrlp.value = String(x);
+    if (x > 1) mlCtrlp.value = '0';
+    document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
+  }
 ]]
 		file:write(s)
 	end
@@ -3248,41 +3305,23 @@ var mluaNewCs = [], mluaOldCs = []])
 	for i = 1, #cs do -- values of controls
 		local c = cs[i]
 		if opts[c] == nil or opts[c].textbox == nil then -- reset a textbox variable only when Enter is hit
-			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mluaCtrl' .. c .. '.checked', 'Number(mluaCtrl' .. c .. '.value)') .. ';\n')
+			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mlCtrl' .. c .. '.checked', 'Number(mlCtrl' .. c .. '.value)') .. ';\n')
 		end -- why Number(..)? Values of sliders in JScript are strings
 	end
 
 	if _anmt_animateq then
 		if xexpr ~= nil then -- parametric eqs
-			if type(tr[1]) == 'string' and type(tr[2]) == 'string' then
-				file:write(fmt(
-					"	t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
-					tr[1], tr[2], tr[1], tr[1], '(' .. tr[2] .. ' - ' .. tr[1] .. ') / ' .. tostring(resolution)))
-			elseif type(tr[1]) == 'string' then
-				file:write(fmt(
-					"	t = []; for (let i = %s; i <= p * (%s - %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
-					tr[1], tostring(tr[2]), tr[1], tr[1], '(' .. tostring(tr[2]) .. ' - ' .. tr[1] .. ') / ' .. tostring(resolution)))
-			elseif type(tr[2]) == 'string' then
-				file:write(fmt(
-					"	t = []; for (let i = %s; i <= p * (%s %s %s) + %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
-					tostring(tr[1]), tr[2], qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])), tostring(tr[1]), '(' .. tr[2] .. qq(tr[1] > 0, ' - ', ' + ') .. tostring(abs(tr[1])) .. ') / ' .. tostring(resolution)))
-			else
-				file:write(fmt(
-					"	t = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { t.push(i); };\n	T = t[t.length - 1];\n",
-					tostring(tr[1]), tostring(tr[2]), qq(tr[1] > 0, '-', '+'), tostring(abs(tr[1])),
-					qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), tostring((tr[2] - tr[1]) / resolution)))
-			end
-			file:write("	if (true) { const t = T; X = (function(t) {const f = new Function('t', 'return ' + mluaFx); return f(t)})(t); Y = (function(t) {const f = new Function('t', 'return ' + mluaFy); return f(t)})(t)};\n")
+			file:write(
+				"  t = []; for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);\n  T = t[t.length - 1];\n" ..
+				"  if (true) {const t = T; X = eval(mlFx); Y = eval(mlFy)};\n")
 		else
-			file:write(fmt(
-				"	x = []; for (let i = %s; i <= p * (%s %s %s) %s %s; i += %s) { x.push(i); }; t = x;\n	X = x[x.length - 1];",
-				tostring(xr[1]), tostring(xr[2]), qq(xr[1] > 0, '-', '+'), tostring(abs(xr[1])),
-				qq(xr[1] > 0, '+', '-'), tostring(abs(xr[1])), tostring((xr[2] - xr[1]) / resolution)))
-			file:write("	if (true) { const x = X; Y = (function(x) {const f = new Function('x', 'return ' + mluaFy); return f(x)})(x); T = x; };\n")
+			file:write(
+				"  x = []; for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i); t = x;\n  X = x[x.length - 1];\n" ..
+				"  if (true) {const x = X; Y = eval(mlFy); T = x}\n")
 		end
 	end
 
-	file:write("\n	// has any control changed?\n	mluaNewCs = [") -- new values of controls
+	file:write("\n  // has any control changed?\n  mlNewCs = [") -- new values of controls
 	for i = 1, #cs do
 		if i > 1 then file:write(", ") end
 		file:write(cs[i])
@@ -3290,32 +3329,31 @@ var mluaNewCs = [], mluaOldCs = []])
 	file:write("];\n")
 
 	if #cs == 1 then
-		file:write("	if (Math.abs(mluaOldCs[0] - mluaNewCs[0]) < 0.00001) { return }\n")
+		file:write("  if (Math.abs(mlOldCs[0] - mlNewCs[0]) < 0.00001) return;\n")
 	else
 		file:write(fmt([[
-	var cq = false; // any change?
-	for (let i = 0; i < %d; i++) {
-		if (typeof mluaNewCs[i] === "string") {
-			cq = mluaOldCs[i] != mluaNewCs[i]
-		} else {
-			cq = Math.abs(mluaOldCs[i] - mluaNewCs[i]) > 0.00001
-		}
-		if (cq) { break }
-	}
-	if (!cq) { return }
+  var cq = false; // any change?
+  for (let i = 0; i < %d; i++) {
+    if (typeof mlNewCs[i] === "string")
+      cq = mlOldCs[i] != mlNewCs[i];
+    else
+      cq = Math.abs(mlOldCs[i] - mlNewCs[i]) > 0.00001;
+    if (cq) break
+  }
+  if (!cq) return;
 ]], #cs))
 	end
 
-	file:write("	mluaOldCs = [...mluaNewCs];\n\n")
+	file:write("  mlOldCs = [...mlNewCs];\n\n")
 	file:write([[
-	mluaUpdateTraces();
-	Plotly.animate('mluaDiv', {
-		data: mluaTraces,
-		traces: mluaTraces.keys() // update all traces
-	}, {
-		transition: { duration: 0 },
-		frame: { duration: 0 }
-	});
+  mlUpdateTraces();
+  Plotly.animate(mlDiv, {
+    data:mlTraces,
+    traces:mlTraces.keys() // update all traces
+  }, {
+    transition:{duration:0},
+    frame:{duration:0}
+  });
 }
 
 ]])
@@ -3323,22 +3361,22 @@ var mluaNewCs = [], mluaOldCs = []])
 		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[cs[i]]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
+			file:write('document.getElementById("mlCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
 		elseif opts[cs[i]] and opts[cs[i]].textbox then
-			file:write('document.getElementById("mluaCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mluaCtrl' .. cs[i] .. '.value; ' .. evt .. '}});\n')
+			file:write('document.getElementById("mlCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mlCtrl' .. cs[i] .. '.value; ' .. evt .. '}});\n')
 		else
 			s = [[
-document.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value;
-mluaCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mluaCtrl%svalue").innerHTML = mluaCtrl%s.value});
+document.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value;
+mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value});
 ]]
 			file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
 		end
 	end
 	file:write([[
 
-Plotly.newPlot('mluaDiv', mluaInitData, mluaLayout);
-mluaAnimatePlot();
-mluaIntervalId = setInterval(mluaAnimatePlot, 200); // animate every 0.2 seconds
+Plotly.newPlot(mlDiv, mlInitData, mlLayout);
+mlAnimatePlot();
+mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
 </body>
 </html>
