@@ -33,12 +33,12 @@ a string, such as <code>'2*X - a * Y + k'</code>. They are global variables acce
 
 <li>While a control is a single letter, its label can be a word or so, defined like in <code>m = {0, 3, 1, label = 'Option'}</code>, where <code>m</code> is a control.<br><br></li>
 
-<li>Each control is a global variable accessible to JavaScript code. In addition, the global variable <code>mluaTraces</code>, an array of traces to be shown on the graph, and the global constants
-like <code>mluaxMin, mluaxMax, mluaxStep, mluayMin, mluayMax, mluatMin, mluatMax, mluatStep, mlua&lt;c&gt;Min</code>, <code>mlua&lt;c&gt;Max</code>, and <code>mlua&lt;c&gt;Step</code>,
-the lowest and largest values and the step size of <code>x, y, t</code> and each slider control <code>&lt;c&gt;</code>, respectively, on the graph, are all accessible to JavaScript code. Note: <code>mluayStep</code>
+<li>Each control is a global variable accessible to JavaScript code. In addition, the global variable <code>mlTraces</code>, an array of traces to be shown on the graph, and the global constants
+like <code>mlxMin, mlxMax, mlxStep, mlyMin, mlyMax, mltMin, mltMax, mltStep, ml&lt;c&gt;Min</code>, <code>ml&lt;c&gt;Max</code>, and <code>ml&lt;c&gt;Step</code>,
+the lowest and largest values and the step size of <code>x, y, t</code> and each slider control <code>&lt;c&gt;</code>, respectively, on the graph, are all accessible to JavaScript code. Note: <code>mlyStep</code>
 is not defined.<p></p>
-Users may use the following predefined global variables in JavaScript code for their own needs, including improving the performance of JavaScript code. They are <code>mluaGlobal</code> and <code>mluaGlobal1 ~ mluaGlobal6</code>,
-each initialized to <code>[]</code>, i.e., say, <code>mluaGlobal3.length == 0</code>. See <a href=../examples/animate-taylor-series_sine.lua target="_blank">animate-taylor-series_sine.lua</a>.<br><br></li>
+Users may use the following predefined global variables in JavaScript code for their own needs, including improving the performance of JavaScript code. They are <code>mlGlobal</code> and <code>mlGlobal1 ~ mlGlobal6</code>,
+each initialized to <code>[]</code>, i.e., say, <code>mlGlobal3.length == 0</code>. See <a href=../examples/animate-taylor-series_sine.lua target="_blank">animate-taylor-series_sine.lua</a>.<br><br></li>
 <li>All controls can be specified in <code>opts.controls</code> like <code>'ahk'</code>, <code>'a, h, k'</code>, <code>'a h, k'</code>, etc. If the field, <code>controls</code>, is not specified,
 they will be recognized automatically from the string expression of <code>y = f(x)</code> or parametric equations in <code>fstr</code> in the order they occur.<br><br>
 We can use <code>opts.controls</code> to control the order of controls displayed on the generated HTML page.<br><br></li>
@@ -48,9 +48,9 @@ We can use <code>opts.controls</code> to control the order of controls displayed
 <li>When the value or status of a control is affected by the change of some other controls, we can use option <code>javascript_slider_events</code> to
 handle such kind of events. See example <a href=../examples/standard-normal-distribution.lua>standard-normal-distribution.lua</a>.<br><br>
 
-&#x2713; &nbsp; A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mluaCtrl</code>. A control, say, <code>c</code> and its full name <code>mluaCtrlc</code> are both accessible by JavaScript.
-We may change the value or status of a control like <code>mluaCtrlc.value = 100</code> if control <code>c</code> is a slider, a list box, a text box, or <code>mluaCtrlc.checked = true</code> if control <code>c</code> is a check box.
-<br><br>For any control <code>c</code>, though <code>c</code> and <code>mluaCtrlc.value</code> (or <code>mluaCtrlc.checked</code>) usually are the same, the latter always has the newest value.
+&#x2713; &nbsp; A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mlCtrl</code>. A control, say, <code>c</code> and its full name <code>mlCtrlc</code> are both accessible by JavaScript.
+We may change the value or status of a control like <code>mlCtrlc.value = 100</code> if control <code>c</code> is a slider, a list box, a text box, or <code>mlCtrlc.checked = true</code> if control <code>c</code> is a check box.
+<br><br>For any control <code>c</code>, though <code>c</code> and <code>mlCtrlc.value</code> (or <code>mlCtrlc.checked</code>) usually are the same, the latter always has the newest value.
 Besides, to change the status of a control, we must assign a new value to the latter.<br><br>
 
 &#x2713; &nbsp; New input in a text box is accepted (or submitted) only when the Enter key is hit.<br><br>
@@ -59,9 +59,9 @@ Besides, to change the status of a control, we must assign a new value to the la
 <code>Math.sin, Math.acos, Math.PI</code>, respectively. And the commonly used exponentiation (power) operator <code>^</code> will also be converted to <code>**</code>. Do NOT enter the prefix <code>Math.</code> for any JavaScript math
 function because, say, <code>Math.exp</code> will simply be converted to <code>Math.Math.exp</code>.<br><br>
 
-Global variables <code>mluaFx</code> and <code>mluaFy</code> are accessible to JavaScript code. In <code>animate(fstr, ...)</code>, if <code>fstr = '@(x) 5*x*sin(x^2)'</code> is a string defining <code>y = f(x)</code>, <code>mluaFx</code> is
-undefined, while <code>mluaFy</code> is a JavaScript math expression, <code>'5*x*Math.sin(x**2)'</code>. If, say, <code>fstr = {'@(t) cos(t)', '@(t) 2*sin(t)'}</code> is a table defining a parametric curve,
-<code>mluaFx = 'Math.cos(t)'</code> and <code>mluaFy = '2*Math.sin(t)'</code> are <code>x(t)</code> and <code>y(t)</code>, respectively.
+Global variables <code>mlFx</code> and <code>mlFy</code> are accessible to JavaScript code. In <code>animate(fstr, ...)</code>, if <code>fstr = '@(x) 5*x*sin(x^2)'</code> is a string defining <code>y = f(x)</code>, <code>mlFx</code> is
+undefined, while <code>mlFy</code> is a JavaScript math expression, <code>'5*x*Math.sin(x**2)'</code>. If, say, <code>fstr = {'@(t) cos(t)', '@(t) 2*sin(t)'}</code> is a table defining a parametric curve,
+<code>mlFx = 'Math.cos(t)'</code> and <code>mlFy = '2*Math.sin(t)'</code> are <code>x(t)</code> and <code>y(t)</code>, respectively.
 <pre>
 fstr = '@(x) (b - 1)*sin(a*x)'
 opts = {
@@ -75,7 +75,7 @@ opts = {
     title = 'y = b sin(ax)', square = false,
   },
   javascript_slider_events = {
-    c = 'if (mluaCtrlc.checked) { alert("You checked the checkbox."); } else { alert("You unchecked the checkbox."); }' -- event triggered by any change on control c
+    c = 'if (mlCtrlc.checked) { alert("You checked the checkbox."); } else { alert("You unchecked the checkbox."); }' -- event triggered by any change on control c
   }
 }
 manipulate(fstr, opts)
