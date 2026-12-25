@@ -3184,6 +3184,7 @@ function mlSpeedUp(step) {
 var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		if type(opts.speed) == 'number' then file:write(fmt("mlSpeedUp(%f);\n", opts.speed * 50)) end
 	end
+	if opts.p and opts.p.stop then file:write('mlAutoPlayq = false') end
 
 	local squareq, Xr1, Xr2 = true, tostring(xr[1]), tostring(xr[2])
 	if layout ~= nil and layout.square == false then squareq = false end
