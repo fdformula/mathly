@@ -7,26 +7,27 @@
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <style>
 label {
-	display: inline-block;
-	width: 10px;
-	left: 50px;
-	text-align: left;
-	vertical-align: middle;
-	position: absolute;
-	white-space: nowrap;
+  display: inline-block;
+  width: 10px;
+  left: 50px;
+  text-align: left;
+  vertical-align: middle;
+  position: absolute;
+  white-space: nowrap;
 }
 input {
-	display: inline-block;
-	width: 200px;
-	left: 65px;
-	vertical-align: middle;
-	position: absolute;
+  display: inline-block;
+  width: 200px;
+  left: 65px;
+  vertical-align: middle;
+  position: absolute;
 }
-input:focus {outline: none;}
+input:focus {outline:none;}
+.no-style, .no-style * {all:revert;}
 </style>
 </head>
 <body>
-<div id="mathlyDiv" style="width:600px;height:300px;display:inline-block;top:110px;position:absolute;"></div>
+<div id=mlDiv style="width:600px;height:300px;display:inline-block;top:80px;position:absolute;"></div>
 <span id='title' style="width:600px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <button type="button" title="Previous value" onclick="mlaNext(-1)" style="width:48px;left:452px;top:60px;position:absolute">Prev</button>
@@ -37,47 +38,57 @@ input:focus {outline: none;}
 <button type="button" title="Next value" onclick="mlbNext(1)" style="width:48px;left:503px;top:90px;position:absolute">Next</button>
 <label for="mlCtrlb" style='top:90px;'>Right endpoint:</label>
 <input type="range" id="mlCtrlb" min="-6" max="6" value="-6" style='left:176px;top:90px;' step="0.01"></input><span id="mlCtrlbvalue" style="left:397px;top:90px;position:absolute">&nbsp;</span>
-<label for=mlCtrlk style="top:120px;">Region:</label>
-<select id=mlCtrlk size=1 style="position:absolute;left:176px;top:120px;">
-	<option value=1 selected>Left-tailed</option>
-	<option value=2>Right-tailed</option>
-	<option value=3>Between</option>
-	<option value=4>Two-tailed</option>
+<div style="position:absolute;left:176px;top:120px;"><select id=mlCtrlk size=1 style="width:auto;flex-shrink:0;">
+	<option value=1 selected>Region</option>
+	<option value=2>Left-tailed</option>
+	<option value=3>Right-tailed</option>
+	<option value=4>Between</option>
+	<option value=5>Two-tailed</option>
 </select>
-<label style="top:150px;"><input type="checkbox" id="mlCtrlc" style="left:122px;width:auto;flex-shrink:0;" checked>Symmetrical:</label>
-<span id="displaytext" style="left:74px;top:180px;position:absolute">&nbsp;</span>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlc" checked>Symmetrical</label>
+</div>
+<span id="displaytext" style="left:74px;top:150px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
-function displaytext() { return ""; } // to be overwritten
-function displaytitle() { return "<h3>Standard Normal Distribution</h3>"; }
-var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [];
+function initialize(){} // all 3 can be overwritten
+function displaytitle(){return "<h3>Standard Normal Distribution</h3>"}
+function displaytext(){return ""}
+
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 600, mlHeight = 300;
+
 function mlaNext(x) {
-	x = a + x*mlaStep;
-	if (x < mlaMin) {
-		x = mlaMax;
-	} else if (x > mlaMax) {
-		x = mlaMin;
-	}
-	x = Math.round(x * 1000) / 1000;
-	mlCtrla.value = x;
-	document.getElementById("mlCtrlavalue").innerHTML = x;
+  x = a + x*mlaStep;
+  if (x < mlaMin)
+    x = mlaMax;
+  else if (x > mlaMax)
+    x = mlaMin;
+  x = Math.round(x * 1000) / 1000;
+  mlCtrla.value = x;
+  document.getElementById("mlCtrlavalue").innerHTML = x
 }
 function mlbNext(x) {
-	x = b + x*mlbStep;
-	if (x < mlbMin) {
-		x = mlbMax;
-	} else if (x > mlbMax) {
-		x = mlbMin;
-	}
-	x = Math.round(x * 1000) / 1000;
-	mlCtrlb.value = x;
-	document.getElementById("mlCtrlbvalue").innerHTML = x;
+  x = b + x*mlbStep;
+  if (x < mlbMin)
+    x = mlbMax;
+  else if (x > mlbMax)
+    x = mlbMin;
+  x = Math.round(x * 1000) / 1000;
+  mlCtrlb.value = x;
+  document.getElementById("mlCtrlbvalue").innerHTML = x
 }
 
-const mlLayout = {
-	xaxis: { range: [-6, 6], visible: true}, // plot with fixed axes
-	yaxis: { range: [-0.1, 0.5], visible: true	},
-	showlegend: false
+var mlFx = "t + 0*a + 0*b + 0*k";
+var mlFy = "1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)";
+
+var mlLayout = {
+  xaxis:{range:[-6, 6], visible:true},
+  yaxis:{range:[-0.1, 0.5], visible:true},
+  showlegend:false
 };
+
+var mlTraces = [];
+var mlxMin = -6, mlxMax = 6, mlxStep = 0.024;
+var mlyMin = -0.1, mlyMax = 0.5;
+var mlResolution = 500;
 
 var mlCtrla = document.getElementById('mlCtrla');
 var mlCtrlb = document.getElementById('mlCtrlb');
@@ -91,44 +102,44 @@ mlCtrlk.value = 1;
 var k = 1;
 mlCtrlc.checked = false;
 var c = false;
-p = 1;
-for (let i = -6; i <= p * (6 + 6) - 6; i += 0.024) { t.push(i); }
 
-var mlTraces = [];
-const mlxMin = -6, mlxMax = 6, mlxStep = 1;
-const mlyMin = -0.1, mlyMax = 0.5;
-const mltMin = -6, mltMax = 6, mltStep = 1;
+var mltMin = -6, mltMax = 6;
+var mltStep = (mltMax - mltMin) / mlResolution;
+
+p = 1;
+for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
 const mlaMin = -6, mlaMax = 6, mlaStep = 0.01;
 const mlbMin = -6, mlbMax = 6, mlbStep = 0.01;
 
 function mlUpdateTraces() {
-	mlTraces = [];
+  initialize();
+  mlTraces = [];
 
   // vvvvv user's javascript vvvvv
   const maxx = 6;
   function leftendpt() {
-    if (k == 4) {
+    if (k == 5) {
       return 0;
     } else {
       return a;
     }
   }
   function rightendpt() {
-    if (k == 4) {
+    if (k == 5) {
       return 0;
     } else {
       return b;
     }
   }
   function LeftEndpt() {
-    if (k == 4) {
+    if (k == 5) {
       return a;
     } else {
       return -maxx;
     }
   }
   function RightEndpt() {
-    if (k == 4) {
+    if (k == 5) {
       return b;
     } else {
       return maxx;
@@ -161,9 +172,9 @@ function mlUpdateTraces() {
   }
 
   function displaytext() {
-    if (k == 1) {
+    if (k <= 2) {
       a = -maxx;
-    } else if (k == 2) {
+    } else if (k == 3) {
       b = maxx;
     }
     mlCtrla.value = a;
@@ -174,84 +185,88 @@ function mlUpdateTraces() {
     var s = ''
     if (a < b) {
       let p = integral(a, b);
-      if (k == 4) { p = 1 - p; }
+      if (k == 5) { p = 1 - p; }
       s = "Probability: " + (Math.round(p*10000)/10000).toFixed(4);
     }
     return s;
   }
   // ^^^^^ user's javascript ^^^^^
 
-	mlTraces.push({ x: t.map(t => t + 0*a + 0*b + 0*k), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'darkblue', width: 1 }, fill: 'none' });
-	if (true) {
-		const t = [];
-		let stpx2 = 6, stpx1 = -6;
-		let stpx = (stpx2 - stpx1) / 500;
-		if (stpx > 0.0001) { for (let i = -6; i <= 6; i += stpx) { t.push(i); }}
-		mlTraces.push({ x: t.map(t => t), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1.000000  }, fill: 'none' });
+  mlTraces.push({x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)), mode:mlMode, line:{simplify:false, color:'darkblue', width:1}, fill: 'none'});
+  if (true) {
+    const t = [];
+    let stpx2 = 6, stpx1 = -6;
+    let stpx = (stpx2 - stpx1) / Math.min(mlResolution, 500);
+    if (stpx > 0.0001) {for (let i = -6; i <= 6; i += stpx) t.push(i)}
+    mlTraces.push({x:t.map(t => t), y:t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode:'lines', line:{simplify:false, color:'grey', width:1.000000 }, fill: 'none'});
 	}
-	if (true) {
-		const t = [];
-		let stpx2 = LeftEndpt(), stpx1 = -6;
-		let stpx = (stpx2 - stpx1) / 500;
-		if (stpx > 0.0001) { for (let i = -6; i <= LeftEndpt(); i += stpx) { t.push(i); }}
-		mlTraces.push({ x: t.map(t => t), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1.000000  }, fill: 'tozeroy' });
+  if (true) {
+    const t = [];
+    let stpx2 = LeftEndpt(), stpx1 = -6;
+    let stpx = (stpx2 - stpx1) / Math.min(mlResolution, 500);
+    if (stpx > 0.0001) {for (let i = -6; i <= LeftEndpt(); i += stpx) t.push(i)}
+    mlTraces.push({x:t.map(t => t), y:t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode:'lines', line:{simplify:false, color:'grey', width:1.000000 }, fill: 'tozeroy'});
 	}
-	if (true) {
-		const t = [];
-		let stpx2 = 6, stpx1 = RightEndpt();
-		let stpx = (stpx2 - stpx1) / 500;
-		if (stpx > 0.0001) { for (let i = RightEndpt(); i <= 6; i += stpx) { t.push(i); }}
-		mlTraces.push({ x: t.map(t => t), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1.000000  }, fill: 'tozeroy' });
+  if (true) {
+    const t = [];
+    let stpx2 = 6, stpx1 = RightEndpt();
+    let stpx = (stpx2 - stpx1) / Math.min(mlResolution, 500);
+    if (stpx > 0.0001) {for (let i = RightEndpt(); i <= 6; i += stpx) t.push(i)}
+    mlTraces.push({x:t.map(t => t), y:t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode:'lines', line:{simplify:false, color:'grey', width:1.000000 }, fill: 'tozeroy'});
 	}
-	if (true) {
-		const t = [];
-		let stpx2 = rightendpt(), stpx1 = leftendpt();
-		let stpx = (stpx2 - stpx1) / 500;
-		if (stpx > 0.0001) { for (let i = leftendpt(); i <= rightendpt(); i += stpx) { t.push(i); }}
-		mlTraces.push({ x: t.map(t => t), y: t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode: 'lines', line: { simplify: false, color: 'grey', width: 1.000000  }, fill: 'tozeroy' });
+  if (true) {
+    const t = [];
+    let stpx2 = rightendpt(), stpx1 = leftendpt();
+    let stpx = (stpx2 - stpx1) / Math.min(mlResolution, 500);
+    if (stpx > 0.0001) {for (let i = leftendpt(); i <= rightendpt(); i += stpx) t.push(i)}
+    mlTraces.push({x:t.map(t => t), y:t.map(t => 1/Math.sqrt(2*Math.PI)*Math.exp(-0.5*t**2)), mode:'lines', line:{simplify:false, color:'grey', width:1.000000 }, fill: 'tozeroy'});
 	}
-	document.getElementById("displaytext").innerHTML = displaytext();
-	document.getElementById("title").innerHTML = displaytitle();
+  document.getElementById("title").innerHTML = displaytitle();
+  document.getElementById("displaytext").innerHTML = displaytext();
 }
 
 mlUpdateTraces();
 const mlInitData = mlTraces;
 
-var mlNewCs = [], mlOldCs = [99999999, 99999999, 99999999, 99999999];
+var mlNewCs = [], mlOldCs = [9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
-	a = Number(mlCtrla.value);
-	b = Number(mlCtrlb.value);
-	k = Number(mlCtrlk.value);
-	c = mlCtrlc.checked;
-	// has any controls changed?
-	mlNewCs = [a, b, k, c];
-	var unchangedq = true;
-	for (let i = 0; i < 4; i++) {
-		if (Math.abs(mlOldCs[i] - mlNewCs[i]) > 0.00001) {
-			unchangedq = false; break;
-		}
-	}
-	if (unchangedq) { return; }
-	mlOldCs = [a, b, k, c]; // update values of controls
-	mlUpdateTraces();
-	Plotly.animate('mathlyDiv', {
-		data: mlTraces,
-		traces: mlTraces.keys() // update all traces
-	}, {
-		transition: { duration: 0 },
-		frame: { duration: 0 }
-	});
+  a = Number(mlCtrla.value);
+  b = Number(mlCtrlb.value);
+  k = Number(mlCtrlk.value);
+  c = mlCtrlc.checked;
+
+  // has any control changed?
+  mlNewCs = [a, b, k, c];
+  var cq = false; // any change?
+  for (let i = 0; i < 4; i++) {
+    if (typeof mlNewCs[i] === "string")
+      cq = mlOldCs[i] != mlNewCs[i];
+    else
+      cq = Math.abs(mlOldCs[i] - mlNewCs[i]) > 0.00001;
+    if (cq) break
+  }
+  if (!cq) return;
+  mlOldCs = [...mlNewCs];
+
+  mlUpdateTraces();
+  Plotly.animate(mlDiv, {
+    data:mlTraces,
+    traces:mlTraces.keys() // update all traces
+  }, {
+    transition:{duration:0},
+    frame:{duration:0}
+  });
 }
 
 document.getElementById("mlCtrlavalue").innerHTML = mlCtrla.value;
-mlCtrla.addEventListener("input", function() { if (k == 1) { mlCtrla.value = -6}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrla.value); mlCtrla.value = -a; mlCtrlb.value = a;}; document.getElementById("mlCtrlavalue").innerHTML = mlCtrla.value; });
+mlCtrla.addEventListener("input", function() {if (k <= 2) { mlCtrla.value = -6}; if (mlCtrlc.checked && k > 3) { let a = Math.abs(mlCtrla.value); mlCtrla.value = -a; mlCtrlb.value = a;}; document.getElementById("mlCtrlavalue").innerHTML = mlCtrla.value});
 document.getElementById("mlCtrlbvalue").innerHTML = mlCtrlb.value;
-mlCtrlb.addEventListener("input", function() { if (k == 2) { mlCtrlb.value = 6}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrlb.value); mlCtrla.value = -a; mlCtrlb.value = a;}; document.getElementById("mlCtrlbvalue").innerHTML = mlCtrlb.value; });
-document.getElementById("mlCtrlk").addEventListener("change", function() { if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }; k = this.value; });
-document.getElementById("mlCtrlc").addEventListener("change", function() { if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }; c = this.checked; });
+mlCtrlb.addEventListener("input", function() {if (k == 3) { mlCtrlb.value = 6}; if (mlCtrlc.checked && k > 3) { let a = Math.abs(mlCtrlb.value); mlCtrla.value = -a; mlCtrlb.value = a;}; document.getElementById("mlCtrlbvalue").innerHTML = mlCtrlb.value});
+document.getElementById("mlCtrlk").addEventListener("change", function() {if (mlCtrlc.checked && mlCtrlk.value > 3) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 4) { mlCtrlc.checked = false; }; k = this.value});
+document.getElementById("mlCtrlc").addEventListener("change", function() {if (mlCtrlc.checked && mlCtrlk.value > 3) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 4) { mlCtrlc.checked = false; }; c = this.checked});
 
-Plotly.newPlot('mathlyDiv', mlInitData, mlLayout);
+Plotly.newPlot(mlDiv, mlInitData, mlLayout);
 mlAnimatePlot();
 mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
