@@ -7,37 +7,43 @@
 <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 <style>
 label {
-  display:inline-block;
-  width:10px;
-  left:50px;
-  text-align:left;
-  vertical-align:middle;
-  position:absolute;
-  white-space:nowrap;
+  display: inline-block;
+  width: 10px;
+  left: 50px;
+  text-align: left;
+  vertical-align: middle;
+  position: absolute;
+  white-space: nowrap;
 }
 input {
-  display:inline-block;
-  width:200px;
-  left:65px;
-  vertical-align:middle;
-  position:absolute;
+  display: inline-block;
+  width: 200px;
+  left: 65px;
+  vertical-align: middle;
+  position: absolute;
 }
 input:focus {outline:none;}
+.no-style, .no-style * {all:revert;}
 </style>
 </head>
 <body>
-<div id=mlDiv style="width:450px;height:450px;display:inline-block;top:170px;position:absolute;"></div>
-<span id='title' style="width:450px;left:0px;display:block;text-align:center;">&nbsp;</span>
+<div id=mlDiv style="width:450px;height:450px;display:inline-block;top:140px;position:absolute;"></div>
+<span id='title' style="width:580px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <label for=mlCtrla style="top:60px;">f(x):</label>
-<input type=text id=mlCtrla style="left:112px;top:60px;width:462px;" title="Hit Enter to confirm new input."></input>
+<input type=text id=mlCtrla style="left:144px;top:60px;width:462px;" title="Hit Enter to confirm new input."></input>
 <label for=mlCtrlb style="top:90px;">Ranges:</label>
-<input type=text id=mlCtrlb style="left:112px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<input type=text id=mlCtrlb style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
 <label for=mlCtrlc style="top:120px;">Size:</label>
-<input type=text id=mlCtrlc style="left:112px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrli style="top:150px;">Color:</label>
-<select id=mlCtrli size=1 style="position:absolute;left:112px;top:150px;">
-	<option value=1 selected></option>
+<input type=text id=mlCtrlc style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
+<button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:150px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:150px;position:absolute">Next</button>
+<label for="mlCtrll" style='top:150px;'>Line width:</label>
+<input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:150px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:150px;position:absolute">&nbsp;</span>
+<div style="position:absolute;left:144px;top:180px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlg" checked>Axes</label>
+&nbsp; &nbsp; &nbsp;<select id=mlCtrli size=1 style="width:80px;flex-shrink:0;">
+	<option value=1 selected>Color</option>
 	<option value=2>Aquamarine</option>
 	<option value=3>Black</option>
 	<option value=4>Blue</option>
@@ -58,16 +64,57 @@ input:focus {outline:none;}
 	<option value=19>Silver</option>
 	<option value=20>Yellow</option>
 </select>
-<label style="top:180px;"><input type="checkbox" id="mlCtrld" style="left:58px;width:auto;flex-shrink:0;" checked>Square:</label>
-<label style="top:210px;"><input type="checkbox" id="mlCtrlg" style="left:58px;width:auto;flex-shrink:0;" checked>Axes:</label>
-<span id="displaytext" style="left:74px;top:240px;position:absolute">&nbsp;</span>
+&nbsp; &nbsp; &nbsp;<select id=mlCtrlj size=1 style="width:80px;flex-shrink:0;">
+	<option value=1 selected>Line</option>
+	<option value=2>solid</option>
+	<option value=3>dot</option>
+	<option value=4>dash</option>
+	<option value=5>longdash</option>
+	<option value=6>dashdot</option>
+	<option value=7>longdashdot</option>
+</select>
+&nbsp; &nbsp; &nbsp;<select id=mlCtrlk size=1 style="width:80px;flex-shrink:0;">
+	<option value=1 selected>Symbol</option>
+	<option value=2>circle</option>
+	<option value=3>square</option>
+	<option value=4>diamond</option>
+	<option value=5>cross</option>
+	<option value=6>x</option>
+	<option value=7>star</option>
+	<option value=8>triangle-up</option>
+	<option value=9>triangle-down</option>
+	<option value=10>triangle-left</option>
+	<option value=11>triangle-right</option>
+	<option value=12>pentagon</option>
+	<option value=13>hexagon</option>
+	<option value=14>octagon</option>
+	<option value=15>arrow-up</option>
+	<option value=16>arrow-down</option>
+	<option value=17>arrow-left</option>
+	<option value=18>arrow-right</option>
+	<option value=19>arrow-bar-up</option>
+	<option value=20>arrow-wide</option>
+	<option value=21>hash</option>
+	<option value=22>circle-open</option>
+	<option value=23>square-dot</option>
+	<option value=24>diamond-open-dot</option>
+</select>
+</div>
+<span id="displaytext" style="left:74px;top:180px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // all 3 can be overwritten
 function displaytitle(){return "<h3>Graph of y = f(x)</h3>"}
 function displaytext(){return ""}
 
-var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlWidth = 450, mlHeight = 450;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 450, mlHeight = 450;
 
+//
+// Subroutines developed for 'animate' and 'manipulate' of MathLua
+// by David Wang, dwang@liberty.edu, on 12/25/2026 Friday
+//
+
+// convert an ordinary math expression string s to its JavaScript version with
+// **, sin, exp, pi, etc. translated to ^, Math.sin, and Math.PI, respectively
 function to_jscript_expr(s) {
   var p = [
     ["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
@@ -90,7 +137,8 @@ function to_jscript_expr(s) {
   return s
 }
 
-// set new ranges of t, x, and/or y
+// set new ranges of t, x, and/or y. LuaMath: s is the text entered by users in a textbox
+// input format: ... xrange = { -10, 10 } ... yrange = { -1, 1 } ... t = { 0, 2*pi } ...
 function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
   var v = s.match(/(x|xrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/), q = 0;
   if (v) {
@@ -123,7 +171,9 @@ function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : 
   Plotly.relayout(mlDiv, mlLayout)
 }
 
-function update_size(s) { // set new canvas size. s: text in a textbox
+// set new canvas size. MathLua: s is the text entered by users in a textbox
+// input format: ... width = 320 ... height = 400 ...
+function update_size(s) {
   var v = s.match(/\b(w|width)\s*=\s*([+-]{0,1}[\d]+)/), q = 0;
   if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlWidth) mlWidth = v; q = 1}
   v = s.match(/\b(h|height)\s*=\s*([+-]{0,1}[\d]+)/);
@@ -132,6 +182,7 @@ function update_size(s) { // set new canvas size. s: text in a textbox
   Plotly.relayout(mlDiv, {width:mlWidth, height:mlHeight})
 }
 
+// set square aspect ratio. MathLua: b is a boolean value of a checkbox
 function set_square_aspect_ratio(b) {
   var v = {'xaxis.range':[mlxMin, mlxMax]};
   if (b)
@@ -141,15 +192,45 @@ function set_square_aspect_ratio(b) {
   Plotly.relayout(mlDiv, v)
 }
 
+// show, if b = true, or hide axes. MathLua: b is a boolean value of a checkbox
 function show_axes(b) {
   Plotly.relayout(mlDiv, {'xaxis.visible':b, 'yaxis.visible':b})
 }
 
-function change_color(i) {
+// change the color of the nth (default: first) trace/curve to a slected one, usually on a listbox
+function change_color(i, n = 0) {
   const color = [
     ' ', 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', 'DarkBlue', 'Gray', 'Green', 'LightBlue',
     'Lime', 'Magenta', 'Maroon', 'Olive', 'Orange', 'Pink', 'Purple', 'Red', 'Silver', 'Yellow'];
-  if (i > 1) Plotly.restyle(mlDiv, {'line.color':color[i - 1]}, [0])
+  if (i > 1) Plotly.restyle(mlDiv, {'line.color':color[i - 1]}, [n])
+}
+
+function change_dash(i, n = 0) {
+  let dash = ['Line', 'solid', 'dot', 'dash', 'longdash', 'dashdot', 'longdashdot'];
+  if (i > 1) Plotly.restyle(mlDiv, {'line.dash':dash[i - 1]}, [n])
+}
+
+function change_symbol(i, n = 0) {
+  let symbols = [
+    'Symbol', 'circle', 'square', 'diamond', 'cross', 'x', 'star', 'triangle-up', 'triangle-down', 'triangle-left',
+    'triangle-right', 'pentagon', 'hexagon', 'octagon', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right',
+    'arrow-bar-up', 'arrow-wide', 'hash', 'circle-open', 'square-dot', 'diamond-open-dot'];
+  if (i == 1) mlMode = 'lines'; else mlMode = 'lines+markers';
+  if (i > 1) Plotly.restyle(mlDiv, {'marker.symbol':symbols[i - 1], 'mode': mlMode}, [n])
+}
+
+function change_width(w, n = 0) {
+  Plotly.restyle(mlDiv, {'line.width':w}, [n])
+}
+function mllNext(x) {
+  x = l + x*mllStep;
+  if (x < mllMin)
+    x = mllMax;
+  else if (x > mllMax)
+    x = mllMin;
+  x = Math.round(x * 1000) / 1000;
+  mlCtrll.value = x;
+  document.getElementById("mlCtrllvalue").innerHTML = x
 }
 
 var mlFy = "x**2";
@@ -161,28 +242,37 @@ var mlLayout = {
 };
 
 var mlTraces = [];
-var mlxMin = -6, mlxMax = 6, mlxStep = 0.024;
+var mlxMin = -6, mlxMax = 6, mlxStep = 0.12;
 var mlyMin = -2, mlyMax = 36;
-var mlResolution = 500;
+var mlResolution = 100;
 
 var mlCtrla = document.getElementById('mlCtrla');
 var mlCtrlb = document.getElementById('mlCtrlb');
 var mlCtrlc = document.getElementById('mlCtrlc');
-var mlCtrli = document.getElementById('mlCtrli');
 var mlCtrld = document.getElementById('mlCtrld');
 var mlCtrlg = document.getElementById('mlCtrlg');
+var mlCtrli = document.getElementById('mlCtrli');
+var mlCtrlj = document.getElementById('mlCtrlj');
+var mlCtrlk = document.getElementById('mlCtrlk');
+var mlCtrll = document.getElementById('mlCtrll');
 mlCtrla.value = 'x^2';
 var a = 'x^2';
 mlCtrlb.value = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500';
 var b = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500';
 mlCtrlc.value = 'width=450, height=450';
 var c = 'width=450, height=450';
-mlCtrli.value = 1;
-var i = 1;
 mlCtrld.checked = false;
 var d = false;
 mlCtrlg.checked = true;
 var g = true;
+mlCtrli.value = 1;
+var i = 1;
+mlCtrlj.value = 1;
+var j = 1;
+mlCtrlk.value = 1;
+var k = 1;
+mlCtrll.value = 1;
+var l = 1;
 
 var mltMin = -6, mltMax = 6;
 var mltStep = (mltMax - mltMin) / mlResolution;
@@ -190,11 +280,12 @@ var mltStep = (mltMax - mltMin) / mlResolution;
 p = 1;
 for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i);
 t = x;
+const mllMin = 0.1, mllMax = 10, mllStep = 0.1;
 
 function mlUpdateTraces() {
   initialize();
   mlTraces = [];
-  mlTraces.push({x:x, y:x.map(x => eval(mlFy)), mode:'lines', line:{simplify:false}, fill: 'none'});
+  mlTraces.push({x:x, y:x.map(x => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
   document.getElementById("title").innerHTML = displaytitle();
   document.getElementById("displaytext").innerHTML = displaytext();
 }
@@ -202,17 +293,20 @@ function mlUpdateTraces() {
 mlUpdateTraces();
 const mlInitData = mlTraces;
 
-var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
-  i = Number(mlCtrli.value);
   d = mlCtrld.checked;
   g = mlCtrlg.checked;
+  i = Number(mlCtrli.value);
+  j = Number(mlCtrlj.value);
+  k = Number(mlCtrlk.value);
+  l = Number(mlCtrll.value);
 
   // has any control changed?
-  mlNewCs = [a, b, c, i, d, g];
+  mlNewCs = [a, b, c, d, g, i, j, k, l];
   var cq = false; // any change?
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 9; i++) {
     if (typeof mlNewCs[i] === "string")
       cq = mlOldCs[i] != mlNewCs[i];
     else
@@ -235,9 +329,13 @@ function mlAnimatePlot() {
 document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mlCtrla.value; mlFy = to_jscript_expr(a);; }});
 document.getElementById("mlCtrlb").addEventListener("keydown", function(e) {if (e.key === "Enter") {b = mlCtrlb.value; update_ranges(b, false);; }});
 document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter") {c = mlCtrlc.value; update_size(c);; }});
-document.getElementById("mlCtrli").addEventListener("change", function() {change_color(mlCtrli.value);; i = this.value});
 document.getElementById("mlCtrld").addEventListener("change", function() {set_square_aspect_ratio(mlCtrld.checked);; d = this.checked});
 document.getElementById("mlCtrlg").addEventListener("change", function() {show_axes(mlCtrlg.checked);; g = this.checked});
+document.getElementById("mlCtrli").addEventListener("change", function() {change_color(mlCtrli.value);; i = this.value});
+document.getElementById("mlCtrlj").addEventListener("change", function() {change_dash(mlCtrlj.value);; j = this.value});
+document.getElementById("mlCtrlk").addEventListener("change", function() {change_symbol(mlCtrlk.value);; k = this.value});
+document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
+mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value);; document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
 
 Plotly.newPlot(mlDiv, mlInitData, mlLayout);
 mlAnimatePlot();
