@@ -2741,92 +2741,6 @@ function _to_jscript_expr(s)
 	return s
 end
 
-local _jscript_tools = [[
-function to_jscript_expr(s) {
-  var p = [
-    ["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
-    "abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
-    "pow", "random", "round", "sqrt", "trunc",
-    ["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
-    ["ArcS", "Math.asin"], ["ArcC", "Math.acos"], ["ArcT", "Math.atan"]
-  ];
-  for (let i = 0; i < p.length; i++) {
-    var r, n;
-    if (typeof p[i] === 'string') {
-      r = new RegExp(p[i], 'g');
-      n = "Math." + p[i]
-    } else {
-      r = new RegExp(p[i][0], 'g');
-      n = p[i][1]
-    }
-    s = s.replaceAll(r, n)
-  }
-  return s
-}
-
-// set new ranges of t, x, and/or y
-function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
-  var v = s.match(/(x|xrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/), q = 0;
-  if (v) {
-    v[2] = Number(v[2]); v[3] = Number(v[3]);
-    if (mlxMin != v[2]) {mlxMin = v[2]; q = 1}
-    if (mlxMax != v[3]) {mlxMax = v[3]; q = 1}
-    if (q == 1) mlLayout.xaxis = {range: [mlxMin, mlxMax]}
-  }
-  v = s.match(/(y|yrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
-  if (v) {
-    v[2] = Number(v[2]); v[3] = Number(v[3]);
-    if (mlyMin != v[2]) {mlyMin = v[2]; q = 1}
-    if (mlyMax != v[3]) {mlyMax = v[3]; q = 1}
-    if (q == 1) mlLayout.yaxis = {range: [mlyMin, mlyMax]}
-  }
-  if (tq) {
-    v = s.match(/(t|trange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
-    if (v) {
-      let a = to_jscript_expr(v[2]), b = to_jscript_expr(v[3]);
-      mltMin = eval(a); mltMax = eval(b)
-    }
-  }
-  v = s.match(/resolution\s*=\s*([+-]{0,1}[\d]+)/);
-  if (v) {
-    v = Math.max(500, Math.abs(Number(v[1])));
-    if (v != mlResolution) {mlResolution = v; q = 1}
-  }
-  mlxStep = (mlxMax - mlxMin) / mlResolution; mltStep = (mltMax - mltMin) / mlResolution;
-  if (q == 0) return;
-  Plotly.relayout(mlDiv, mlLayout)
-}
-
-function update_size(s) { // set new canvas size. s: text in a textbox
-  var v = s.match(/\b(w|width)\s*=\s*([+-]{0,1}[\d]+)/), q = 0;
-  if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlWidth) mlWidth = v; q = 1}
-  v = s.match(/\b(h|height)\s*=\s*([+-]{0,1}[\d]+)/);
-  if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlHeight) mlHeight = v; q = 1}
-  if (q == 0) return;
-  Plotly.relayout(mlDiv, {width:mlWidth, height:mlHeight})
-}
-
-function set_square_aspect_ratio(b) {
-  var v = {'xaxis.range':[mlxMin, mlxMax]};
-  if (b)
-    v = {...v, 'yaxis.scaleanchor':'x', 'yaxis.scaleratio':1};
-  else
-    v = {...v, 'yaxis.range':[mlyMin, mlyMax], 'yaxis.scaleanchor':null, 'yaxis.scaleanchor':null};
-  Plotly.relayout(mlDiv, v)
-}
-
-function show_axes(b) {
-  Plotly.relayout(mlDiv, {'xaxis.visible':b, 'yaxis.visible':b})
-}
-
-function change_color(i) {
-  const color = [
-    ' ', 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', 'DarkBlue', 'Gray', 'Green', 'LightBlue',
-    'Lime', 'Magenta', 'Maroon', 'Olive', 'Orange', 'Pink', 'Purple', 'Red', 'Silver', 'Yellow'];
-  if (i > 1) Plotly.restyle(mlDiv, {'line.color':color[i - 1]}, [0])
-}
-]]
-
 local function _anmt_adjust_traces(traces)
 	if type(traces) ~= 'table' or type(traces[1]) ~= 'table' then
 		error(_anmt_act .. '(...): enhancements must be a list of lists.')
@@ -2874,17 +2788,27 @@ end
 
 local mlFx, mlFy = nil, nil
 
+local function _cs_groups(cs, opts) -- check&listbox controls & others
+	local a, b, B = {}, {}, {}, {}
+	for i = 1, #cs do
+		local c = cs[i]
+		if opts[c] and (opts[c].checkbox or opts[c].listbox) then a[#a + 1] = c else b[#b + 1] = c; B[#B + 1] = i end
+	end
+	return b, a, B
+end
+
 local function _anmt_parse_args(fstr, opts)
 	_anmt_cs_labels = {} -- ~[i], label of ith control
 	local cs, rs = {}, {} -- ~[i], ith control, range of ith control
 	if opts == nil then opts = {} end
-	if _anmt_animateq == true then
+	if _anmt_animateq then
 		cs[1] = 'p'; _anmt_cs_labels[1] = 'Play'; rs[1] = {0, 1, 1/100} -- 'p' (play), reserved for animation
-		if opts ~= nil and type(opts.p) == 'table' and opts.p.default ~= nil then rs[1].default = opts.p.default end
+		if opts and type(opts.p) == 'table' and opts.p.default then rs[1].default = opts.p.default end
 	end
-	if opts.controls ~= nil then
+	if opts.controls then
 		if type(opts.controls) == 'string' then
 			for i = 1, #opts.controls do
+				local c = string.sub(opts.controls, i, i)
 				_anmt_new_control(string.sub(opts.controls, i, i), cs, rs, opts)
 			end
 		else
@@ -2919,9 +2843,7 @@ local function _anmt_parse_args(fstr, opts)
 		error(_anmt_act .. "(fstr, ...): fstr must be a string or a pair of strings.")
 	end
 	if type(opts.controls) == 'string' then
-		local I = 1
-		if _anmt_animateq then I = 2 end -- skip 1st one: p
-		for i = I, #cs do
+		for i = qq(_anmt_animateq, 2, 1), #cs do
 			rs[#rs + 1] = opts[cs[i]]
 		end
 	else
@@ -3021,7 +2943,7 @@ local function _amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enh
 		else -- parametric eqs
 			s = s .. "x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)),"
 		end
-		s = s .. " mode:'lines', line:{simplify:false"
+		s = s .. " mode:mlMode, line:{simplify:false"
 		if opts.color ~= nil then s = s .. ", color:'" .. opts.color .. "'" end
 		if opts.width ~= nil then s = s .. ", width:" .. opts.width end
 		if opts.style ~= nil then s = s .. ", " .. opts.style end
@@ -3042,6 +2964,14 @@ end
 
 function _is_slider(c, opts) return not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
 
+function readfile(fn, msg)
+	local f = io.open(fn, "r")
+	if not f then print('Failed to find ' .. fn .. ". " .. (msg or '')); return '' end
+	local s = f:read("*all")
+	f:close()
+	return s
+end
+
 local function _write_manipulate_html(fname, cs, rs, xr, yr, tr, title, xexpr, yexpr, jxexpr, jyexpr, enhancements, jscode, opts)
 	local file, fmt = io.open(fname, "w"), string.format
 	if file == nil then
@@ -3058,22 +2988,23 @@ local function _write_manipulate_html(fname, cs, rs, xr, yr, tr, title, xexpr, y
 <!-- <script src="https://cdn.plot.ly/plotly-latest.min.js"></script> -->
 <style>
 label {
-  display:inline-block;
-  width:10px;
-  left:50px;
-  text-align:left;
-  vertical-align:middle;
-  position:absolute;
-  white-space:nowrap;
+  display: inline-block;
+  width: 10px;
+  left: 50px;
+  text-align: left;
+  vertical-align: middle;
+  position: absolute;
+  white-space: nowrap;
 }
 input {
-  display:inline-block;
-  width:200px;
-  left:65px;
-  vertical-align:middle;
-  position:absolute;
+  display: inline-block;
+  width: 200px;
+  left: 65px;
+  vertical-align: middle;
+  position: absolute;
 }
 input:focus {outline:none;}
+.no-style, .no-style * {all:revert;}
 </style>
 </head>
 <body>
@@ -3081,7 +3012,7 @@ input:focus {outline:none;}
 <span id='title' style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 ]]
-	local w, h, optsq, layout, resolution, tboxq = 800, 600, type(opts) == 'table', nil, 500, false
+	local w, h, optsq, layout, resolution, js = 800, 600, type(opts) == 'table', nil, 500, 0
 	if optsq then
 		if opts.resolution ~= nil and type(opts.resolution) == 'number' then
 			resolution = max({500, abs(opts.resolution)})
@@ -3092,34 +3023,25 @@ input:focus {outline:none;}
 			if type(layout.height) == 'number' and layout.height > 0 then h = layout.height end
 		end
 	end
-	file:write(fmt(s, plotly_engine, w, h, 50 + 30 * qq(#cs > 1, #cs - 2, 0), w))
-	local top, shift = 60, 0
+	local first, last, First = _cs_groups(cs, opts)
+	local top, shift, c = 60, 0, #first + ceil(#last / 5)
+	file:write(fmt(s, plotly_engine, w, h, 50 + 30 * qq(c > 1, c - 2, 0), math.max(w, 580)))
 	if #cs > 0 then shift = max(map(function(s) return #(s:gsub('<.->', '')) end, _anmt_cs_labels)) end
 	shift = 8 * shift
-	for i = 1, #cs do
-		local c = cs[i]
-		s = ''
-		if opts[c] and opts[c].checkbox then
-			file:write('<label style="top:' .. top .. 'px;"><input type="checkbox" id="mlCtrl' .. c .. '" style="left:' .. tostring(10 + shift) .. 'px;width:auto;flex-shrink:0;"' .. ' checked>' .. (opts[c].label or '') .. ':</label>\n')
-		elseif opts[c] and opts[c].textbox then
-			tboxq = true
+
+	for i = 1, #first do
+		c, s = first[i], ''
+		if opts[c] and opts[c].textbox then
+			js = 1
 			file:write(
 				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<input type=text id=mlCtrl' .. c .. ' style="left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
-		elseif opts[c] and opts[c].listbox then
-			file:write(
-				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<select id=mlCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="position:absolute;left:' .. tostring(64 + shift) .. 'px;top:' .. top .. 'px;"' .. '>\n')
-			local default = opts[c].default or 1
-			for j = 1, #(opts[c].listbox) do
-				file:write('	<option value=' .. tostring(j) .. ((default == j and ' selected') or '') .. '>' .. opts[c].listbox[j] .. '</option>\n')
-			end
-			file:write('</select>\n')
+				'<input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
 		else
 			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
 <input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mlCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
 ]]
-			s = fmt(s, c, top, _anmt_cs_labels[i], c, tostring(rs[i][1]), tostring(rs[i][2]), tostring(rs[i][1]), 64 + shift, top, tostring(rs[i][3]), c, 285 + shift, top)
+			local I = First[i]
+			s = fmt(s, c, top, _anmt_cs_labels[I], c, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), c, 285 + shift, top)
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
@@ -3136,6 +3058,26 @@ input:focus {outline:none;}
 		top = top + 30
 		file:write(s)
 	end
+
+	for i = 1, #last do
+		c, js = last[i], 1
+		if i % 5 == 1 then
+			if i > 5 then top = top + 1; file:write('</div>\n') end
+			file:write('<div style="position:absolute;left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;">')
+		end
+		if opts[c] and opts[c].checkbox then
+			file:write('<label class="no-style"><input type="checkbox" id="mlCtrl' .. c .. '" checked>' .. (opts[c].label or '') .. '</label>\n')
+		elseif opts[c] and opts[c].listbox then
+			file:write('<select id=mlCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="width:80px;flex-shrink:0;">\n')
+			local default = opts[c].default or 1
+			for k = 1, #(opts[c].listbox) do
+				file:write('	<option value=' .. k .. ((default == k and ' selected') or '') .. '>' .. opts[c].listbox[k] .. '</option>\n')
+			end
+			file:write('</select>\n')
+		end
+		if i < #last then file:write('&nbsp; &nbsp; &nbsp;') else file:write('</div>\n') end
+	end
+
 	s = '<span id="displaytext" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
 	file:write(fmt(s, 74, top))
 	file:write(fmt([[
@@ -3145,8 +3087,11 @@ function displaytitle(){return "%s"}
 function displaytext(){return ""}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [],]], title or ''))
-	file:write(' mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
-	if tboxq then file:write(_jscript_tools) end
+	file:write(' mlMode = "lines", mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
+	if js == 1 then
+		local s = readfile(doc_folder .. "/img/mathlua.js", "Animation doesn't allow extra interaction.")
+		file:write(s)
+	end
 	for i = qq(_anmt_animateq, 2, 1), #cs do
 		local c = cs[i]
 		if opts[c] and _is_slider(c, opts) then
@@ -3221,10 +3166,10 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	for i = 1, #cs do -- values of controls
 		local c, v = cs[i], rs[i].default;
 		if (opts[c] and opts[c].checkbox) then
-		  v = v or false
+			v = v or false
 			file:write(fmt("mlCtrl%s.checked = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
 		elseif (opts[c] and opts[c].textbox) then
-		  v = v or ''
+			v = v or ''
 			file:write(fmt("mlCtrl%s.value = '%s';\nvar %s = '%s';\n", c, tostring(v), c, v))
 		else
 			v = v or (opts[c] and opts[c].listbox and 1) or rs[i][1]
@@ -3517,9 +3462,10 @@ function table1(str, opts) -- Mathematica
 	end
 	if opts == nil then opts = {} end
 	-- scan for controls in str and set their ranges from opts
-	if type(opts.controls) == 'string' then -- order of controls is in this string explicitly
+	if type(opts.controls) == 'string' then
 		for i = 1, #opts.controls do
-			_anmt_new_control(opts.controls:sub(i, i), cs, rs, opts)
+			local c = opts.controls:sub(i, i)
+			_anmt_new_control(c, cs, rs, opts)
 		end
 	elseif type(str) == 'string' and str:sub(1, 1) ~= '!' then -- order of controls is in str implicitly
 		_anmt_scan_controls(str, cs, rs, opts)
@@ -3546,8 +3492,8 @@ function table1(str, opts) -- Mathematica
 			elseif ty == 'string' then
 				if str:sub(1, 1) == '!' then -- '!a+b' will be "a+b" without evaluation
 					if type(opts.controls) == 'string' then
-						local cstr, vstr = cs_values_str()
-						c = c .. "_tables_replace('" .. str:sub(2) .. "', " .. cstr .. ", " .. vstr .. ")"
+						local C, V = cs_values_str()
+						c = c .. "_tables_replace('" .. str:sub(2) .. "', " .. C .. ", " .. V .. ")"
 					else
 						c = c .. "'" .. str:sub(2) .. "'"
 					end
@@ -5331,7 +5277,7 @@ function figure.toplotstring(self)
 		l.leight = round(1/r * l.width)
 	end
 	if l.grid ~= nil then
-	  local g = l.grid
+		local g = l.grid
 		if type(g.rows) == 'string' then
 			g.rows = tonumber(g.rows)
 		end
