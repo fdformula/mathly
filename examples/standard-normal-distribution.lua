@@ -1,37 +1,37 @@
 maxx = 6
 
 slider_event_handler_jcode = {
-  a = 'if (k == 1) { mlCtrla.value = -' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrla.value); mlCtrla.value = -a; mlCtrlb.value = a;}', -- events on control a
-  b = 'if (k == 2) { mlCtrlb.value = ' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 2) { let a = Math.abs(mlCtrlb.value); mlCtrla.value = -a; mlCtrlb.value = a;}',  -- events on control b
-  c = 'if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }',
-  k = 'if (mlCtrlc.checked && mlCtrlk.value > 2) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 3) { mlCtrlc.checked = false; }'
+  a = 'if (k <= 2) { mlCtrla.value = -' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 3) { let a = Math.abs(mlCtrla.value); mlCtrla.value = -a; mlCtrlb.value = a;}', -- events on control a
+  b = 'if (k == 3) { mlCtrlb.value = ' .. tostring(maxx) .. '}; if (mlCtrlc.checked && k > 3) { let a = Math.abs(mlCtrlb.value); mlCtrla.value = -a; mlCtrlb.value = a;}',
+  c = 'if (mlCtrlc.checked && mlCtrlk.value > 3) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 4) { mlCtrlc.checked = false; }',
+  k = 'if (mlCtrlc.checked && mlCtrlk.value > 3) { let a = Math.min(Math.abs(mlCtrla.value), Math.abs(mlCtrlb.value)); mlCtrla.value = -a; mlCtrlb.value = a;}; if (mlCtrlk.value < 4) { mlCtrlc.checked = false; }'
 }
 
 jcode = [[
   const maxx = ]] .. tostring(maxx) .. [[;
   function leftendpt() {
-    if (k == 4) {
+    if (k == 5) {
       return 0;
     } else {
       return a;
     }
   }
   function rightendpt() {
-    if (k == 4) {
+    if (k == 5) {
       return 0;
     } else {
       return b;
     }
   }
   function LeftEndpt() {
-    if (k == 4) {
+    if (k == 5) {
       return a;
     } else {
       return -maxx;
     }
   }
   function RightEndpt() {
-    if (k == 4) {
+    if (k == 5) {
       return b;
     } else {
       return maxx;
@@ -64,9 +64,9 @@ jcode = [[
   }
 
   function displaytext() {
-    if (k == 1) {
+    if (k <= 2) {
       a = -maxx;
-    } else if (k == 2) {
+    } else if (k == 3) {
       b = maxx;
     }
     mlCtrla.value = a;
@@ -77,7 +77,7 @@ jcode = [[
     var s = ''
     if (a < b) {
       let p = integral(a, b);
-      if (k == 4) { p = 1 - p; }
+      if (k == 5) { p = 1 - p; }
       s = "Probability: " + (Math.round(p*10000)/10000).toFixed(4);
     }
     return s;
@@ -89,7 +89,7 @@ opts = {
   t = {-maxx, maxx},
   a = {-maxx, maxx, 0.01, default = -2, label = 'Left endpoint'},
   b = {-maxx, maxx, 0.01, default = 2, label = 'Right endpoint'},
-  k = {listbox = {"Left-tailed", "Right-tailed", "Between", "Two-tailed"}, default = 1, label = 'Region'}, -- 1: left-tailed; 2: right-tailed; 3: middle; 4: two-tailed
+  k = {listbox = {"Region", "Left-tailed", "Right-tailed", "Between", "Two-tailed"}, default = 1},
   c = {checkbox = true, label = 'Symmetrical', default = false}, -- default: true - checked; false - unchecked
   controls = 'abkc',
   xrange = {-maxx, maxx}, yrange = {-0.1, 0.5}, width = 1, color = 'darkblue',

@@ -23,15 +23,15 @@ jcode = [[
     let randq = false;
     plotgrids(hx, hy);
     var x, ystart, s = 0;
-    if (O == 1) {
+    if (O <= 2) {
       x = a + hx / 2; ystart = c + hy / 2;
-    } else if (O == 2) {
-      x = a; ystart = c;
     } else if (O == 3) {
-      x = a; ystart = c + hy;
+      x = a; ystart = c;
     } else if (O == 4) {
-      x = a + hx; ystart = c;
+      x = a; ystart = c + hy;
     } else if (O == 5) {
+      x = a + hx; ystart = c;
+    } else if (O == 6) {
       x = a + hx; ystart = c + hy;
     } else {
       randq = true;
@@ -81,7 +81,7 @@ fstr = '@(x) mlyMax + 5' -- any curve outside of the graph
 opts = {
   m = {1, 32, 1, default = 8, label = 'X Subintervals'},
   n = {1, 32, 1, default = 8, label = 'Y Subintervals'},
-  O = {listbox = {"Midpoints", "Left down endpoints", "Left up endpoints", "Right down endpoints", "Right up endpoints", "Random points"}, default = 1, label = 'Method'},
+  O = {listbox = {"Method", "Midpoints", "Left down endpoints", "Left up endpoints", "Right down endpoints", "Right up endpoints", "Random points"}, default = 1},
   xrange = {0, 2.1}, yrange = {-0.05, 2.1},
   controls = 'Omn', javascript = jcode,
   layout = {

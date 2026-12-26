@@ -40,11 +40,11 @@ function simpson38(a, b, m) {
 function f(x) { return Math.sin(x**2); }
 
 function interval() {
-  if (k == 1) {
+  if (k <= 2) {
     return [-1, 1, 0.620536603446762];
-  } else if (k == 2) {
-    return [-Math.PI, Math.PI, 1.54530342538013];
   } else if (k == 3) {
+    return [-Math.PI, Math.PI, 1.54530342538013];
+  } else if (k == 4) {
     return [0, 2, 0.804776489343756];
   } else {
     return [-1, 3, 1.08383082861715];
@@ -69,9 +69,9 @@ function displaytext() {
 
 f = '@(t) sin(t^2)'
 opts = {
-  m = {listbox = {"Simpson's 1/3 rule", "Simpson's 3/8 rule"}, default = 1, label = "Method"},
+  m = {listbox = {"Simpson's 1/3 rule", "Simpson's 3/8 rule"}, default = 1},
   n = {1, 100, 1, default = 5, label = '# of grouped subintervals'},
-  k = {listbox = {'[-1, 1]', '[-&pi;, &pi;]', '[0, 2]', '[-1, 3]'}, default = 1, label = 'Interval'},
+  k = {listbox = {'Interval', '[-1, 1]', '[-&pi;, &pi;]', '[0, 2]', '[-1, 3]'}, default = 1},
   controls = 'mkn',
   xrange = {-pi - 0.1, pi + 0.1}, yrange = {-1.1, 1.1},
   javascript = jcode,

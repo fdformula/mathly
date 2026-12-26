@@ -338,11 +338,11 @@ function gq_integral(a, b, n) { // n: # of nodes
 }
 
 function interval() {
-  if (k == 1) {
+  if (k <= 2) {
     return [-1, 1, 0.620536603446762];
-  } else if (k == 2) {
-    return [-Math.PI, Math.PI, 1.54530342538013];
   } else if (k == 3) {
+    return [-Math.PI, Math.PI, 1.54530342538013];
+  } else if (k == 4) {
     return [0, 2, 0.804776489343756];
   } else {
     return [-1, 3, 1.08383082861715];
@@ -360,7 +360,7 @@ function displaytext() {
 f = '@(t) sin(t^2)'
 opts = {
   n = {1, 30, 1, default = 3, label = "# of points"},
-  k = {listbox = {'[-1, 1]', '[-&pi;, &pi;]', '[0, 2]', '[-1, 3]'}, default = 1, label = 'Interval'},
+  k = {listbox = {'Interval', '[-1, 1]', '[-&pi;, &pi;]', '[0, 2]', '[-1, 3]'}, default = 1},
   controls = 'kn',
   xrange = {-pi - 0.1, pi + 0.1}, yrange = {-1.1, 1.1},
   javascript = jcode,

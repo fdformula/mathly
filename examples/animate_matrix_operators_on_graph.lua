@@ -51,7 +51,7 @@ fstr = '@(x) x - x * sin(x) + 2'
 opts = {
   a = {-3.14, 3.14, 0.01, default = 0, label = 'Rotation'},
   b = {-3, 3, 0.01, default = 0, label = 'Shear'},
-  q = {checkbox = true, default = false, label = 'Shear before Rotation'},
+  q = {checkbox = true, default = false, label = 'Shear before rotation'},
   c = {-3, 3, 0.01, default = 0, label = 'X Shift'},
   d = {-3, 3, 0.01, default = 0, label = 'Y Shift'},
   m = {-3, 3, 0.1, default = 1, label = 'Dilate in x'},
