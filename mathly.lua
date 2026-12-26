@@ -3068,7 +3068,7 @@ input:focus {outline:none;}
 		if opts[c] and opts[c].checkbox then
 			file:write('<label class="no-style"><input type="checkbox" id="mlCtrl' .. c .. '" checked>' .. (opts[c].label or '') .. '</label>\n')
 		elseif opts[c] and opts[c].listbox then
-			file:write('<select id=mlCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="width:80px;flex-shrink:0;">\n')
+			file:write('<select id=mlCtrl' .. c .. ' size=' .. (opts[c].size or 1) .. ' style="width:' .. (qq(#last < 3, 'auto', '80px')) .. ';flex-shrink:0;">\n')
 			local default = opts[c].default or 1
 			for k = 1, #(opts[c].listbox) do
 				file:write('	<option value=' .. k .. ((default == k and ' selected') or '') .. '>' .. opts[c].listbox[k] .. '</option>\n')
