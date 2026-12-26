@@ -51,9 +51,6 @@ function displaytext(){return ""}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 640, mlHeight = 640;
 
-function change_width(w, n = 0) {
-  Plotly.restyle(mlDiv, {'line.width':w}, [n])
-}
 function mlNNext(x) {
   x = N + x*mlNStep;
   if (x < mlNMin)
