@@ -255,6 +255,7 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <a href=#norm>norm</a>, <a href=#nck>npk</a>, <a href=#ones>ones</a>, <a href=img/polyn.html#polyfit>polyfit</a>, <a href=img/polyn.html#polynomial>polynomial</a>, <a href=img/polyn.html#polyval>polyval</a>,
 <a href=#powermod>powermod</a>, <a href=#printf>printf</a>, <a href=#prod>prod</a>, <a href=#qq>qq</a>,
 <a href=#qr>qr</a>, <a href=#rand>rand</a>, <a href=#randi>randi</a>, <a href=#randn>randn</a>, <a href=#range>range</a> (or <a href=#seq>seq</a>),
+<a href=#readfile>readfile</a>,
 <a href=#remake>remake</a>, <a href=#repmat>repmat</a>, <a href=#reshape>reshape</a>, <a href=#reverse>reverse</a>, <a href=#round>round</a>, <a href=#rr>rr</a>,
 <a href=#rref>rref</a>, <a href=#save>save</a>, <a href=#seq>seq</a> (or <a href=#range>range</a>), <a href=#size>size</a>, <a href=#sleep>sleep</a>,
 <a href=#sort>sort</a>, <a href=#sprintf>sprintf</a>, <a href=#std>std</a>, <a href=#strcat>strcat</a>, <a href=#submatrix>submatrix</a>,
@@ -389,6 +390,7 @@ disp(map('@(x, y) x^y', a, b)) -- {1^2, w = 3^0, {4^3, {(-5)^1}}}
 <tr><td><a href=#randi><code>randi(...)</code></a></td><td> </td><td>Return a matrix of which each element is a random integer in a specified range.</td></tr>
 <tr><td><a href=#randn><code>randn(...)</code></a></td><td> </td><td>Return a matrix of normally distributed numbers.</td></tr>
 <tr><td><a href=#range><code>range(x, y, step), seq(...)</code></a></td><td> </td><td>Return a sequence of numbers on <code>[x, y]</code>, starting at <code>x</code> with increment <code>step</code>.</td></tr>
+<tr><td><a href=#readfile><code>readfile(fname, msg)</code></a></td><td> </td><td>Read a text file and return all contents as a single string.</td></tr>
 <tr><td><a href=#remake><code>remake(A, opt)</code></a></td><td> </td><td>Generate a lower, upper, diagonal, symmetrical, or ...  matrix from matrix <code>A</code>.</td></tr>
 <tr><td><a href=#repmat><code>repmat(A, m, n)</code></a></td><td> </td><td>Return a <code>mxn</code> block matrix with each entry a copy of matrix <code>A</code>.</td></tr>
 <tr><td><a href=#reshape><code>reshape(A, m, n)</code></a></td><td> </td><td>Rearrange existing elements in a table or MathLua matrix <code>A</code> and return a new <code>mxn</code> MathLua matrix.</td></tr>
@@ -2341,6 +2343,13 @@ disp(x)
 
 disp(range(0, 5, 0.6))
 -- 0  0.60  1.20  1.80  2.40  3.00  3.60  4.20  4.80
+</pre>
+
+<h3>&bull; &nbsp; <a name=readfile href=#m><code>readfile(fname, msg)</code></a></h3>
+<p>Read a text file and return all contents as a single string with <code>msg</code> default to an empty string. If the file doesn't exist, print
+a message: Failed to find the file plus <code>msg</code>.</p>
+<pre>
+print(readfile("img/mathlua.js", "Animation doesn't allow extra interaction."))
 </pre>
 
 <h3>&bull; &nbsp; <a name=remake href=#m><code>remake(A, opt)</code></a></h3>
