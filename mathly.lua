@@ -3075,9 +3075,8 @@ input:focus {outline:none;}
 			end
 			file:write('</select>\n')
 		end
-		if i < #last then file:write('&nbsp; &nbsp; &nbsp;') else file:write('</div>\n') end
+		if i < #last then file:write('&nbsp; &nbsp; &nbsp;') else file:write('</div>\n'); top = top + 30 end
 	end
-	top = top + 30
 
 	s = '<span id="displaytext" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
 	file:write(fmt(s, 74, top))
