@@ -27,28 +27,33 @@ input:focus {outline:none;}
 </style>
 </head>
 <body>
-<div id=mlDiv style="width:680px;height:544px;display:inline-block;top:260px;position:absolute;"></div>
+<div id=mlDiv style="width:680px;height:544px;display:inline-block;top:290px;position:absolute;"></div>
 <span id=title style="width:680px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
-<label for=mlCtrla style="top:60px;">f(x):</label>
-<input type=text id=mlCtrla style="left:144px;top:60px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlA style="top:90px;">Function<sub>2</sub>:</label>
-<input type=text id=mlCtrlA style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlB style="top:120px;">Function<sub>3</sub>:</label>
-<input type=text id=mlCtrlB style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlC style="top:150px;">Function<sub>4</sub>:</label>
-<input type=text id=mlCtrlC style="left:144px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlD style="top:180px;">Function<sub>5</sub>:</label>
-<input type=text id=mlCtrlD style="left:144px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlb style="top:210px;">Ranges:</label>
-<input type=text id=mlCtrlb style="left:144px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlc style="top:240px;">Size:</label>
-<input type=text id=mlCtrlc style="left:144px;top:240px;width:462px;" title="Hit Enter to confirm new input."></input>
-<button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:270px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:270px;position:absolute">Next</button>
-<label for="mlCtrll" style='top:270px;'>Line width:</label>
-<input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:270px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:270px;position:absolute">&nbsp;</span>
-<div style="position:absolute;left:144px;top:300px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
+<button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:420px;top:60px;position:absolute">Pause</button>
+<button type="button" onclick=mlSpeedUp(-50) style="width:60px;left:491px;top:60px;position:absolute">Slower</button>
+<button type="button" onclick=mlSpeedUp(50) style="width:60px;left:554px;top:60px;position:absolute">Faster</button>
+<label for="mlCtrlp" style='top:60px;'>Play:</label>
+<input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:144px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:365px;top:60px;position:absolute">&nbsp;</span>
+<label for=mlCtrla style="top:90px;">f(x):</label>
+<input type=text id=mlCtrla style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlA style="top:120px;">Function<sub>2</sub>:</label>
+<input type=text id=mlCtrlA style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlB style="top:150px;">Function<sub>3</sub>:</label>
+<input type=text id=mlCtrlB style="left:144px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlC style="top:180px;">Function<sub>4</sub>:</label>
+<input type=text id=mlCtrlC style="left:144px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlD style="top:210px;">Function<sub>5</sub>:</label>
+<input type=text id=mlCtrlD style="left:144px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlb style="top:240px;">Ranges:</label>
+<input type=text id=mlCtrlb style="left:144px;top:240px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlc style="top:270px;">Size:</label>
+<input type=text id=mlCtrlc style="left:144px;top:270px;width:462px;" title="Hit Enter to confirm new input."></input>
+<button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:300px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:300px;position:absolute">Next</button>
+<label for="mlCtrll" style='top:300px;'>Line width:</label>
+<input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:300px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:300px;position:absolute">&nbsp;</span>
+<div style="position:absolute;left:144px;top:330px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
 &nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlg" checked>Axes</label>
 &nbsp; &nbsp; &nbsp;<select id=mlCtrli size=1 style="width:80px;flex-shrink:0;">
 	<option value=1 selected>Color</option>
@@ -108,7 +113,7 @@ input:focus {outline:none;}
 	<option value=24>diamond-open-dot</option>
 </select>
 </div>
-<span id=echo style="left:74px;top:330px;position:absolute">&nbsp;</span>
+<span id=echo style="left:74px;top:360px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Graph of y = f(x)</h3>"}
@@ -231,6 +236,21 @@ function change_symbol(i, n = 0) {
 function change_width(w, n = 0) {
   Plotly.restyle(mlDiv, {'line.width':w}, [n])
 }
+
+function extract_xt_yt(txt) { // scan txt for x(t) and y(t), parametric curves
+  var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+  if (val) {
+    const fx = to_jscript_expr(val[1]);
+    val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+    if (val) {
+      const fy = to_jscript_expr(val[1]);
+      return [fx, fy]
+    } else
+      alert("No y(t) is found.");
+  } else
+		alert("No x(t) is found.");
+  return ['', '']
+}
 function mllNext(x) {
   x = l + x*mllStep;
   if (x < mllMin)
@@ -243,7 +263,19 @@ function mllNext(x) {
 }
 
 var mlFy = "x**2";
-
+var mlAutoPlayq = true, mlIntervalId = null, mlInterval = 200;
+const mlPlayButtn = document.getElementById('mlPlayButtn');
+function mlPlayButtnTxt() {mlPlayButtn.textContent = mlAutoPlayq? 'Pause' : 'Resume'}
+function mlPlay() {mlAutoPlayq = !mlAutoPlayq; mlPlayButtnTxt()}
+function mlSpeedUp(step) {
+  mlAutoPlayq = true; mlPlayButtnTxt();
+  if (mlIntervalId != null) clearInterval(mlIntervalId);
+  mlInterval -= step;
+  if (mlInterval <= 0) mlInterval = 10;
+  mlIntervalId = setInterval(mlAnimatePlot, mlInterval)
+}
+var mlCtrlpstep = 0.01;
+mlAutoPlayq = false
 var mlLayout = {
   xaxis:{range:[-6, 6]},
   yaxis:{range:[-36, 36]},
@@ -255,6 +287,7 @@ var mlxMin = -6, mlxMax = 6, mlxStep = 0.024;
 var mlyMin = -36, mlyMax = 36;
 var mlResolution = 500;
 
+var mlCtrlp = document.getElementById('mlCtrlp');
 var mlCtrla = document.getElementById('mlCtrla');
 var mlCtrlA = document.getElementById('mlCtrlA');
 var mlCtrlB = document.getElementById('mlCtrlB');
@@ -268,16 +301,18 @@ var mlCtrli = document.getElementById('mlCtrli');
 var mlCtrlj = document.getElementById('mlCtrlj');
 var mlCtrlk = document.getElementById('mlCtrlk');
 var mlCtrll = document.getElementById('mlCtrll');
+mlCtrlp.value = 1;
+var p = 1;
 mlCtrla.value = 'x^2';
 var a = 'x^2';
-mlCtrlA.value = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200';
-var A = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200';
-mlCtrlB.value = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100';
-var B = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100';
+mlCtrlA.value = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
+var A = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
+mlCtrlB.value = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100';
+var B = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100';
 mlCtrlC.value = '// y(x) = exp(x), x = [-4, 6], resolution = 200';
 var C = '// y(x) = exp(x), x = [-4, 6], resolution = 200';
-mlCtrlD.value = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200';
-var D = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200';
+mlCtrlD.value = '// y(x) = 20*log(x), x = [0.001, abs(X)], resolution = 200';
+var D = '// y(x) = 20*log(x), x = [0.001, abs(X)], resolution = 200';
 mlCtrlb.value = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500';
 var b = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500';
 mlCtrlc.value = 'width=680, height=544';
@@ -298,9 +333,11 @@ var l = 1;
 var mltMin = -6, mltMax = 6;
 var mltStep = (mltMax - mltMin) / mlResolution;
 
-p = 1;
 for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i);
 t = x;
+let tmp = x[x.length - 1];
+if (true) {const x = tmp; X = tmp; Y = eval(mlFy)}
+const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
 const mllMin = 0.1, mllMax = 10, mllStep = 0.1;
 
 function mlUpdateTraces() {
@@ -308,26 +345,42 @@ function mlUpdateTraces() {
   mlTraces = [];
 
   // vvvvv user's javascript vvvvv
-  function displaytext() { return 'Plot at most 5 functions. Use // or -- to remove an extra function.'}
-
+  function displaytext() {
+    const m = [
+      'Plot at most 5 functions. Use // or -- to remove an extra curve.',
+      "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
+      "X is the x value of the present point being plotted for the main function."
+    ];
+    if (mlAutoPlayq) return m[0];
+    if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
+    mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
+    let first = mlGlobal[0] == 2 && mlGlobal1[0] == 0;
+    if (first) mlGlobal1[0] = 1;
+    return m[first? 0 : (mlGlobal[0] % m.length)]
+  }
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
-      if (val) {
-        const f = to_jscript_expr(val[1]);
-        var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
-        val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+      if (hide) {
+        const x = [0, 1, 2];
+        mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
+      } else {
+        var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
         if (val) {
-          xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-          val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-          if (val) reso = Math.abs(Number(val[1]));
-          xs = (xb - xa) / reso
-        }
-        const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
-        mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:!hide})
-      } else
-				alert("No y(x) is found.")
+          const f = to_jscript_expr(val[1]);
+          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+          val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+          if (val) {
+            xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
+            val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+            if (val) reso = Math.abs(Number(val[1]));
+            xs = (xb - xa) / reso
+          }
+          const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
+          mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+        } else
+  				alert("No y(x) is found.")
+      }
     }
     // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
     polar_trace(A, '#ff7f0e');
@@ -338,6 +391,7 @@ function mlUpdateTraces() {
   // ^^^^^ user's javascript ^^^^^
 
   mlTraces.push({x:x, y:x.map(x => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
+  mlPlayButtnTxt();
 	mlExtraTraces();
 
 	document.getElementById('title').innerHTML = displaytitle();
@@ -347,20 +401,30 @@ function mlUpdateTraces() {
 mlUpdateTraces();
 const mlInitData = mlTraces;
 
-var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
+  if (mlAutoPlayq) {
+    let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
+    mlCtrlp.value = String(x);
+    if (x > 1) mlCtrlp.value = '0';
+    document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
+  }
+  p = Number(mlCtrlp.value);
   d = mlCtrld.checked;
   g = mlCtrlg.checked;
   i = Number(mlCtrli.value);
   j = Number(mlCtrlj.value);
   k = Number(mlCtrlk.value);
   l = Number(mlCtrll.value);
+  x = []; for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i); t = x;
+  X = x[x.length - 1];
+  if (true) {const x = X; Y = eval(mlFy); T = x}
 
   // has any control changed?
-  mlNewCs = [a, A, B, C, D, b, c, d, g, i, j, k, l];
+  mlNewCs = [p, a, A, B, C, D, b, c, d, g, i, j, k, l];
   var cq = false; // any change?
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 14; i++) {
     if (typeof mlNewCs[i] === "string")
       cq = mlOldCs[i] != mlNewCs[i];
     else
@@ -380,6 +444,8 @@ function mlAnimatePlot() {
   });
 }
 
+document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
+mlCtrlp.addEventListener("input", function() {document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value});
 document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mlCtrla.value; mlFy = to_jscript_expr(a);; }});
 document.getElementById("mlCtrlA").addEventListener("keydown", function(e) {if (e.key === "Enter") {A = mlCtrlA.value; }});
 document.getElementById("mlCtrlB").addEventListener("keydown", function(e) {if (e.key === "Enter") {B = mlCtrlB.value; }});
