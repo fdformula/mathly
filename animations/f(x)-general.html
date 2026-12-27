@@ -27,20 +27,28 @@ input:focus {outline:none;}
 </style>
 </head>
 <body>
-<div id=mlDiv style="width:450px;height:450px;display:inline-block;top:140px;position:absolute;"></div>
-<span id='title' style="width:580px;left:0px;display:block;text-align:center;">&nbsp;</span>
+<div id=mlDiv style="width:680px;height:544px;display:inline-block;top:260px;position:absolute;"></div>
+<span id=title style="width:680px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <label for=mlCtrla style="top:60px;">f(x):</label>
 <input type=text id=mlCtrla style="left:144px;top:60px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlb style="top:90px;">Ranges:</label>
-<input type=text id=mlCtrlb style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
-<label for=mlCtrlc style="top:120px;">Size:</label>
-<input type=text id=mlCtrlc style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
-<button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:150px;position:absolute">Prev</button>
-<button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:150px;position:absolute">Next</button>
-<label for="mlCtrll" style='top:150px;'>Line width:</label>
-<input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:150px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:150px;position:absolute">&nbsp;</span>
-<div style="position:absolute;left:144px;top:180px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
+<label for=mlCtrlA style="top:90px;">Function<sub>2</sub>:</label>
+<input type=text id=mlCtrlA style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlB style="top:120px;">Function<sub>3</sub>:</label>
+<input type=text id=mlCtrlB style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlC style="top:150px;">Function<sub>4</sub>:</label>
+<input type=text id=mlCtrlC style="left:144px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlD style="top:180px;">Function<sub>5</sub>:</label>
+<input type=text id=mlCtrlD style="left:144px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlb style="top:210px;">Ranges:</label>
+<input type=text id=mlCtrlb style="left:144px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input>
+<label for=mlCtrlc style="top:240px;">Size:</label>
+<input type=text id=mlCtrlc style="left:144px;top:240px;width:462px;" title="Hit Enter to confirm new input."></input>
+<button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:270px;position:absolute">Prev</button>
+<button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:270px;position:absolute">Next</button>
+<label for="mlCtrll" style='top:270px;'>Line width:</label>
+<input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:270px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:270px;position:absolute">&nbsp;</span>
+<div style="position:absolute;left:144px;top:300px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
 &nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlg" checked>Axes</label>
 &nbsp; &nbsp; &nbsp;<select id=mlCtrli size=1 style="width:80px;flex-shrink:0;">
 	<option value=1 selected>Color</option>
@@ -100,13 +108,14 @@ input:focus {outline:none;}
 	<option value=24>diamond-open-dot</option>
 </select>
 </div>
-<span id="displaytext" style="left:74px;top:180px;position:absolute">&nbsp;</span>
+<span id=echo style="left:74px;top:330px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
-function initialize(){} // all 3 can be overwritten
+function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Graph of y = f(x)</h3>"}
 function displaytext(){return ""}
+function mlExtraTraces(){}
 
-var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 450, mlHeight = 450;
+var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 680, mlHeight = 544;
 
 //
 // Subroutines developed for 'animate' and 'manipulate' of MathLua
@@ -138,16 +147,16 @@ function to_jscript_expr(s) {
 }
 
 // set new ranges of t, x, and/or y. LuaMath: s is the text entered by users in a textbox
-// input format: ... xrange = { -10, 10 } ... yrange = { -1, 1 } ... t = { 0, 2*pi } ...
+// input format: ... xrange = [ -10, 10 ] ... yrange = [ -1, 1 ] ... t = [ 0, 2*pi ] ...
 function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
-  var v = s.match(/(x|xrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/), q = 0;
+  var v = s.match(/(x|xrange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/), q = 0;
   if (v) {
     v[2] = Number(v[2]); v[3] = Number(v[3]);
     if (mlxMin != v[2]) {mlxMin = v[2]; q = 1}
     if (mlxMax != v[3]) {mlxMax = v[3]; q = 1}
     if (q == 1) mlLayout.xaxis = {range: [mlxMin, mlxMax]}
   }
-  v = s.match(/(y|yrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+  v = s.match(/(y|yrange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/);
   if (v) {
     v[2] = Number(v[2]); v[3] = Number(v[3]);
     if (mlyMin != v[2]) {mlyMin = v[2]; q = 1}
@@ -155,7 +164,7 @@ function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : 
     if (q == 1) mlLayout.yaxis = {range: [mlyMin, mlyMax]}
   }
   if (tq) {
-    v = s.match(/(t|trange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+    v = s.match(/(t|trange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/);
     if (v) {
       let a = to_jscript_expr(v[2]), b = to_jscript_expr(v[3]);
       mltMin = eval(a); mltMax = eval(b)
@@ -237,16 +246,20 @@ var mlFy = "x**2";
 
 var mlLayout = {
   xaxis:{range:[-6, 6]},
-  yaxis:{range:[-2, 36]},
+  yaxis:{range:[-36, 36]},
   showlegend:false
 };
 
 var mlTraces = [];
-var mlxMin = -6, mlxMax = 6, mlxStep = 0.12;
-var mlyMin = -2, mlyMax = 36;
-var mlResolution = 100;
+var mlxMin = -6, mlxMax = 6, mlxStep = 0.024;
+var mlyMin = -36, mlyMax = 36;
+var mlResolution = 500;
 
 var mlCtrla = document.getElementById('mlCtrla');
+var mlCtrlA = document.getElementById('mlCtrlA');
+var mlCtrlB = document.getElementById('mlCtrlB');
+var mlCtrlC = document.getElementById('mlCtrlC');
+var mlCtrlD = document.getElementById('mlCtrlD');
 var mlCtrlb = document.getElementById('mlCtrlb');
 var mlCtrlc = document.getElementById('mlCtrlc');
 var mlCtrld = document.getElementById('mlCtrld');
@@ -257,10 +270,18 @@ var mlCtrlk = document.getElementById('mlCtrlk');
 var mlCtrll = document.getElementById('mlCtrll');
 mlCtrla.value = 'x^2';
 var a = 'x^2';
-mlCtrlb.value = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500';
-var b = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500';
-mlCtrlc.value = 'width=450, height=450';
-var c = 'width=450, height=450';
+mlCtrlA.value = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200';
+var A = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200';
+mlCtrlB.value = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100';
+var B = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100';
+mlCtrlC.value = '// y(x) = exp(x), x = [-4, 6], resolution = 200';
+var C = '// y(x) = exp(x), x = [-4, 6], resolution = 200';
+mlCtrlD.value = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200';
+var D = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200';
+mlCtrlb.value = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500';
+var b = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500';
+mlCtrlc.value = 'width=680, height=544';
+var c = 'width=680, height=544';
 mlCtrld.checked = false;
 var d = false;
 mlCtrlg.checked = true;
@@ -285,15 +306,48 @@ const mllMin = 0.1, mllMax = 10, mllStep = 0.1;
 function mlUpdateTraces() {
   initialize();
   mlTraces = [];
+
+  // vvvvv user's javascript vvvvv
+  function displaytext() { return 'Plot at most 5 functions. Use // or -- to remove an extra function.'}
+
+  function mlExtraTraces() {
+    function polar_trace(txt, color) {
+      const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
+      var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
+      if (val) {
+        const f = to_jscript_expr(val[1]);
+        var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+        val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+        if (val) {
+          xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
+          val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+          if (val) reso = Math.abs(Number(val[1]));
+          xs = (xb - xa) / reso
+        }
+        const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
+        mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:!hide})
+      } else
+				alert("No y(x) is found.")
+    }
+    // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
+    polar_trace(A, '#ff7f0e');
+    polar_trace(B, '#2ca02c');
+    polar_trace(C, '#d62728');
+    polar_trace(D, '#9467bd');
+  }
+  // ^^^^^ user's javascript ^^^^^
+
   mlTraces.push({x:x, y:x.map(x => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
-  document.getElementById("title").innerHTML = displaytitle();
-  document.getElementById("displaytext").innerHTML = displaytext();
+	mlExtraTraces();
+
+	document.getElementById('title').innerHTML = displaytitle();
+	document.getElementById('echo').innerHTML = displaytext();
 }
 
 mlUpdateTraces();
 const mlInitData = mlTraces;
 
-var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = ["!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
   d = mlCtrld.checked;
@@ -304,9 +358,9 @@ function mlAnimatePlot() {
   l = Number(mlCtrll.value);
 
   // has any control changed?
-  mlNewCs = [a, b, c, d, g, i, j, k, l];
+  mlNewCs = [a, A, B, C, D, b, c, d, g, i, j, k, l];
   var cq = false; // any change?
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 13; i++) {
     if (typeof mlNewCs[i] === "string")
       cq = mlOldCs[i] != mlNewCs[i];
     else
@@ -327,6 +381,10 @@ function mlAnimatePlot() {
 }
 
 document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mlCtrla.value; mlFy = to_jscript_expr(a);; }});
+document.getElementById("mlCtrlA").addEventListener("keydown", function(e) {if (e.key === "Enter") {A = mlCtrlA.value; }});
+document.getElementById("mlCtrlB").addEventListener("keydown", function(e) {if (e.key === "Enter") {B = mlCtrlB.value; }});
+document.getElementById("mlCtrlC").addEventListener("keydown", function(e) {if (e.key === "Enter") {C = mlCtrlC.value; }});
+document.getElementById("mlCtrlD").addEventListener("keydown", function(e) {if (e.key === "Enter") {D = mlCtrlD.value; }});
 document.getElementById("mlCtrlb").addEventListener("keydown", function(e) {if (e.key === "Enter") {b = mlCtrlb.value; update_ranges(b, false);; }});
 document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter") {c = mlCtrlc.value; update_size(c);; }});
 document.getElementById("mlCtrld").addEventListener("change", function() {set_square_aspect_ratio(mlCtrld.checked);; d = this.checked});
@@ -337,7 +395,8 @@ document.getElementById("mlCtrlk").addEventListener("change", function() {change
 document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
 mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value);; document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
 
-Plotly.newPlot(mlDiv, mlInitData, mlLayout);
+//Plotly.newPlot(mlDiv, mlInitData, mlLayout);
+Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
 mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
