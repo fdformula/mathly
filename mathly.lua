@@ -2919,16 +2919,16 @@ local function _amnt_write_subtraces(traces, tr, file)	 -- traces = {{...}, {...
 					file:write(head .. "    const t = [];\n") -- local t
 					if type(obj.resolution) == 'number' then res = abs(obj.resolution) end
 					if tr1[3] then
-						file:write(fmt("    %slet stpx = %s;\n", head, tostring(tr1[3])))
+						file:write(fmt("    %slet st = %s;\n", head, tostring(tr1[3])))
 					else
-						file:write(fmt("    %slet stpx2 = %s, stpx1 = %s;\n", head, tostring(tr1[2]), tostring(tr1[1])))
-						file:write(fmt("    %slet stpx = (stpx2 - stpx1) / Math.min(mlResolution, %s);\n", head, tostring(res)))
+						file:write(fmt("    %slet x2 = %s, x1 = %s;\n", head, tostring(tr1[2]), tostring(tr1[1])))
+						file:write(fmt("    %slet st = (x2 - x1) / Math.min(mlResolution, %s);\n", head, tostring(res)))
 					end
-					file:write(fmt("    %sif (stpx > 0.0001) {for (let i = %s; i <= %s; i += stpx) t.push(i)}\n", head, tostring(tr1[1]), tostring(tr1[2])))
+					file:write(fmt("    %sif (st > 0.0001) {for (let i = %s; i <= %s; i += st) t.push(i)}\n", head, tostring(tr1[1]), tostring(tr1[2])))
 				end
 				trace = fmt("{x:t.map(t => %s), y:t.map(t => %s), mode:'lines', line:{simplify:false, color:'%s', width:%f %s}%s}",
 										obj.x, obj.y, color, obj.width or 3, style, _anmt_fill(obj.fill))
-				file:write(fmt("    %smlTraces.push(%s);\n	}\n", head, trace))
+				file:write(fmt("    %smlTraces.push(%s);\n  }\n", head, trace))
 			end
 		end
 	end
@@ -3192,15 +3192,6 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	end
 	file:write(s)
 
-	-- X, Y, T - values at the last/present point of a curve
-	if _anmt_animateq then
-		if xexpr ~= nil then
-			file:write("let tmp = t[t.length - 1];\nif (true) {const t = tmp; X = eval(mlFx); Y = eval(mlFy); T = tmp}\n")
-		else
-			file:write("let tmp = x[x.length - 1];\nif (true) {const x = tmp; X = tmp; Y = eval(mlFy)}\n")
-		end
-	end
-
 	for i = 1, #cs do
 		if opts[cs[i]] and _is_slider(cs[i], opts) then
 			file:write("const ml" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", ml" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", ml" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
@@ -3220,14 +3211,22 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 				qq(tr[1] > 0, '+', '-'), tostring(abs(tr[1])), "(" .. tr[2] .. " - " .. tostring(tr[1]) .. ") / mlResolution"))
 		end
 	end
+	-- X, Y, T - values at the last/present point of a curve
+	if _anmt_animateq then
+		if xexpr then
+			file:write("  T = t[t.length - 1]; {const t = T; X = eval(mlFx); Y = eval(mlFy)}\n")
+		else
+			file:write("  T = x[x.length - 1]; {const x = T; X = T; Y = eval(mlFy)}\n")
+		end
+	end
 
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
 	file:write([[
-	mlExtraTraces();
+  mlExtraTraces();
 
-	document.getElementById('title').innerHTML = displaytitle();
-	document.getElementById('echo').innerHTML = displaytext();
+  document.getElementById('title').innerHTML = displaytitle();
+  document.getElementById('echo').innerHTML = displaytext();
 }
 
 mlUpdateTraces();
@@ -3261,11 +3260,11 @@ var mlNewCs = [], mlOldCs = []])
 		if xexpr ~= nil then -- parametric eqs
 			file:write(
 				"  t = []; for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);\n  T = t[t.length - 1];\n" ..
-				"  if (true) {const t = T; X = eval(mlFx); Y = eval(mlFy)};\n")
+				"  {const t = T; X = eval(mlFx); Y = eval(mlFy)};\n")
 		else
 			file:write(
 				"  x = []; for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i); t = x;\n  X = x[x.length - 1];\n" ..
-				"  if (true) {const x = X; Y = eval(mlFy); T = x}\n")
+				"  {const x = X; Y = eval(mlFy); T = x}\n")
 		end
 	end
 
