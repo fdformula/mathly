@@ -349,7 +349,8 @@ function mlUpdateTraces() {
     const m = [
       'Plot at most 5 polar curves. Use // or -- to remove an extra curve.',
       "Animate an extra curve? Use T, X or Y like t=[0,T], t = [-T,T+pi], and t=[0,X].",
-      "T (X, or Y) is the t (x or y) value of the point being plotted on the main curve."
+      "T (X, or Y) is the t (x or y) value of the point being plotted on the main curve.",
+      "Higher resolution increases smoothness, but needs more computing power."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
