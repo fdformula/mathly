@@ -2914,7 +2914,7 @@ local function _amnt_write_subtraces(traces, tr, file)	 -- traces = {{...}, {...
 				if tr1 == nil then
 					if tr ~= nil then localtrq = false else tr1 = {-5, 5, 0.1} end
 				end
-				file:write(head .. "  if (true) {\n") -- 'if (true) ' can be deleted)
+				file:write(head .. "  {\n")
 				if localtrq then
 					file:write(head .. "    const t = [];\n") -- local t
 					if type(obj.resolution) == 'number' then res = abs(obj.resolution) end
@@ -3009,7 +3009,7 @@ input:focus {outline:none;}
 </head>
 <body>
 <div id=mlDiv style="width:%dpx;height:%dpx;display:inline-block;top:%dpx;position:absolute;"></div>
-<span id='title' style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
+<span id=title style="width:%dpx;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 ]]
 	local w, h, optsq, layout, resolution, js = 800, 600, type(opts) == 'table', nil, 500, 0
@@ -3078,13 +3078,14 @@ input:focus {outline:none;}
 		if i < #last then file:write('&nbsp; &nbsp; &nbsp;') else file:write('</div>\n'); top = top + 30 end
 	end
 
-	s = '<span id="displaytext" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
+	s = '<span id=echo style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
 	file:write(fmt(s, 74, top))
 	file:write(fmt([[
 <script type="text/javascript">
-function initialize(){} // all 3 can be overwritten
+function initialize(){} // users can overwrite all 4
 function displaytitle(){return "%s"}
 function displaytext(){return ""}
+function mlExtraTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [],]], title or ''))
 	file:write(' mlMode = "lines", mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
@@ -3205,7 +3206,7 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 			file:write("const ml" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", ml" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", ml" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
-	file:write("\nfunction mlUpdateTraces() {\n  initialize();\n  mlTraces = [];\n") -- // mlTraces = new Array(); mlTraces.splice(0); ... no good
+	file:write("\nfunction mlUpdateTraces() {\n  initialize();\n  mlTraces = [];\n")
 	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
 	if type(tr[2]) == 'string' then
 		if type(tr[1]) == 'string' then
@@ -3223,8 +3224,10 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
 	file:write([[
-  document.getElementById("title").innerHTML = displaytitle();
-  document.getElementById("displaytext").innerHTML = displaytext();
+	mlExtraTraces();
+
+	document.getElementById('title').innerHTML = displaytitle();
+	document.getElementById('echo').innerHTML = displaytext();
 }
 
 mlUpdateTraces();
@@ -3250,9 +3253,9 @@ var mlNewCs = [], mlOldCs = []])
 
 	for i = 1, #cs do -- values of controls
 		local c = cs[i]
-		if opts[c] == nil or opts[c].textbox == nil then -- reset a textbox variable only when Enter is hit
+		if opts[c] == nil or opts[c].textbox == nil then
 			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mlCtrl' .. c .. '.checked', 'Number(mlCtrl' .. c .. '.value)') .. ';\n')
-		end -- why Number(..)? Values of sliders in JScript are strings
+		end -- why Number()? Values of sliders in JScript are strings
 	end
 
 	if _anmt_animateq then
@@ -3320,7 +3323,8 @@ mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl
 	end
 	file:write([[
 
-Plotly.newPlot(mlDiv, mlInitData, mlLayout);
+//Plotly.newPlot(mlDiv, mlInitData, mlLayout);
+Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
 mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
 </script>
