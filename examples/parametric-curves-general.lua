@@ -48,6 +48,21 @@ jcode = [[
     polar_trace(C, '#d62728');
     polar_trace(D, '#9467bd');
   }
+
+  mlGlobal2.push(function(txt) { // scan txt for x(t) and y(t); called out of mlUpdateTraces(), cat'be local
+    var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+    if (val) {
+      const fx = to_jscript_expr(val[1]);
+      val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+      if (val) {
+        const fy = to_jscript_expr(val[1]);
+        return [fx, fy]
+      } else
+        alert("No y(t) is found.");
+    } else
+  		alert("No x(t) is found.");
+    return ['', '']
+  })
 ]]
 
 fstr = {'@(t) t', '@(t) 0.2*t^2'}
@@ -60,7 +75,7 @@ opts = {
   D = {textbox = true, default = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], resolution = 200', label = 'ParaCurve<sub>5</sub>'},
   c = {textbox = true, default = 'trange=[0, 4*pi], xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
   d = {textbox = true, default = 'width=680, height=544', label = 'Size'},
-  e = {checkbox = true, default = false, label = 'Square'},
+  e = {checkbox = true, default = true, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
   i = {listbox = {
     'Color', 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', 'DarkBlue', 'Gray', 'Green', 'LightBlue',
@@ -74,7 +89,7 @@ opts = {
   controls = 'aABCDcdegijkl',
   javascript = jcode,
   javascript_slider_events = {
-    a = "[mlFx, mlFy] = extract_xt_yt(a)",
+    a = "[mlFx, mlFy] = mlGlobal2[0](a)",
     c = "update_ranges(c, true)",
     d = "update_size(d)",
     e = "set_square_aspect_ratio(mlCtrle.checked)",
