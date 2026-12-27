@@ -3,7 +3,8 @@ jcode = [[
     const m = [
       'Plot at most 5 parametric curves. Use // or -- to remove an extra curve.',
       "Animate an extra curve? Use T or X like t=[0,T], t = [-T,T+pi], and t=[0,X].",
-      "T (or X) is the t (or x) value of the point being plotted on the main curve."
+      "T (or X) is the t (or x) value of the point being plotted on the main curve.",
+      "Higher resolution increases smoothness, but needs more computing power."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}

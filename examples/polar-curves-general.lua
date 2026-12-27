@@ -3,7 +3,8 @@ jcode = [[
     const m = [
       'Plot at most 5 polar curves. Use // or -- to remove an extra curve.',
       "Animate an extra curve? Use T, X or Y like t=[0,T], t = [-T,T+pi], and t=[0,X].",
-      "T (X, or Y) is the t (x or y) value of the point being plotted on the main curve."
+      "T (X, or Y) is the t (x or y) value of the point being plotted on the main curve.",
+      "Higher resolution increases smoothness, but needs more computing power."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -50,7 +51,7 @@ opts = {
   t = {0, 2*pi}, p = { default = 1, stop = true },
   xrange = {-6, 6}, yrange = {-6, 6}, resolution=5000,
   a = {textbox = true, default = '2*cos(3*t)', label = 'r(t)'},
-  A = {textbox = true, default = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200, resolution = 200', label = 'Polar curve<sub>2</sub>'},
+  A = {textbox = true, default = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200', label = 'Polar curve<sub>2</sub>'},
   B = {textbox = true, default = '// r(t) = 2*cos(3*t) + 2, t = [0, 2*pi], resolution = 200', label = 'Polar curve<sub>3</sub>'},
   C = {textbox = true, default = '// r(t) = 2*cos(3*t) + 3, t = [-T, T], resolution = 200', label = 'Polar curve<sub>4</sub>'},
   D = {textbox = true, default = '// r(t) = 2*cos(3*t) + 4, t = [0, T+pi], resolution = 200', label = 'Polar curve<sub>5</sub>'},

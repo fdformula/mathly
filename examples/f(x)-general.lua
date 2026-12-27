@@ -3,7 +3,8 @@ jcode = [[
     const m = [
       'Plot at most 5 functions. Use // or -- to remove an extra curve.',
       "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
-      "X is the x value of the present point being plotted for the main function."
+      "X is the x value of the present point being plotted for the main function.",
+      "Higher resolution increases smoothness, but needs more computing power."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
