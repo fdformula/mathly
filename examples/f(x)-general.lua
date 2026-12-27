@@ -1,9 +1,43 @@
+jcode = [[
+  function displaytext() { return 'Plot at most 5 functions. Use // or -- to remove an extra function.'}
+
+  function mlExtraTraces() {
+    function polar_trace(txt, color) {
+      const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
+      var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
+      if (val) {
+        const f = to_jscript_expr(val[1]);
+        var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+        val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+        if (val) {
+          xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
+          val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+          if (val) reso = Math.abs(Number(val[1]));
+          xs = (xb - xa) / reso
+        }
+        const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
+        mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:!hide})
+      } else
+				alert("No y(x) is found.")
+    }
+    // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
+    polar_trace(A, '#ff7f0e');
+    polar_trace(B, '#2ca02c');
+    polar_trace(C, '#d62728');
+    polar_trace(D, '#9467bd');
+  }
+]]
+
 fstr = '@(x) x^2'
 opts = {
-  xrange = {-6, 6}, yrange = {-2, 36},
+  xrange = {-6, 6}, yrange = {-36, 36},
   a = {textbox = true, default = 'x^2', label = 'f(x)'},
-  b = {textbox = true, default = 'xrange={-6, 6}, yrange={-2, 36}, resolution=500', label = 'Ranges'},
-  c = {textbox = true, default = 'width=450, height=450', label = 'Size'},
+  A = {textbox = true, default = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200', label = 'Function<sub>2</sub>'},
+  B = {textbox = true, default = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100', label = 'Function<sub>3</sub>'},
+  C = {textbox = true, default = '// y(x) = exp(x), x = [-4, 6], resolution = 200', label = 'Function<sub>4</sub>'},
+  D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200', label = 'Function<sub>5</sub>'},
+  b = {textbox = true, default = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
+  c = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   d = {checkbox = true, default = false, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
   i = {listbox = {
@@ -15,7 +49,8 @@ opts = {
     'pentagon', 'hexagon', 'octagon', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'arrow-bar-up', 'arrow-wide',
     'hash', 'circle-open', 'square-dot', 'diamond-open-dot'}},
   l = {0.1, 10, 0.1, default = 1, label = 'Line width'},
-  controls = 'abcdgijkl',
+  controls = 'aABCDbcdgijkl',
+  javascript = jcode,
   javascript_slider_events = {
     a = "mlFy = to_jscript_expr(a);",
     b = "update_ranges(b, false);",
@@ -27,7 +62,7 @@ opts = {
     k = "change_symbol(mlCtrlk.value);",
     l = "change_width(mlCtrll.value);",
   },
-  layout = {width = 450, height = 450, square = false, title = '<h3>Graph of y = f(x)</h3>'},
+  layout = {width = 680, height = 544, square = false, title = '<h3>Graph of y = f(x)</h3>'},
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
 }
 --animate(fstr, opts)
