@@ -8,10 +8,9 @@
 </head>
 <body>
 <div>
-<h2><a href=../mathly.html#m>MathLua: </a><code><a href=#animate>animate</a>, <a href=#manipulate>manipulate</a></code></a>, and <a href=#tools>JavaScript Tools</a></h2>
+<h2><a href=../mathly.html#m>MathLua: </a><code><a href=#animate>animate</a>, <a href=#manipulate>manipulate</a></code></a>, <a href=#tools>JavaScript Tools</a>, and <a href=../animations/index.html target=_blank>Gallery of Math Animations</a></h2>
 <p></p>
 <h3>&bull; &nbsp; <a name=animate href=../mathly.html#m><code>animate(fstr, opts)</code></a></h3>
-<p>See also: <code><a href=#manipulate>manipulate</a></code>, <a href=../animations/index.html target=_blank>Gallery of Math Animations</a>.</p>
 <p>Animate a parametric curve or the graph of a single-variable function <code>f(x)</code> with controls.
 Each control is a single letter, <code>a, b, ..., z, A, B, ...</code>, or <code>Z</code>, <u>except <code>p, t, x, y, T, X</code></u>,
 and <code>Y</code>. For example, <code>a, h</code>, and <code>k</code> are controls in
@@ -117,6 +116,12 @@ This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>e
 <li>Though it can be very rare, we can define a JavaScript function <code>initialize()</code> to do some operations before <code>animate(...)</code> or <code>manipulate(...)</code> plots a new frame.
 Because <code>displaytext()</code> is the last command for updating a frame, we can redefine the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
 
+<li>We can define a JavaScript function <code>mlExtraTraces()</code> to add extra traces, e.g., curves, points, and lines, for very special needs. It is called after the main curve (in <code>fstr</code>) and
+other graphing objects in <code>enhancements</code> for, say, <code>animate(fstr, ...)</code>. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
+and See <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>.<br><br>
+&#x2713; Plotly.newPlot(..) and Plotly.react(..) can change the style, including colors, of traces. We had better just call Plotly.newPlot(..) once in the beginning with ALL possible traces
+collected in <code>mlTraces</code>. If we don't want to show a trace, simply set its property, visible, to false or arrange its data so that its graph is outside of the
+range.<br><br></li>
 </ol></p>
 
 <p>&#x2713; &nbsp; Let <code>animate</code> start playing an animation</p>
@@ -442,10 +447,13 @@ manipulate(fstr, opts)
 <tr><td><code>update_size(s)</code></td><td>Scan string s for information about the width and height of the region in which graphs are plotted, and update automatically if needed.</td></tr>
 <tr><td><code>set_square_aspect_ratio(b)</code></td><td>Set the square aspect ratio to 1 if <code>b = true</code>. Otherwise, it is removed.</td></tr>
 <tr><td><code>show_axes(b)</code></td><td>Show, if <code>b = true</code>, or hide axes.</td></tr>
-<tr><td><code>change_color(i)</code></td><td>Change the color of the (main) graph. It chooses the i-th color of the list of Aquamarine, Black, Blue, Brown, Cyan, DarkBlue, Gray, Green, LightBlue,
-    Lime, Magenta, Maroon, Olive, Orange, Pink, Purple, Red, Silver, and Yellow.</td></tr>
+<tr><td><code>change_color(i)</code></td><td>Change the color of the (main) graph. It chooses the i-th color of the list of 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', etc.</td></tr>
+<tr><td><code>change_dash(i)</code></td><td>Change the line style of the (main) graph. It chooses the i-th color of the list of 'solid', 'dot', 'dash', 'longdash', 'dashdot', and 'longdashdot'.</td></tr>
+<tr><td><code>change_symbol(i)</code></td><td>Change the symbol for the (main) graph. It chooses the i-th color of the list of 'circle', 'square', 'diamond', 'cross', 'x', 'star', etc.</td></tr>
+<tr><td><code>change_width(w)</code></td><td>Change the line width of the (main) graph to w.</td></tr>
 </tbody></table>
-<p>See the following examples:</p>
+
+<p>See <a href=../img/mathlua.js target=_blank>the JavaScript code</a> and the following examples:</p>
 <table><tbody>
 <tr><td>1. <a href="..\examples\f(x)-general.lua" target=_blank>f(x)-general.lua</a><br><br>
 <a href="../animations/f(x)-general.html" target=_blank><img src=../animations/img/fg.png width=90></a><br><br></td></tr>
