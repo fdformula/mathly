@@ -1,24 +1,40 @@
 jcode = [[
-  function displaytext() { return 'Plot at most 5 functions. Use // or -- to remove an extra function.'}
-
+  function displaytext() {
+    const m = [
+      'Plot at most 5 functions. Use // or -- to remove an extra curve.',
+      "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
+      "X is the x value of the present point being plotted for the main function."
+    ];
+    if (mlAutoPlayq) return m[0];
+    if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
+    mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
+    let first = mlGlobal[0] == 2 && mlGlobal1[0] == 0;
+    if (first) mlGlobal1[0] = 1;
+    return m[first? 0 : (mlGlobal[0] % m.length)]
+  }
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
-      if (val) {
-        const f = to_jscript_expr(val[1]);
-        var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
-        val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+      if (hide) {
+        const x = [0, 1, 2];
+        mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
+      } else {
+        var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
         if (val) {
-          xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-          val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-          if (val) reso = Math.abs(Number(val[1]));
-          xs = (xb - xa) / reso
-        }
-        const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
-        mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:!hide})
-      } else
-				alert("No y(x) is found.")
+          const f = to_jscript_expr(val[1]);
+          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+          val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+          if (val) {
+            xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
+            val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+            if (val) reso = Math.abs(Number(val[1]));
+            xs = (xb - xa) / reso
+          }
+          const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
+          mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+        } else
+  				alert("No y(x) is found.")
+      }
     }
     // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
     polar_trace(A, '#ff7f0e');
@@ -30,12 +46,12 @@ jcode = [[
 
 fstr = '@(x) x^2'
 opts = {
-  xrange = {-6, 6}, yrange = {-36, 36},
+  xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
   a = {textbox = true, default = 'x^2', label = 'f(x)'},
-  A = {textbox = true, default = '// y(x) = 8*cos(x), x = [-2*pi, 2*pi], resolution = 200', label = 'Function<sub>2</sub>'},
-  B = {textbox = true, default = '// y(x) = 2*x - 1, x = [-2, 6], resolution = 100', label = 'Function<sub>3</sub>'},
+  A = {textbox = true, default = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200', label = 'Function<sub>2</sub>'},
+  B = {textbox = true, default = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100', label = 'Function<sub>3</sub>'},
   C = {textbox = true, default = '// y(x) = exp(x), x = [-4, 6], resolution = 200', label = 'Function<sub>4</sub>'},
-  D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.01, 20], resolution = 200', label = 'Function<sub>5</sub>'},
+  D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.001, abs(X)], resolution = 200', label = 'Function<sub>5</sub>'},
   b = {textbox = true, default = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
   c = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   d = {checkbox = true, default = false, label = 'Square'},
@@ -66,4 +82,4 @@ opts = {
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
 }
 --animate(fstr, opts)
-manipulate(fstr, opts)
+animate(fstr, opts)

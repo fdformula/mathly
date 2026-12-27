@@ -1,29 +1,45 @@
 jcode = [[
-  function displaytext() { return 'Plot at most 5 parametric curves. Use // or -- to remove an extra curve.'}
-
+  function displaytext() {
+    const m = [
+      'Plot at most 5 parametric curves. Use // or -- to remove an extra curve.',
+      "Animate an extra curve? Use T or X like t=[0,T], t = [-T,T+pi], and t=[0,X].",
+      "T (or X) is the t (or x) value of the point being plotted on the main curve."
+    ];
+    if (mlAutoPlayq) return m[0];
+    if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
+    mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
+    let first = mlGlobal[0] == 2 && mlGlobal1[0] == 0;
+    if (first) mlGlobal1[0] = 1;
+    return m[first? 0 : (mlGlobal[0] % m.length)]
+  }
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-      if (val) {
-        const fx = to_jscript_expr(val[1]);
-        val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+      if (hide) {
+        const x = [0, 1, 2];
+        mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
+      } else {
+        var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
         if (val) {
-          const fy = to_jscript_expr(val[1]);
-          var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution;
-          val = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+          const fx = to_jscript_expr(val[1]);
+          val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
           if (val) {
-            ta = eval(to_jscript_expr(val[2])); tb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-            val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-            if (val) reso = Math.abs(Number(val[1]));
-            ts = (tb - ta) / reso
-          }
-          const t = []; for (let i = ta; i < tb; i += ts) t.push(i);
-          mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:!hide})
+            const fy = to_jscript_expr(val[1]);
+            var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution;
+            val = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+            if (val) {
+              ta = eval(to_jscript_expr(val[2])); tb = eval(to_jscript_expr(val[3])); reso = mlResolution;
+              val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+              if (val) reso = Math.abs(Number(val[1]));
+              ts = (tb - ta) / reso
+            }
+            const t = []; for (let i = ta; i < tb; i += ts) t.push(i);
+            mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+          } else
+          alert("No y(t) is found.");
         } else
-        alert("No y(t) is found.");
-      } else
-				alert("No x(t) is found.");
+  				alert("No x(t) is found.");
+      }
     }
     // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
     polar_trace(A, '#ff7f0e');
@@ -33,15 +49,15 @@ jcode = [[
   }
 ]]
 
-fstr = {'@(t) t', '@(t) t^2'}
+fstr = {'@(t) t', '@(t) 0.2*t^2'}
 opts = {
-  t = {-6, 6, label = 't'}, xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
-  a = {textbox = true, default = 'x(t) = t, y(t) = t^2', label = 'x(t), y(t)'},
+  t = {0, 4*pi, label = 't'}, xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
+  a = {textbox = true, default = 'x(t) = t, y(t) = 0.2*t^2', label = 'x(t), y(t)'},
   A = {textbox = true, default = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], resolution = 200', label = 'ParaCurve<sub>2</sub>'},
-  B = {textbox = true, default = '// x(t) = t, y(t) = t^2 + 2, t = [-2, 6], resolution = 200', label = 'ParaCurve<sub>3</sub>'},
-  C = {textbox = true, default = '// x(t) = 3*sqrt(t)*cos(t), y(t) = 3*sqrt(t)*sin(t), t = [0, 6], resolution = 200', label = 'ParaCurve<sub>4</sub>'},
-  D = {textbox = true, default = '// x(t) = t^2, y(t) = 8*t, t = [-20, 20], resolution = 200', label = 'ParaCurve<sub>5</sub>'},
-  c = {textbox = true, default = 'trange=[-6, 6], xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
+  B = {textbox = true, default = '// x(t) = -t, y(t) = 0.2*t^2, t = [0, T]', label = 'ParaCurve<sub>3</sub>'},
+  C = {textbox = true, default = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], resolution = 200', label = 'ParaCurve<sub>4</sub>'},
+  D = {textbox = true, default = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], resolution = 200', label = 'ParaCurve<sub>5</sub>'},
+  c = {textbox = true, default = 'trange=[0, 4*pi], xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
   d = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   e = {checkbox = true, default = false, label = 'Square'},
   g = {checkbox = true, default = true, label = 'Axes'},
@@ -57,18 +73,17 @@ opts = {
   controls = 'aABCDcdegijkl',
   javascript = jcode,
   javascript_slider_events = {
-    a = "mlFx = to_jscript_expr(a);",
-    b = "mlFy = to_jscript_expr(b);",
-    c = "update_ranges(c, true);",
-    d = "update_size(d);",
-    e = "set_square_aspect_ratio(mlCtrle.checked);",
-    g = "show_axes(mlCtrlg.checked);",
-    i = "change_color(mlCtrli.value);",
-    j = "change_dash(mlCtrlj.value);",
-    k = "change_symbol(mlCtrlk.value);",
-    l = "change_width(mlCtrll.value);",
+    a = "[mlFx, mlFy] = extract_xt_yt(a)",
+    c = "update_ranges(c, true)",
+    d = "update_size(d)",
+    e = "set_square_aspect_ratio(mlCtrle.checked)",
+    g = "show_axes(mlCtrlg.checked)",
+    i = "change_color(mlCtrli.value)",
+    j = "change_dash(mlCtrlj.value)",
+    k = "change_symbol(mlCtrlk.value)",
+    l = "change_width(mlCtrll.value)",
   },
-  layout = {width = 680, height = 544, square = false, title = '<h3>Parametric curve: x = x(t), y = y(t)</h3>'},
+  layout = {width = 680, height = 544, square = true, title = '<h3>Parametric curve: x = x(t), y = y(t)</h3>'},
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
 }
 animate(fstr, opts)
