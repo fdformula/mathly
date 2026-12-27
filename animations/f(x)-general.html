@@ -236,6 +236,7 @@ function change_symbol(i, n = 0) {
 function change_width(w, n = 0) {
   Plotly.restyle(mlDiv, {'line.width':w}, [n])
 }
+
 function mllNext(x) {
   x = l + x*mllStep;
   if (x < mllMin)
@@ -290,8 +291,8 @@ mlCtrlp.value = 1;
 var p = 1;
 mlCtrla.value = 'x^2';
 var a = 'x^2';
-mlCtrlA.value = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
-var A = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
+mlCtrlA.value = '-- y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
+var A = '-- y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200';
 mlCtrlB.value = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100';
 var B = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100';
 mlCtrlC.value = '// y(x) = exp(x), x = [-4, 6], resolution = 200';
@@ -332,7 +333,7 @@ function mlUpdateTraces() {
   // vvvvv user's javascript vvvvv
   function displaytext() {
     const m = [
-      'Plot at most 5 functions. Use // or -- to remove an extra curve.',
+      'Plot at most 5 functions. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
       "X is the x value of the present point being plotted for the main function.",
       "Higher resolution increases smoothness, but needs more computing power."
