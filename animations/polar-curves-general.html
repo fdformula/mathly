@@ -306,8 +306,8 @@ mlCtrlp.value = 1;
 var p = 1;
 mlCtrla.value = '2*cos(3*t)';
 var a = '2*cos(3*t)';
-mlCtrlA.value = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200, resolution = 200';
-var A = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200, resolution = 200';
+mlCtrlA.value = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200';
+var A = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200';
 mlCtrlB.value = '// r(t) = 2*cos(3*t) + 2, t = [0, 2*pi], resolution = 200';
 var B = '// r(t) = 2*cos(3*t) + 2, t = [0, 2*pi], resolution = 200';
 mlCtrlC.value = '// r(t) = 2*cos(3*t) + 3, t = [-T, T], resolution = 200';
@@ -400,7 +400,6 @@ function mlUpdateTraces() {
 }
 
 mlUpdateTraces();
-const mlInitData = mlTraces;
 
 var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
 
@@ -462,7 +461,6 @@ document.getElementById("mlCtrlk").addEventListener("change", function() {change
 document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
 mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value); document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
 
-//Plotly.newPlot(mlDiv, mlInitData, mlLayout);
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
 mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
