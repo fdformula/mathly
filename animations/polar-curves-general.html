@@ -236,21 +236,6 @@ function change_symbol(i, n = 0) {
 function change_width(w, n = 0) {
   Plotly.restyle(mlDiv, {'line.width':w}, [n])
 }
-
-function extract_xt_yt(txt) { // scan txt for x(t) and y(t), parametric curves
-  var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-  if (val) {
-    const fx = to_jscript_expr(val[1]);
-    val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-    if (val) {
-      const fy = to_jscript_expr(val[1]);
-      return [fx, fy]
-    } else
-      alert("No y(t) is found.");
-  } else
-		alert("No x(t) is found.");
-  return ['', '']
-}
 function mllNext(x) {
   x = l + x*mllStep;
   if (x < mllMin)
