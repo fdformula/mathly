@@ -112,3 +112,4 @@ function change_symbol(i, n = 0) {
 function change_width(w, n = 0) {
   Plotly.restyle(mlDiv, {'line.width':w}, [n])
 }
+
