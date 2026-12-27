@@ -1,7 +1,7 @@
 jcode = [[
   function displaytext() {
     const m = [
-      'Plot at most 5 parametric curves. Use // or -- to remove an extra curve.',
+      'Plot at most 5 curves. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra curve? Use T or X like t=[0,T], t = [-T,T+pi], and t=[0,X].",
       "T (or X) is the t (or x) value of the point being plotted on the main curve.",
       "Higher resolution increases smoothness, but needs more computing power."
@@ -70,7 +70,7 @@ opts = {
   t = {0, 4*pi, label = 't'}, xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
   a = {textbox = true, default = 'x(t) = t, y(t) = 0.2*t^2', label = 'x(t), y(t)'},
   A = {textbox = true, default = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], resolution = 200', label = 'ParaCurve<sub>2</sub>'},
-  B = {textbox = true, default = '// x(t) = -t, y(t) = 0.2*t^2, t = [0, T]', label = 'ParaCurve<sub>3</sub>'},
+  B = {textbox = true, default = '-- x(t) = -t, y(t) = 0.2*t^2, t = [0, T]', label = 'ParaCurve<sub>3</sub>'},
   C = {textbox = true, default = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], resolution = 200', label = 'ParaCurve<sub>4</sub>'},
   D = {textbox = true, default = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], resolution = 200', label = 'ParaCurve<sub>5</sub>'},
   c = {textbox = true, default = 'trange=[0, 4*pi], xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},

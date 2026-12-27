@@ -1,7 +1,7 @@
 jcode = [[
   function displaytext() {
     const m = [
-      'Plot at most 5 functions. Use // or -- to remove an extra curve.',
+      'Plot at most 5 functions. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
       "X is the x value of the present point being plotted for the main function.",
       "Higher resolution increases smoothness, but needs more computing power."
@@ -49,7 +49,7 @@ fstr = '@(x) x^2'
 opts = {
   xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
   a = {textbox = true, default = 'x^2', label = 'f(x)'},
-  A = {textbox = true, default = '// y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200', label = 'Function<sub>2</sub>'},
+  A = {textbox = true, default = '-- y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200', label = 'Function<sub>2</sub>'},
   B = {textbox = true, default = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100', label = 'Function<sub>3</sub>'},
   C = {textbox = true, default = '// y(x) = exp(x), x = [-4, 6], resolution = 200', label = 'Function<sub>4</sub>'},
   D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.001, abs(X)], resolution = 200', label = 'Function<sub>5</sub>'},
