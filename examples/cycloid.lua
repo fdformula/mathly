@@ -1,8 +1,9 @@
 xmax = 2 * (2*pi*5)
 opts = {
-  t = {0, tostring(xmax) .. ' / r', 0.1, label = '&theta;'},
+  t = {0, tostring(xmax) .. ' / r', 0.1},
   r = {0.1, 5, 0.1, default = 3.6, label = 'Radius'},
   xrange = {-5.1, xmax}, yrange = {-0.1, 10.1},
+  controls = 'pr',
   color = 'green',
   layout = {width = 600, height = 300},
   enhancements = {
@@ -13,4 +14,4 @@ opts = {
     {x = 'X', y = 'Y', point = true, color = 'red', size = 6}
   }
 }
-animate({'@(t) r * (t - sin(t)) + 0*p', '@(t) r * (1 - cos(t))'}, opts)
+animate({'@(t) r * (t - sin(t))', '@(t) r * (1 - cos(t))'}, opts)
