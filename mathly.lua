@@ -3231,7 +3231,6 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 }
 
 mlUpdateTraces();
-const mlInitData = mlTraces;
 
 var mlNewCs = [], mlOldCs = []])
 	for i = 1, #cs do
@@ -3323,7 +3322,6 @@ mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl
 	end
 	file:write([[
 
-//Plotly.newPlot(mlDiv, mlInitData, mlLayout);
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
 mlIntervalId = setInterval(mlAnimatePlot, 200); // animate every 0.2 seconds
