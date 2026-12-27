@@ -28,16 +28,16 @@ function to_jscript_expr(s) {
 }
 
 // set new ranges of t, x, and/or y. LuaMath: s is the text entered by users in a textbox
-// input format: ... xrange = { -10, 10 } ... yrange = { -1, 1 } ... t = { 0, 2*pi } ...
+// input format: ... xrange = [ -10, 10 ] ... yrange = [ -1, 1 ] ... t = [ 0, 2*pi ] ...
 function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
-  var v = s.match(/(x|xrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/), q = 0;
+  var v = s.match(/(x|xrange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/), q = 0;
   if (v) {
     v[2] = Number(v[2]); v[3] = Number(v[3]);
     if (mlxMin != v[2]) {mlxMin = v[2]; q = 1}
     if (mlxMax != v[3]) {mlxMax = v[3]; q = 1}
     if (q == 1) mlLayout.xaxis = {range: [mlxMin, mlxMax]}
   }
-  v = s.match(/(y|yrange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+  v = s.match(/(y|yrange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/);
   if (v) {
     v[2] = Number(v[2]); v[3] = Number(v[3]);
     if (mlyMin != v[2]) {mlyMin = v[2]; q = 1}
@@ -45,7 +45,7 @@ function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : 
     if (q == 1) mlLayout.yaxis = {range: [mlyMin, mlyMax]}
   }
   if (tq) {
-    v = s.match(/(t|trange)\s*=\s*{\s*(.+?)\s*,\s*(.+?)\s*}/);
+    v = s.match(/(t|trange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/);
     if (v) {
       let a = to_jscript_expr(v[2]), b = to_jscript_expr(v[3]);
       mltMin = eval(a); mltMax = eval(b)
@@ -111,4 +111,19 @@ function change_symbol(i, n = 0) {
 
 function change_width(w, n = 0) {
   Plotly.restyle(mlDiv, {'line.width':w}, [n])
+}
+
+function extract_xt_yt(txt) { // scan txt for x(t) and y(t), parametric curves
+  var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+  if (val) {
+    const fx = to_jscript_expr(val[1]);
+    val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+    if (val) {
+      const fy = to_jscript_expr(val[1]);
+      return [fx, fy]
+    } else
+      alert("No y(t) is found.");
+  } else
+		alert("No x(t) is found.");
+  return ['', '']
 }
