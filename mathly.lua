@@ -3214,9 +3214,9 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	-- X, Y, T - values at the last/present point of a curve
 	if _anmt_animateq then
 		if xexpr then
-			file:write("  T = t[t.length - 1]; {const t = T; X = eval(mlFx); Y = eval(mlFy)}\n")
+			file:write("  T = (t.length > 1)? t[t.length - 1] : mltMax; {const t = T; X = eval(mlFx); Y = eval(mlFy)}\n")
 		else
-			file:write("  T = x[x.length - 1]; {const x = T; X = T; Y = eval(mlFy)}\n")
+			file:write("  T = x.length > 1? x[x.length - 1] : mlxMax; {const x = T; X = T; Y = eval(mlFy)}\n")
 		end
 	end
 
