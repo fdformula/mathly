@@ -3130,7 +3130,7 @@ function mlSpeedUp(step) {
 var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		if type(opts.speed) == 'number' then file:write(fmt("mlSpeedUp(%f);\n", opts.speed * 50)) end
 	end
-	if opts.p and opts.p.stop then file:write('mlAutoPlayq = false') end
+	if opts.p and opts.p.stop then file:write('mlAutoPlayq = false;') end
 
 	local squareq, Xr1, Xr2 = true, tostring(xr[1]), tostring(xr[2])
 	if layout ~= nil and layout.square == false then squareq = false end
@@ -3198,7 +3198,6 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		end
 	end
 	file:write("\nfunction mlUpdateTraces() {\n  initialize();\n  mlTraces = [];\n")
-	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
 	if type(tr[2]) == 'string' then
 		if type(tr[1]) == 'string' then
 			file:write(fmt(
@@ -3219,6 +3218,8 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 			file:write("  T = x.length > 1? x[x.length - 1] : mlxMax; {const x = T; X = T; Y = eval(mlFy)}\n")
 		end
 	end
+
+	if type(jscode) == 'string' and jscode ~= '' then file:write("\n  // vvvvv user's javascript vvvvv\n" .. jscode .. "  // ^^^^^ user's javascript ^^^^^\n\n") end
 
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
