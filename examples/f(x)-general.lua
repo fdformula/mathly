@@ -17,10 +17,9 @@ jcode = [[
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      if (hide) {
-        const x = [0, 1, 2];
-        mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
-      } else {
+      if (hide)
+        mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false});
+      else {
         var v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
         if (v) {
           const f = to_jscript_expr(v[1]);
@@ -81,11 +80,16 @@ opts = {
     'pentagon', 'hexagon', 'octagon', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'arrow-bar-up', 'arrow-wide',
     'hash', 'circle-open', 'square-dot', 'diamond-open-dot'}},
   l = {0.1, 10, 0.1, default = 1, label = 'Line width'},
-  controls = 'aABCDbcdgijkl',
+
+  m = {checkbox = true, default = true, label = 'X ticks'},
+  n = {checkbox = true, default = true, label = 'Y ticks'},
+  u = {checkbox = true, default = true, label = 'X grids'},
+  v = {checkbox = true, default = true, label = 'Y grids'},
+  controls = 'aABCDbcdgijklmnuv',
   javascript = jcode,
   javascript_slider_events = {
     a = "mlFy = to_jscript_expr(a);",
-    b = "update_ranges(b, false);",
+    b = "update_ranges(b, false, d);",
     c = "update_size(c);",
     d = "set_square_aspect_ratio(mlCtrld.checked);",
     g = "show_axes(mlCtrlg.checked);",
@@ -93,6 +97,10 @@ opts = {
     j = "change_dash(mlCtrlj.value);",
     k = "change_symbol(mlCtrlk.value);",
     l = "change_width(mlCtrll.value);",
+    m = "show_xaxis_ticklabels(mlCtrlm.checked)",
+    n = "show_yaxis_ticklabels(mlCtrln.checked)",
+    u = "show_xgrid(mlCtrlu.checked)",
+    v = "show_ygrid(mlCtrlv.checked)",
   },
   layout = {width = 680, height = 544, square = false, title = '<h3>Graph of y = f(x)</h3>'},
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}

@@ -17,10 +17,9 @@ jcode = [[
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      if (hide) {
-        const x = [0, 1, 2];
+      if (hide)
         mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
-      } else {
+      else {
         var v = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
         if (v) {
           const fx = to_jscript_expr(v[1]);
@@ -101,11 +100,15 @@ opts = {
     'pentagon', 'hexagon', 'octagon', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'arrow-bar-up', 'arrow-wide',
     'hash', 'circle-open', 'square-dot', 'diamond-open-dot'}},
   l = {0.1, 10, 0.1, default = 1, label = 'Line width'},
-  controls = 'aABCDcdegijkl',
+  m = {checkbox = true, default = true, label = 'X ticks'},
+  n = {checkbox = true, default = true, label = 'Y ticks'},
+  u = {checkbox = true, default = true, label = 'X grids'},
+  v = {checkbox = true, default = true, label = 'Y grids'},
+  controls = 'aABCDcdegijklmnuv',
   javascript = jcode,
   javascript_slider_events = {
     a = "[mlFx, mlFy] = mlGlobal2[0](a)",
-    c = "update_ranges(c, true)",
+    c = "update_ranges(c, true, e)",
     d = "update_size(d)",
     e = "set_square_aspect_ratio(mlCtrle.checked)",
     g = "show_axes(mlCtrlg.checked)",
@@ -113,6 +116,10 @@ opts = {
     j = "change_dash(mlCtrlj.value)",
     k = "change_symbol(mlCtrlk.value)",
     l = "change_width(mlCtrll.value)",
+    m = "show_xaxis_ticklabels(mlCtrlm.checked)",
+    n = "show_yaxis_ticklabels(mlCtrln.checked)",
+    u = "show_xgrid(mlCtrlu.checked)",
+    v = "show_ygrid(mlCtrlv.checked)",
   },
   layout = {width = 680, height = 544, square = true, title = '<h3>Parametric curve: x = x(t), y = y(t)</h3>'},
 --  enhancements = {{x = 'X', y = 'Y', color = 'red', size = 10, point = true}}
