@@ -27,9 +27,19 @@ function to_jscript_expr(s) {
   return s
 }
 
+// set square aspect ratio. MathLua: b is a boolean value of a checkbox
+function set_square_aspect_ratio(b) {
+  var v = {'xaxis.range':[mlxMin, mlxMax]};
+  if (b)
+    v = {...v, 'yaxis.scaleanchor':'x', 'yaxis.scaleratio':1};
+  else
+    v = {...v, 'yaxis.range':[mlyMin, mlyMax], 'yaxis.scaleanchor':null, 'yaxis.scaleanchor':null};
+  Plotly.relayout(mlDiv, v)
+}
+
 // set new ranges of t, x, and/or y. LuaMath: s is the text entered by users in a textbox
 // input format: ... xrange = [ -10, 10 ] ... yrange = [ -1, 1 ] ... t = [ 0, 2*pi ] ...
-function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : y=f(x)
+function update_ranges(s, tq, square = false) { // s: text in a textbox; tq? parametric_curve : y=f(x)
   var v = s.match(/(x|xrange)\s*=\s*\[\s*(.+?)\s*,\s*(.+?)\s*\]/), q = 0;
   if (v) {
     v[2] = Number(v[2]); v[3] = Number(v[3]);
@@ -58,7 +68,8 @@ function update_ranges(s, tq) { // s: text in a textbox; tq? parametric_curve : 
   }
   mlxStep = (mlxMax - mlxMin) / mlResolution; mltStep = (mltMax - mltMin) / mlResolution;
   if (q == 0) return;
-  Plotly.relayout(mlDiv, mlLayout)
+  Plotly.relayout(mlDiv, mlLayout);
+  set_square_aspect_ratio(square);
 }
 
 // set new canvas size. MathLua: s is the text entered by users in a textbox
@@ -70,16 +81,6 @@ function update_size(s) {
   if (v) {v = Math.max(200, Math.abs(Number(v[2]))); if (v != mlHeight) mlHeight = v; q = 1}
   if (q == 0) return;
   Plotly.relayout(mlDiv, {width:mlWidth, height:mlHeight})
-}
-
-// set square aspect ratio. MathLua: b is a boolean value of a checkbox
-function set_square_aspect_ratio(b) {
-  var v = {'xaxis.range':[mlxMin, mlxMax]};
-  if (b)
-    v = {...v, 'yaxis.scaleanchor':'x', 'yaxis.scaleratio':1};
-  else
-    v = {...v, 'yaxis.range':[mlyMin, mlyMax], 'yaxis.scaleanchor':null, 'yaxis.scaleanchor':null};
-  Plotly.relayout(mlDiv, v)
 }
 
 // show, if b = true, or hide axes. MathLua: b is a boolean value of a checkbox
