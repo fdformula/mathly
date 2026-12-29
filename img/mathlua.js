@@ -87,6 +87,26 @@ function show_axes(b) {
   Plotly.relayout(mlDiv, {'xaxis.visible':b, 'yaxis.visible':b})
 }
 
+// show, if b = true, or hide x-axis tick labels . MathLua: b is a boolean value of a checkbox
+function show_xaxis_ticklabels(b) {
+  Plotly.relayout(mlDiv, {'xaxis.showticklabels':b})
+}
+
+// show, if b = true, or hide y-axis tick labels . MathLua: b is a boolean value of a checkbox
+function show_yaxis_ticklabels(b) {
+  Plotly.relayout(mlDiv, {'yaxis.showticklabels':b})
+}
+
+// show, if b = true, or hide x-axis grids . MathLua: b is a boolean value of a checkbox
+function show_xgrid(b) {
+  Plotly.relayout(mlDiv, {'xaxis.showgrid':b})
+}
+
+// show, if b = true, or hide y-axis grids . MathLua: b is a boolean value of a checkbox
+function show_ygrid(b) {
+  Plotly.relayout(mlDiv, {'yaxis.showgrid':b})
+}
+
 // change the color of the nth (default: first) trace/curve to a slected one, usually on a listbox
 function change_color(i, n = 0) {
   const color = [
