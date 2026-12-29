@@ -262,7 +262,7 @@ function mlSpeedUp(step) {
   mlIntervalId = setInterval(mlAnimatePlot, mlInterval)
 }
 var mlCtrlpstep = 0.01;
-mlAutoPlayq = false
+mlAutoPlayq = false;
 var mlLayout = {
   xaxis:{range:[-6, 6]},
   yaxis:{range:[-36, 36], scaleanchor:'x', scaleratio:1},
@@ -292,14 +292,14 @@ mlCtrlp.value = 1;
 var p = 1;
 mlCtrla.value = 'x(t) = t, y(t) = 0.2*t^2';
 var a = 'x(t) = t, y(t) = 0.2*t^2';
-mlCtrlA.value = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], resolution = 200';
-var A = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], resolution = 200';
-mlCtrlB.value = '-- x(t) = -t, y(t) = 0.2*t^2, t = [0, T]';
-var B = '-- x(t) = -t, y(t) = 0.2*t^2, t = [0, T]';
-mlCtrlC.value = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], resolution = 200';
-var C = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], resolution = 200';
-mlCtrlD.value = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], resolution = 200';
-var D = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], resolution = 200';
+mlCtrlA.value = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], color=red, width=2, resolution = 200';
+var A = '// x(t) = 4*cos(t), y(t) = 4*sin(t), t = [0, 2*pi], color=red, width=2, resolution = 200';
+mlCtrlB.value = '-- x(t) = -t, y(t) = 0.2*t^2, t = [0, T], color=#7f7f7f, width=2, resolution = 200';
+var B = '-- x(t) = -t, y(t) = 0.2*t^2, t = [0, T], color=#7f7f7f, width=2, resolution = 200';
+mlCtrlC.value = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], color=blue, width=2, resolution = 200';
+var C = '// x(t) = 12*cos(t), y(t) = 12*sin(t), t = [0, T], color=blue, width=2, resolution = 200';
+mlCtrlD.value = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], color=orange, width=2, resolution = 200';
+var D = '// x(t) = 24*sin(t), y(t) = 24*cos(t), t = [0, T], color=orange, width=2, resolution = 200';
 mlCtrlc.value = 'trange=[0, 4*pi], xrange=[-6, 6], yrange=[-36, 36], resolution=500';
 var c = 'trange=[0, 4*pi], xrange=[-6, 6], yrange=[-36, 36], resolution=500';
 mlCtrld.value = 'width=680, height=544';
@@ -321,14 +321,13 @@ var mltMin = 0, mltMax = 12.566370614359172;
 var mltStep = (mltMax - mltMin) / mlResolution;
 
 for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
-let tmp = t[t.length - 1];
-if (true) {const t = tmp; X = eval(mlFx); Y = eval(mlFy); T = tmp}
 const mlpMin = 0, mlpMax = 1, mlpStep = 0.01;
 const mllMin = 0.1, mllMax = 10, mllStep = 0.1;
 
 function mlUpdateTraces() {
   initialize();
   mlTraces = [];
+  T = (t.length > 1)? t[t.length - 1] : mltMax; {const t = T; X = eval(mlFx); Y = eval(mlFy)}
 
   // vvvvv user's javascript vvvvv
   function displaytext() {
@@ -336,7 +335,8 @@ function mlUpdateTraces() {
       'Plot at most 5 curves. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra curve? Use T or X like t=[0,T], t = [-T,T+pi], and t=[0,X].",
       "T (or X) is the t (or x) value of the point being plotted on the main curve.",
-      "Higher resolution increases smoothness, but needs more computing power."
+      "Higher resolution increases smoothness, but needs more computing power.",
+      "Color can be the name of a color or a color's hex code."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -352,22 +352,36 @@ function mlUpdateTraces() {
         const x = [0, 1, 2];
         mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
       } else {
-        var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-        if (val) {
-          const fx = to_jscript_expr(val[1]);
-          val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-          if (val) {
-            const fy = to_jscript_expr(val[1]);
+        var v = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+        if (v) {
+          const fx = to_jscript_expr(v[1]);
+          v = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+          if (v) {
+            const fy = to_jscript_expr(v[1]);
             var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution;
-            val = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
-            if (val) {
-              ta = eval(to_jscript_expr(val[2])); tb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-              val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-              if (val) reso = Math.abs(Number(val[1]));
+            v = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+            if (v) {
+              ta = eval(to_jscript_expr(v[2])); tb = eval(to_jscript_expr(v[3])); reso = mlResolution;
+              v = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+              if (v) reso = Math.abs(Number(v[1]));
               ts = (tb - ta) / reso
             }
-            const t = []; for (let i = ta; i < tb; i += ts) t.push(i);
-            mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+
+            v = txt.match(/\bcolor\s*=\s*([^,]+)/);
+            var c;
+            if (v)
+              c = v[1];
+            else {
+              v = txt.match(/\bcolor\s*=\s*(#[^,\s]+)/);
+              if (v) c = v[1]
+            }
+            if (c.length > 0) color = c.replace(/\s+/g, ' ').trim();
+            var width = 2;
+            v = txt.match(/\bwidth\s*=\s*[+-]{0,1}([\d]*\.{0,1}\d*)/);
+            if (v) {width = Number(v[1]); if (width == 0) width = 2}
+
+            const t = []; for (let i = ta; i <= tb; i += ts) t.push(i);
+            mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color, width:width}, fill: 'none', visible:true})
           } else
           alert("No y(t) is found.");
         } else
@@ -382,12 +396,12 @@ function mlUpdateTraces() {
   }
 
   mlGlobal2.push(function(txt) { // scan txt for x(t) and y(t); called out of mlUpdateTraces(), cat'be local
-    var val = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-    if (val) {
-      const fx = to_jscript_expr(val[1]);
-      val = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-      if (val) {
-        const fy = to_jscript_expr(val[1]);
+    var v = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+    if (v) {
+      const fx = to_jscript_expr(v[1]);
+      v = txt.match(/\by\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+      if (v) {
+        const fy = to_jscript_expr(v[1]);
         return [fx, fy]
       } else
         alert("No y(t) is found.");
@@ -399,10 +413,10 @@ function mlUpdateTraces() {
 
   mlTraces.push({x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
   mlPlayButtnTxt();
-	mlExtraTraces();
+  mlExtraTraces();
 
-	document.getElementById('title').innerHTML = displaytitle();
-	document.getElementById('echo').innerHTML = displaytext();
+  document.getElementById('title').innerHTML = displaytitle();
+  document.getElementById('echo').innerHTML = displaytext();
 }
 
 mlUpdateTraces();
@@ -425,7 +439,7 @@ function mlAnimatePlot() {
   l = Number(mlCtrll.value);
   t = []; for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
   T = t[t.length - 1];
-  if (true) {const t = T; X = eval(mlFx); Y = eval(mlFy)};
+  {const t = T; X = eval(mlFx); Y = eval(mlFy)};
 
   // has any control changed?
   mlNewCs = [p, a, A, B, C, D, c, d, e, g, i, j, k, l];
