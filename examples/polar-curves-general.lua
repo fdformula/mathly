@@ -4,7 +4,8 @@ jcode = [[
       'Plot at most 5 curves. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra curve? Use T, X or Y like t=[0,T], t = [-T,T+pi], and t=[0,X].",
       "T (X, or Y) is the t (x or y) value of the point being plotted on the main curve.",
-      "Higher resolution increases smoothness, but needs more computing power."
+      "Higher resolution increases smoothness, but needs more computing power.",
+      "Color can be the name of a color or a color's hex code."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -20,20 +21,34 @@ jcode = [[
         const x = [0, 1, 2];
         mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
       } else {
-        var val = txt.match(/\br\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
-        if (val) {
-          const str = '(' + to_jscript_expr(val[1]) + ')*';
+        var v = txt.match(/\br\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
+        if (v) {
+          const str = '(' + to_jscript_expr(v[1]) + ')*';
           const fx = str + 'Math.cos(t)', fy = str + 'Math.sin(t)';
           var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution;
-          val = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
-          if (val) {
-            ta = eval(to_jscript_expr(val[2])); tb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-            val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-            if (val) reso = Math.abs(Number(val[1]));
+          v = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+          if (v) {
+            ta = eval(to_jscript_expr(v[2])); tb = eval(to_jscript_expr(v[3])); reso = mlResolution;
+            v = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+            if (v) reso = Math.abs(Number(v[1]));
             ts = (tb - ta) / reso
           }
-          const t = []; for (let i = ta; i < tb; i += ts) t.push(i);
-          mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+          v = txt.match(/\bcolor\s*=\s*([^,]+)/);
+
+          var c;
+          if (v)
+            c = v[1];
+          else {
+            v = txt.match(/\bcolor\s*=\s*(#[^,\s]+)/);
+            if (v) c = v[1]
+          }
+          if (c.length > 0) color = c.replace(/\s+/g, ' ').trim();
+          var width = 2;
+          v = txt.match(/\bwidth\s*=\s*[+-]{0,1}([\d]*\.{0,1}\d*)/);
+          if (v) {width = Number(v[1]); if (width == 0) width = 2}
+
+          const t = []; for (let i = ta; i <= tb; i += ts) t.push(i);
+          mlTraces.push({x:t.map(t => eval(fx)), y:t.map(t => eval(fy)), mode:"lines", line:{simplify:false, color:color, width:width}, fill: 'none', visible:true})
         } else
   				alert("No polar function r(t) is found.")
       }
@@ -51,10 +66,10 @@ opts = {
   t = {0, 2*pi}, p = { default = 1, stop = true },
   xrange = {-6, 6}, yrange = {-6, 6}, resolution=5000,
   a = {textbox = true, default = '2*cos(3*t)', label = 'r(t)'},
-  A = {textbox = true, default = '// r(t) = 2*cos(3*t) + 1, t = [0, T], resolution = 200', label = 'Polar curve<sub>2</sub>'},
-  B = {textbox = true, default = '// r(t) = 2*cos(3*t) + 2, t = [0, 2*pi], resolution = 200', label = 'Polar curve<sub>3</sub>'},
-  C = {textbox = true, default = '-- r(t) = 2*cos(3*t) + 3, t = [-T, T], resolution = 200', label = 'Polar curve<sub>4</sub>'},
-  D = {textbox = true, default = '// r(t) = 2*cos(3*t) + 4, t = [0, T+pi], resolution = 200', label = 'Polar curve<sub>5</sub>'},
+  A = {textbox = true, default = '// r(t) = 2*cos(3*t) + 1, t = [0, T], color=red, width=2, resolution = 200', label = 'Polar curve<sub>2</sub>'},
+  B = {textbox = true, default = '// r(t) = 2*cos(3*t) + 2, t = [0, 2*pi], color=#7f7f7f, width=2, resolution = 200', label = 'Polar curve<sub>3</sub>'},
+  C = {textbox = true, default = '-- r(t) = 2*cos(3*t) + 3, t = [-T, T], color=blue, width=2, resolution = 200', label = 'Polar curve<sub>4</sub>'},
+  D = {textbox = true, default = '// r(t) = 2*cos(3*t) + 4, t = [0, T+pi], color=orange, width=2, resolution = 200', label = 'Polar curve<sub>5</sub>'},
   d = {textbox = true, default = 'trange=[0, 2*pi], xrange=[-6, 6], yrange=[-6, 6], resolution=500', label = 'Ranges'},
   e = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   f = {checkbox = true, default = true, label = 'Square'},

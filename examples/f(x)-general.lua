@@ -4,7 +4,8 @@ jcode = [[
       'Plot at most 5 functions. Add/delete // or -- and hit Enter to hide/show an extra curve.',
       "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
       "X is the x value of the present point being plotted for the main function.",
-      "Higher resolution increases smoothness, but needs more computing power."
+      "Higher resolution increases smoothness, but needs more computing power.",
+      "Color can be the name of a color or a color's hex code."
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -20,19 +21,33 @@ jcode = [[
         const x = [0, 1, 2];
         mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
       } else {
-        var val = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
-        if (val) {
-          const f = to_jscript_expr(val[1]);
+        var v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
+        if (v) {
+          const f = to_jscript_expr(v[1]);
           var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
-          val = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
-          if (val) {
-            xa = eval(to_jscript_expr(val[2])); xb = eval(to_jscript_expr(val[3])); reso = mlResolution;
-            val = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
-            if (val) reso = Math.abs(Number(val[1]));
+          v = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
+          if (v) {
+            xa = eval(to_jscript_expr(v[2])); xb = eval(to_jscript_expr(v[3])); reso = mlResolution;
+            v = txt.match(/resolution\s*=\s*([+-]{0,1}\d+)/);
+            if (v) reso = Math.max(20, Math.abs(Number(v[1])));
             xs = (xb - xa) / reso
           }
-          const x = []; for (let i = xa; i < xb; i += xs) x.push(i);
-          mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color}, fill: 'none', visible:true})
+
+          v = txt.match(/\bcolor\s*=\s*([^,]+)/);
+          var c;
+          if (v)
+            c = v[1];
+          else {
+            v = txt.match(/\bcolor\s*=\s*(#[^,\s]+)/);
+            if (v) c = v[1]
+          }
+          if (c.length > 0) color = c.replace(/\s+/g, ' ').trim();
+          var width = 2;
+          v = txt.match(/\bwidth\s*=\s*[+-]{0,1}([\d]*\.{0,1}\d*)/);
+          if (v) {width = Number(v[1]); if (width == 0) width = 2}
+
+          const x = []; for (let i = xa; i <= xb; i += xs) x.push(i);
+          mlTraces.push({x:x, y:x.map(x => eval(f)), mode:"lines", line:{simplify:false, color:color, width:width}, fill: 'none', visible:true})
         } else
   				alert("No y(x) is found.")
       }
@@ -49,10 +64,10 @@ fstr = '@(x) x^2'
 opts = {
   xrange = {-6, 6}, yrange = {-36, 36}, p = { default = 1, stop = true },
   a = {textbox = true, default = 'x^2', label = 'f(x)'},
-  A = {textbox = true, default = '-- y(x) = 8*cos(x), x = [-2*pi, X], resolution = 200', label = 'Function<sub>2</sub>'},
-  B = {textbox = true, default = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], resolution = 100', label = 'Function<sub>3</sub>'},
-  C = {textbox = true, default = '// y(x) = exp(x), x = [-4, 6], resolution = 200', label = 'Function<sub>4</sub>'},
-  D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.001, abs(X)], resolution = 200', label = 'Function<sub>5</sub>'},
+  A = {textbox = true, default = '-- y(x) = 8*cos(x), x = [-2*pi, X], color=red, width=2, resolution = 200', label = 'Function<sub>2</sub>'},
+  B = {textbox = true, default = '// y(x) = sqrt(16 - x^2), x = [-abs(X), abs(X)], color=#7f7f7f, width=2, resolution = 100', label = 'Function<sub>3</sub>'},
+  C = {textbox = true, default = '// y(x) = exp(x), x = [-4, 6], color=blue, width=2, resolution = 200', label = 'Function<sub>4</sub>'},
+  D = {textbox = true, default = '// y(x) = 20*log(x), x = [0.001, abs(X)], color=orange, width=2, resolution = 200', label = 'Function<sub>5</sub>'},
   b = {textbox = true, default = 'xrange=[-6, 6], yrange=[-36, 36], resolution=500', label = 'Ranges'},
   c = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   d = {checkbox = true, default = false, label = 'Square'},
