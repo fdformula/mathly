@@ -1488,7 +1488,7 @@ seq = range -- R
 --// find and return the zero/root of function f on specified interval
 function fzero(f, intv, tol) -- matlab
 	if type(f) == 'string' then f = ff(f) end
-	if type(intv) == 'number' then intv = {intv - 1, intv + 1} end
+	if type(intv) == 'number' then intv = {intv - 0.5, intv + 0.5} end
 	if type(f) ~= 'function' or type(intv) ~= 'table' then
 		error('fzero(f, interval): f must be a function, and interval must be specified.')
 	end
@@ -1500,7 +1500,7 @@ function fzero(f, intv, tol) -- matlab
 		error('fzero(f, {a, b} ...): f(x) must have different signs at x=a and x=b.')
 	end
 
-	tol = tol or eps
+	tol = tol or eps*100
 	if tol < 0 then tol = -tol end
 	local mid, fmid
 	repeat
@@ -1510,7 +1510,7 @@ function fzero(f, intv, tol) -- matlab
 		else
 			b = mid
 		end
-	until math.abs(fmid) < eps or b - a < tol
+	until math.abs(fmid) < tol or b - a < tol
 	return mid
 end
 
