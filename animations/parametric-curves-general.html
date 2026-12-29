@@ -348,10 +348,9 @@ function mlUpdateTraces() {
   function mlExtraTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
-      if (hide) {
-        const x = [0, 1, 2];
+      if (hide)
         mlTraces.push({x:[0, 1], y:[0, 1], mode:"lines", visible:false})
-      } else {
+      else {
         var v = txt.match(/\bx\s*\(\s*t\s*\)\s*=\s*([^,]+)/)
         if (v) {
           const fx = to_jscript_expr(v[1]);
