@@ -3062,7 +3062,7 @@ input:focus {outline:none;}
 	for i = 1, #last do
 		c, js = last[i], 1
 		if i % 5 == 1 then
-			if i > 5 then top = top + 1; file:write('</div>\n') end
+			if i > 5 then top = top + 30; file:write('</div>\n') end
 			file:write('<div style="position:absolute;left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;">')
 		end
 		if opts[c] and opts[c].checkbox then
