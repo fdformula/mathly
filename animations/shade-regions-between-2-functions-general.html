@@ -394,7 +394,7 @@ function mlUpdateTraces() {
     			v = txt.match(/[,;]\s*(.*)$/);
     			if (!v) break; txt = v[1]
         } else {
-          alert('Poor format found in provided ' + (pointq? 'points' : 'labels.'));
+          if (idx == 0) alert('Poor format found in provided ' + (pointq? 'points' : 'labels.'));
           break
         }
       }
