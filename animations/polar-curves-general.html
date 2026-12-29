@@ -27,7 +27,7 @@ input:focus {outline:none;}
 </style>
 </head>
 <body>
-<div id=mlDiv style="width:680px;height:544px;display:inline-block;top:290px;position:absolute;"></div>
+<div id=mlDiv style="width:680px;height:544px;display:inline-block;top:320px;position:absolute;"></div>
 <span id=title style="width:680px;left:0px;display:block;text-align:center;">&nbsp;</span>
 <!-- controls -->
 <button id='mlPlayButtn' type="button" onclick="mlPlay()" style="width:68px;left:436px;top:60px;position:absolute">Pause</button>
@@ -112,8 +112,13 @@ input:focus {outline:none;}
 	<option value=23>square-dot</option>
 	<option value=24>diamond-open-dot</option>
 </select>
+&nbsp; &nbsp; &nbsp;</div>
+<div style="position:absolute;left:160px;top:360px;"><label class="no-style"><input type="checkbox" id="mlCtrlm" checked>X ticks</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrln" checked>Y ticks</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlu" checked>X grids</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlv" checked>Y grids</label>
 </div>
-<span id=echo style="left:74px;top:360px;position:absolute">&nbsp;</span>
+<span id=echo style="left:74px;top:390px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Polar Curves: r = r(t)</h3>"}
@@ -309,6 +314,10 @@ var mlCtrli = document.getElementById('mlCtrli');
 var mlCtrlj = document.getElementById('mlCtrlj');
 var mlCtrlk = document.getElementById('mlCtrlk');
 var mlCtrll = document.getElementById('mlCtrll');
+var mlCtrlm = document.getElementById('mlCtrlm');
+var mlCtrln = document.getElementById('mlCtrln');
+var mlCtrlu = document.getElementById('mlCtrlu');
+var mlCtrlv = document.getElementById('mlCtrlv');
 mlCtrlp.value = 1;
 var p = 1;
 mlCtrla.value = '2*cos(3*t)';
@@ -337,6 +346,14 @@ mlCtrlk.value = 1;
 var k = 1;
 mlCtrll.value = 1;
 var l = 1;
+mlCtrlm.checked = true;
+var m = true;
+mlCtrln.checked = true;
+var n = true;
+mlCtrlu.checked = true;
+var u = true;
+mlCtrlv.checked = true;
+var v = true;
 
 var mltMin = 0, mltMax = 6.2831853071795862;
 var mltStep = (mltMax - mltMin) / mlResolution;
@@ -422,7 +439,7 @@ function mlUpdateTraces() {
 
 mlUpdateTraces();
 
-var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
   if (mlAutoPlayq) {
@@ -438,14 +455,18 @@ function mlAnimatePlot() {
   j = Number(mlCtrlj.value);
   k = Number(mlCtrlk.value);
   l = Number(mlCtrll.value);
+  m = mlCtrlm.checked;
+  n = mlCtrln.checked;
+  u = mlCtrlu.checked;
+  v = mlCtrlv.checked;
   t = []; for (let i = mltMin; i <= p * (mltMax - mltMin) + mltMin; i += mltStep) t.push(i);
   T = t[t.length - 1];
   {const t = T; X = eval(mlFx); Y = eval(mlFy)};
 
   // has any control changed?
-  mlNewCs = [p, a, A, B, C, D, d, e, f, g, i, j, k, l];
+  mlNewCs = [p, a, A, B, C, D, d, e, f, g, i, j, k, l, m, n, u, v];
   var cq = false; // any change?
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 18; i++) {
     if (typeof mlNewCs[i] === "string")
       cq = mlOldCs[i] != mlNewCs[i];
     else
@@ -481,6 +502,10 @@ document.getElementById("mlCtrlj").addEventListener("change", function() {change
 document.getElementById("mlCtrlk").addEventListener("change", function() {change_symbol(mlCtrlk.value); k = this.value});
 document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
 mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value); document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
+document.getElementById("mlCtrlm").addEventListener("change", function() {show_xaxis_ticklabels(mlCtrlm.checked); m = this.checked});
+document.getElementById("mlCtrln").addEventListener("change", function() {show_yaxis_ticklabels(mlCtrln.checked); n = this.checked});
+document.getElementById("mlCtrlu").addEventListener("change", function() {show_xgrid(mlCtrlu.checked); u = this.checked});
+document.getElementById("mlCtrlv").addEventListener("change", function() {show_ygrid(mlCtrlv.checked); v = this.checked});
 
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
