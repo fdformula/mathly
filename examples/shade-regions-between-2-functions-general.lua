@@ -2,12 +2,14 @@
 jcode = [[
   function displaytext() {
     const msg = [
-      'Shade at most 3 regions. Add/delete // or -- and hit Enter to unshade/shade a region.',
-      'Each curve must be of a function y(x).',
-      "Higher resolution increases smoothness, but needs more computing power.",
-      "Color can be the name of a color or a color's hex code.",
-      "A label text@(a, b) will place text at point (a, b). There are at most 18 labels.",
-      "A point red@(a, b) will place red point (a, b). There are at most 18 points.",
+      'Tips: Click this area to show tips.',
+      'Tips: Shade at most 3 regions.',
+      'Tips: Add/delete // or -- and hit Enter to unshade/shade a region.',
+      'Tips: Each curve must be of a function y(x).',
+      "Tips: Higher resolution increases smoothness, but needs more computing power.",
+      "Tips: Color can be <a href='https://www.w3schools.com/tags/ref_colornames.asp' target=_blank>the HTML name of a color or its hex code</a>.",
+      "Tips: A label text@(a, b) will place text at point (a, b). There are at most 18 labels.",
+      "Tips: A point red@(a, b) will place red point (a, b). There are at most 18 points.",
     ];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
     mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
@@ -15,6 +17,7 @@ jcode = [[
     if (first) mlGlobal1[0] = 1;
     return msg[first? 0 : (mlGlobal[0] % msg.length)]
   }
+  mlEchoer = displaytext;
 
   function curve(txt, color, width = 2) {
     var v = txt.match(/\bcolor\s*=\s*([^,;]+)/); // color, width, resolution
@@ -116,7 +119,7 @@ jcode = [[
     }
   }
 
-  function mlExtraTraces() {
+  function mlHandleTraces() {
     // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
     if (mlGlobal2.length == 0) {mlGlobal2.push(0); mlGlobal2.push(0);}
     mlGlobal2[0] = curve(a, '#ff7f0e', l); // curve 0

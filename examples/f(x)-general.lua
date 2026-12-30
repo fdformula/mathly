@@ -1,11 +1,13 @@
 jcode = [[
   function displaytext() {
     const m = [
-      'Plot at most 5 functions. Add/delete // or -- and hit Enter to hide/show an extra curve.',
-      "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
-      "X is the x value of the present point being plotted for the main function.",
-      "Higher resolution increases smoothness, but needs more computing power.",
-      "Color can be the name of a color or a color's hex code."
+      'Tips: Click this area to show tips.',
+      'Tips: Plot at most 5 functions.',
+      'Tips: Add/delete // or -- and hit Enter to hide/show an extra curve.',
+      "Tips: Animate an extra function? Use X as in x=[0,X] and x = [-X,X+pi].",
+      "Tips: X is the x value of the present point being plotted for the main function.",
+      "Tips: Higher resolution increases smoothness, but needs more computing power.",
+      "Tips: Color can be <a href='https://www.w3schools.com/tags/ref_colornames.asp' target=_blank>the HTML name of a color or its hex code</a>.",
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -14,7 +16,9 @@ jcode = [[
     if (first) mlGlobal1[0] = 1;
     return m[first? 0 : (mlGlobal[0] % m.length)]
   }
-  function mlExtraTraces() {
+  mlEchoer = displaytext;
+
+  function mlHandleTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
       if (hide)
