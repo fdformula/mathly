@@ -336,7 +336,7 @@ function mlUpdateTraces() {
     if (v) {
       const px = eval(to_jscript_expr(v[2])), py = eval(to_jscript_expr(v[3]));
       var lbl = v[1].trim().replace(/\s+/, ' ');
-			mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},hoverinfo:'skip',visible:true});
+			mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},fill:'none',hoverinfo:'skip',visible:true});
     }
 
     v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,;]+)/);
@@ -397,9 +397,9 @@ function mlUpdateTraces() {
           lbl = v[1].trim().replace(/\s+/g, ' ');
           txt =  v[4];
           if (pointq)
-    			  mlTraces.push({x:[px],y:[py],mode:'markers',marker:{color:lbl,size:size},hoverinfo:'skip',visible:true});
+    			  mlTraces.push({x:[px],y:[py],mode:'markers',marker:{color:lbl,size:size},hoverinfo:'skip',fill:'none',visible:true});
     		  else
-    			  mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},hoverinfo:'skip',visible:true});
+    			  mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},fill:'none',hoverinfo:'skip',visible:true});
     			idx++;
     			v = txt.match(/[,;]\s*(.*)$/);
     			if (!v) break; txt = v[1]
@@ -429,8 +429,8 @@ function mlUpdateTraces() {
 
     // plot axes. not gentle but works
     const axes = mlCtrlg.checked;
-    mlTraces.push({x:[mlxMin,mlyMax],y:[0,0],mode:'lines',line:{color:'black',width:1},showlegend:false,hoverinfo:'skip',visible:axes});
-    mlTraces.push({x:[0,0],y:[mlyMin,mlyMax],mode:'lines',line:{color:'black',width:1},showlegend:false,hoverinfo:'skip',visible:axes});
+    mlTraces.push({x:[mlxMin,mlyMax],y:[0,0],mode:'lines',line:{color:'black',width:1},showlegend:false,hoverinfo:'skip',fill:'none',visible:axes});
+    mlTraces.push({x:[0,0],y:[mlyMin,mlyMax],mode:'lines',line:{color:'black',width:1},showlegend:false,hoverinfo:'skip',fill:'none',visible:axes});
   }
   // ^^^^^ user's javascript ^^^^^
 
