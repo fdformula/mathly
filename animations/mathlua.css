@@ -1,0 +1,13 @@
+html{background-color:#ffffff;}
+body{background:#ffffff;color:#000000;font-family:Arial, Arial, sans-serif;text-align:justify;line-height:1.25;margin:16px auto;padding:32px;border:solid #ccc 1px;border-radius:20px;width:98%;}
+a{text-decoration:none;color:#000000;}
+pre{margin:25px;padding:10px;overflow-x:auto;color:#000000;font-family:Consolas,"Courier New",monospace;line-height:1.7;tab-size:4}
+code{font-family:Consolas,"Courier New",monospace;}
+table{border:none;border-collapse:collapse;margin:28px;}
+td{text-align:left;vertical-align:top;padding-top:10px;}
+p{margin:25px;text-align:left;}
+ol{margin:20px;}
+li{text-align:left;}
+img{background-color:white;}
+h1, h2, h3{text-align:left;}
+*{box-sizing:border-box}
