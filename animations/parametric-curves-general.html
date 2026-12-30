@@ -36,19 +36,19 @@ input:focus {outline:none;}
 <label for="mlCtrlp" style='top:60px;'>Play:</label>
 <input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:144px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:365px;top:60px;position:absolute">&nbsp;</span>
 <label for=mlCtrla style="top:90px;">x(t), y(t):</label>
-<input type=text id=mlCtrla style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlForma><input type=text id=mlCtrla style="left:144px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrlA style="top:120px;">ParaCurve<sub>2</sub>:</label>
-<input type=text id=mlCtrlA style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormA><input type=text id=mlCtrlA style="left:144px;top:120px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrlB style="top:150px;">ParaCurve<sub>3</sub>:</label>
-<input type=text id=mlCtrlB style="left:144px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormB><input type=text id=mlCtrlB style="left:144px;top:150px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrlC style="top:180px;">ParaCurve<sub>4</sub>:</label>
-<input type=text id=mlCtrlC style="left:144px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormC><input type=text id=mlCtrlC style="left:144px;top:180px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrlD style="top:210px;">ParaCurve<sub>5</sub>:</label>
-<input type=text id=mlCtrlD style="left:144px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormD><input type=text id=mlCtrlD style="left:144px;top:210px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrlc style="top:240px;">Ranges:</label>
-<input type=text id=mlCtrlc style="left:144px;top:240px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormc><input type=text id=mlCtrlc style="left:144px;top:240px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <label for=mlCtrld style="top:270px;">Size:</label>
-<input type=text id=mlCtrld style="left:144px;top:270px;width:462px;" title="Hit Enter to confirm new input."></input>
+<form id=mlFormd><input type=text id=mlCtrld style="left:144px;top:270px;width:462px;" title="Hit Enter to confirm new input."></input></form>
 <button type="button" title="Previous value" onclick="mllNext(-1)" style="width:48px;left:420px;top:300px;position:absolute">Prev</button>
 <button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:300px;position:absolute">Next</button>
 <label for="mlCtrll" style='top:300px;'>Line width:</label>
@@ -512,13 +512,13 @@ document.getElementById("mlCtrlm").addEventListener("change", function() {show_x
 document.getElementById("mlCtrln").addEventListener("change", function() {show_yaxis_ticklabels(mlCtrln.checked); n = this.checked});
 document.getElementById("mlCtrlu").addEventListener("change", function() {show_xgrid(mlCtrlu.checked); u = this.checked});
 document.getElementById("mlCtrlv").addEventListener("change", function() {show_ygrid(mlCtrlv.checked); v = this.checked});
-document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {a = mlCtrla.value; [mlFx, mlFy] = mlGlobal2[0](a); }});
-document.getElementById("mlCtrlA").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {A = mlCtrlA.value; }});
-document.getElementById("mlCtrlB").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {B = mlCtrlB.value; }});
-document.getElementById("mlCtrlC").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {C = mlCtrlC.value; }});
-document.getElementById("mlCtrlD").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {D = mlCtrlD.value; }});
-document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {c = mlCtrlc.value; update_ranges(c, true, e); }});
-document.getElementById("mlCtrld").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.key === "Next" || e.key === "Send" || e.key === "Done" || e.key === "Go" || e.key === "Search") {d = mlCtrld.value; update_size(d); }});
+document.getElementById("mlForma").addEventListener("submit", function(e) {e.preventDefault();a = mlCtrla.value; [mlFx, mlFy] = mlGlobal2[0](a); });
+document.getElementById("mlFormA").addEventListener("submit", function(e) {e.preventDefault();A = mlCtrlA.value; });
+document.getElementById("mlFormB").addEventListener("submit", function(e) {e.preventDefault();B = mlCtrlB.value; });
+document.getElementById("mlFormC").addEventListener("submit", function(e) {e.preventDefault();C = mlCtrlC.value; });
+document.getElementById("mlFormD").addEventListener("submit", function(e) {e.preventDefault();D = mlCtrlD.value; });
+document.getElementById("mlFormc").addEventListener("submit", function(e) {e.preventDefault();c = mlCtrlc.value; update_ranges(c, true, e); });
+document.getElementById("mlFormd").addEventListener("submit", function(e) {e.preventDefault();d = mlCtrld.value; update_size(d); });
 document.getElementById("mlCtrle").addEventListener("change", function() {set_square_aspect_ratio(mlCtrle.checked); e = this.checked});
 document.getElementById("mlCtrli").addEventListener("change", function() {change_color(mlCtrli.value); i = this.value});
 document.getElementById("mlCtrlj").addEventListener("change", function() {change_dash(mlCtrlj.value); j = this.value});
