@@ -80,12 +80,11 @@ opts = {
     'pentagon', 'hexagon', 'octagon', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'arrow-bar-up', 'arrow-wide',
     'hash', 'circle-open', 'square-dot', 'diamond-open-dot'}},
   l = {0.1, 10, 0.1, default = 1, label = 'Line width'},
-
   m = {checkbox = true, default = true, label = 'X ticks'},
   n = {checkbox = true, default = true, label = 'Y ticks'},
   u = {checkbox = true, default = true, label = 'X grids'},
   v = {checkbox = true, default = true, label = 'Y grids'},
-  controls = 'aABCDbcdgijklmnuv',
+  controls = 'gmnuvaABCDbcdijkl',
   javascript = jcode,
   javascript_slider_events = {
     a = "mlFy = to_jscript_expr(a);",

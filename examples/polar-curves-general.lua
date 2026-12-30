@@ -86,7 +86,7 @@ opts = {
   n = {checkbox = true, default = true, label = 'Y ticks'},
   u = {checkbox = true, default = true, label = 'X grids'},
   v = {checkbox = true, default = true, label = 'Y grids'},
-  controls = 'aABCDdefgijklmnuv',
+  controls = 'gmnuvaABCDdefijkl',
   javascript = jcode,
   javascript_slider_events = {
     a = "a = a.trim(); mlCtrla.value = a; mlFx = to_jscript_expr('(' + a + ') * cos(t)'); mlFy = to_jscript_expr('(' + a + ') * sin(t)')",

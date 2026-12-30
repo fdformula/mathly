@@ -104,7 +104,7 @@ opts = {
   n = {checkbox = true, default = true, label = 'Y ticks'},
   u = {checkbox = true, default = true, label = 'X grids'},
   v = {checkbox = true, default = true, label = 'Y grids'},
-  controls = 'aABCDcdegijklmnuv',
+  controls = 'gmnuvaABCDcdegijkl',
   javascript = jcode,
   javascript_slider_events = {
     a = "[mlFx, mlFy] = mlGlobal2[0](a)",
