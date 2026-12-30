@@ -116,12 +116,16 @@ This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>e
 <li>Though it can be very rare, we can define a JavaScript function <code>initialize()</code> to do some operations before <code>animate(...)</code> or <code>manipulate(...)</code> plots a new frame.
 Because <code>displaytext()</code> is the last command for updating a frame, we can redefine the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
 
-<li>We can define a JavaScript function <code>mlExtraTraces()</code> to add extra traces, e.g., curves, points, and lines, for very special needs. It is called after the main curve (in <code>fstr</code>) and
+<li>We can define a JavaScript function <code>mlHandleTraces()</code> to handle traces, e.g., curves, points, and lines, for special needs. It is called after the main curve (in <code>fstr</code>) and
 other graphing objects in <code>enhancements</code> for, say, <code>animate(fstr, ...)</code>. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
-and See <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>.<br><br>
+and <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>.<br><br>
+
 &#x2713; Plotly.newPlot(..) and Plotly.react(..) can change the style, including colors, of traces. We had better just call Plotly.newPlot(..) once in the beginning with ALL possible traces
-collected in <code>mlTraces</code>. If we don't want to show a trace, simply set its property, visible, to false or arrange its data so that its graph is outside of the
-range.<br><br></li>
+collected in <code>mlTraces</code>. If we don't want to show a trace, simply set its property, visible, to false or arrange its data so that its graph is outside of the range.<br><br></li>
+
+<li>There is a (hidden) text window right above the image zone. We can define a function, displaytext(), that returns a text string to be shown in the window dynamically. The function is local, which is usually great.
+However, to use the window to show, say, tips for a MathLua app, we can assign a function for the purpose to a global variable, mlEchoer. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
+and <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>. Clicking the text in this window causes one call of mlEchoer().<br><br></li>
 </ol></p>
 
 <p>&#x2713; &nbsp; Let <code>animate</code> start playing an animation</p>
@@ -447,6 +451,10 @@ manipulate(fstr, opts)
 <tr><td><code>update_size(s)</code></td><td>Scan string s for information about the width and height of the region in which graphs are plotted, and update automatically if needed.</td></tr>
 <tr><td><code>set_square_aspect_ratio(b)</code></td><td>Set the square aspect ratio to 1 if <code>b = true</code>. Otherwise, it is removed.</td></tr>
 <tr><td><code>show_axes(b)</code></td><td>Show, if <code>b = true</code>, or hide axes.</td></tr>
+<tr><td><code>show_xaxis_ticklabels(b)</code></td><td>Show, if <code>b = true</code>, or hide x-axis ticklabels.</td></tr>
+<tr><td><code>show_yaxis_ticklabels(b)</code></td><td>Show, if <code>b = true</code>, or hide y-axis ticklabels.</td></tr>
+<tr><td><code>show_xgrid(b)</code></td><td>Show, if <code>b = true</code>, or hide x-axis grid lines.</td></tr>
+<tr><td><code>show_ygrid(b)</code></td><td>Show, if <code>b = true</code>, or hide y-axis grid lines.</td></tr>
 <tr><td><code>change_color(i)</code></td><td>Change the color of the (main) graph. It chooses the i-th color of the list of 'Aquamarine', 'Black', 'Blue', 'Brown', 'Cyan', etc.</td></tr>
 <tr><td><code>change_dash(i)</code></td><td>Change the line style of the (main) graph. It chooses the i-th color of the list of 'solid', 'dot', 'dash', 'longdash', 'dashdot', and 'longdashdot'.</td></tr>
 <tr><td><code>change_symbol(i)</code></td><td>Change the symbol for the (main) graph. It chooses the i-th color of the list of 'circle', 'square', 'diamond', 'cross', 'x', 'star', etc.</td></tr>
