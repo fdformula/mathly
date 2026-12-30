@@ -3078,14 +3078,14 @@ input:focus {outline:none;}
 		if i < #last then file:write('&nbsp; &nbsp; &nbsp;') else file:write('</div>\n'); top = top + 30 end
 	end
 
-	s = '<span id=echo style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
+	s = '<span id=mlEcho style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>\n'
 	file:write(fmt(s, 74, top))
 	file:write(fmt([[
 <script type="text/javascript">
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "%s"}
 function displaytext(){return ""}
-function mlExtraTraces(){}
+function mlHandleTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [],]], title or ''))
 	file:write(' mlMode = "lines", mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
@@ -3158,10 +3158,10 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	file:write(
 		"var mlTraces = [];\nvar mlxMin = " .. Xr1 .. ", mlxMax = " .. Xr2 .. ", mlxStep = " .. ((xr[2] - xr[1])/resolution) ..
 		";\nvar mlyMin = " .. yr[1] .. ", mlyMax = " .. yr[2] ..
-		";\nvar mlResolution = " .. resolution .. ";\n\n")
+		";\nvar mlResolution = " .. resolution .. ";\n\nvar mlEchoer = null;\nconst mlEcho = document.getElementById('mlEcho');\n\n")
 
 	for i = 1, #cs do
-		file:write(fmt("var mlCtrl%s = document.getElementById('mlCtrl%s');\n", cs[i], cs[i]))
+		file:write("const mlCtrl" .. cs[i] .. " = document.getElementById('mlCtrl" .. cs[i] .. "');\n")
 	end
 
 	for i = 1, #cs do -- values of controls
@@ -3224,10 +3224,10 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
 	file:write([[
-  mlExtraTraces();
+  mlHandleTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
-  document.getElementById('echo').innerHTML = displaytext();
+  mlEcho.innerHTML = displaytext()
 }
 
 mlUpdateTraces();
@@ -3321,6 +3321,7 @@ mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl
 		end
 	end
 	file:write([[
+mlEcho.addEventListener("click", function(e) {if (typeof mlEchoer === 'function') mlEcho.innerHTML = mlEchoer()});
 
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
