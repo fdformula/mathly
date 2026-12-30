@@ -2769,7 +2769,7 @@ local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y,
 		if opts[c] ~= nil then
 			if type(opts[c]) ~= 'table' then error('Range of ' .. c .. ' is invalid.') end
 			local i = #cs + 1
-			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c
+			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c; if opts[c].checkbox or opts[c].listbox then _anmt_cs_labels[i] = c end
 			rs[i] = opts[c]
 			if _is_slider(c, opts) then
 				if rs[i][3] == nil then rs[i][3] = qq(rs[i][1] > rs[i][2], -1, 1) end
