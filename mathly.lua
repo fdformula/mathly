@@ -3085,7 +3085,7 @@ input:focus {outline:none;}
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "%s"}
 function displaytext(){return ""}
-function mlHandleTraces(){}
+function mlExtraWorkOnTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [],]], title or ''))
 	file:write(' mlMode = "lines", mlWidth = ' .. w .. ', mlHeight = ' .. h .. ';\n\n')
@@ -3224,7 +3224,7 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	_amnt_write_traces(cs, opts, tr, file, xexpr, jxexpr, jyexpr, enhancements)
 	if _anmt_animateq then file:write("  mlPlayButtnTxt();\n") end
 	file:write([[
-  mlHandleTraces();
+  mlExtraWorkOnTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
   mlEcho.innerHTML = displaytext()
