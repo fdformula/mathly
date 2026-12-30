@@ -119,7 +119,7 @@ This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>e
 <li>Though it can be very rare, we can define a JavaScript function <code>initialize()</code> to do some operations before <code>animate(...)</code> or <code>manipulate(...)</code> plots a new frame.
 Because <code>displaytext()</code> is the last command for updating a frame, we can define the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
 
-<li>We can define a JavaScript function <code>mlHandleTraces()</code> to handle traces, e.g., curves, points, and lines, for special needs. It is called after the main curve (in <code>fstr</code>) and
+<li>We can define a JavaScript function, <code>mlExtraWorkOnTraces()</code>, to add extra work on traces, e.g., curves, points, and lines, for special needs. It is called after the main curve (in <code>fstr</code>) and
 other graphing objects in <code>enhancements</code> for, say, <code>animate(fstr, ...)</code>. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
 and <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>.<br><br>
 
