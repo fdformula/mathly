@@ -53,8 +53,13 @@ input:focus {outline:none;}
 <button type="button" title="Next value" onclick="mllNext(1)" style="width:48px;left:471px;top:300px;position:absolute">Next</button>
 <label for="mlCtrll" style='top:300px;'>Line width:</label>
 <input type="range" id="mlCtrll" min="0.1" max="10" value="0.1" style='left:144px;top:300px;' step="0.1"></input><span id="mlCtrllvalue" style="left:365px;top:300px;position:absolute">&nbsp;</span>
-<div style="position:absolute;left:144px;top:330px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
-&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlg" checked>Axes</label>
+<div style="position:absolute;left:144px;top:330px;"><label class="no-style"><input type="checkbox" id="mlCtrlg" checked>Axes</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlm" checked>X ticks</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrln" checked>Y ticks</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlu" checked>X grids</label>
+&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlv" checked>Y grids</label>
+&nbsp; &nbsp; &nbsp;</div>
+<div style="position:absolute;left:144px;top:360px;"><label class="no-style"><input type="checkbox" id="mlCtrld" checked>Square</label>
 &nbsp; &nbsp; &nbsp;<select id=mlCtrli size=1 style="width:80px;flex-shrink:0;">
 	<option value=1 selected>Color</option>
 	<option value=2>Aquamarine</option>
@@ -112,11 +117,6 @@ input:focus {outline:none;}
 	<option value=23>square-dot</option>
 	<option value=24>diamond-open-dot</option>
 </select>
-&nbsp; &nbsp; &nbsp;</div>
-<div style="position:absolute;left:144px;top:360px;"><label class="no-style"><input type="checkbox" id="mlCtrlm" checked>X ticks</label>
-&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrln" checked>Y ticks</label>
-&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlu" checked>X grids</label>
-&nbsp; &nbsp; &nbsp;<label class="no-style"><input type="checkbox" id="mlCtrlv" checked>Y grids</label>
 </div>
 <span id=echo style="left:74px;top:390px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
@@ -300,6 +300,11 @@ var mlyMin = -36, mlyMax = 36;
 var mlResolution = 500;
 
 var mlCtrlp = document.getElementById('mlCtrlp');
+var mlCtrlg = document.getElementById('mlCtrlg');
+var mlCtrlm = document.getElementById('mlCtrlm');
+var mlCtrln = document.getElementById('mlCtrln');
+var mlCtrlu = document.getElementById('mlCtrlu');
+var mlCtrlv = document.getElementById('mlCtrlv');
 var mlCtrla = document.getElementById('mlCtrla');
 var mlCtrlA = document.getElementById('mlCtrlA');
 var mlCtrlB = document.getElementById('mlCtrlB');
@@ -308,17 +313,22 @@ var mlCtrlD = document.getElementById('mlCtrlD');
 var mlCtrlb = document.getElementById('mlCtrlb');
 var mlCtrlc = document.getElementById('mlCtrlc');
 var mlCtrld = document.getElementById('mlCtrld');
-var mlCtrlg = document.getElementById('mlCtrlg');
 var mlCtrli = document.getElementById('mlCtrli');
 var mlCtrlj = document.getElementById('mlCtrlj');
 var mlCtrlk = document.getElementById('mlCtrlk');
 var mlCtrll = document.getElementById('mlCtrll');
-var mlCtrlm = document.getElementById('mlCtrlm');
-var mlCtrln = document.getElementById('mlCtrln');
-var mlCtrlu = document.getElementById('mlCtrlu');
-var mlCtrlv = document.getElementById('mlCtrlv');
 mlCtrlp.value = 1;
 var p = 1;
+mlCtrlg.checked = true;
+var g = true;
+mlCtrlm.checked = true;
+var m = true;
+mlCtrln.checked = true;
+var n = true;
+mlCtrlu.checked = true;
+var u = true;
+mlCtrlv.checked = true;
+var v = true;
 mlCtrla.value = 'x^2';
 var a = 'x^2';
 mlCtrlA.value = '-- y(x) = 8*cos(x), x = [-2*pi, X], color=red, width=2, resolution = 200';
@@ -335,8 +345,6 @@ mlCtrlc.value = 'width=680, height=544';
 var c = 'width=680, height=544';
 mlCtrld.checked = false;
 var d = false;
-mlCtrlg.checked = true;
-var g = true;
 mlCtrli.value = 1;
 var i = 1;
 mlCtrlj.value = 1;
@@ -345,14 +353,6 @@ mlCtrlk.value = 1;
 var k = 1;
 mlCtrll.value = 1;
 var l = 1;
-mlCtrlm.checked = true;
-var m = true;
-mlCtrln.checked = true;
-var n = true;
-mlCtrlu.checked = true;
-var u = true;
-mlCtrlv.checked = true;
-var v = true;
 
 var mltMin = -6, mltMax = 6;
 var mltStep = (mltMax - mltMin) / mlResolution;
@@ -438,7 +438,7 @@ function mlUpdateTraces() {
 
 mlUpdateTraces();
 
-var mlNewCs = [], mlOldCs = [9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999, 9999999];
+var mlNewCs = [], mlOldCs = [9999999, 9999999, 9999999, 9999999, 9999999, 9999999, "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", "!!!", 9999999, 9999999, 9999999, 9999999, 9999999];
 
 function mlAnimatePlot() {
   if (mlAutoPlayq) {
@@ -448,22 +448,22 @@ function mlAnimatePlot() {
     document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
   }
   p = Number(mlCtrlp.value);
-  d = mlCtrld.checked;
   g = mlCtrlg.checked;
-  i = Number(mlCtrli.value);
-  j = Number(mlCtrlj.value);
-  k = Number(mlCtrlk.value);
-  l = Number(mlCtrll.value);
   m = mlCtrlm.checked;
   n = mlCtrln.checked;
   u = mlCtrlu.checked;
   v = mlCtrlv.checked;
+  d = mlCtrld.checked;
+  i = Number(mlCtrli.value);
+  j = Number(mlCtrlj.value);
+  k = Number(mlCtrlk.value);
+  l = Number(mlCtrll.value);
   x = []; for (let i = mlxMin; i <= p * (mlxMax - mlxMin) + mlxMin; i += mlxStep) x.push(i); t = x;
   X = x[x.length - 1];
   {const x = X; Y = eval(mlFy); T = x}
 
   // has any control changed?
-  mlNewCs = [p, a, A, B, C, D, b, c, d, g, i, j, k, l, m, n, u, v];
+  mlNewCs = [p, g, m, n, u, v, a, A, B, C, D, b, c, d, i, j, k, l];
   var cq = false; // any change?
   for (let i = 0; i < 18; i++) {
     if (typeof mlNewCs[i] === "string")
@@ -487,24 +487,24 @@ function mlAnimatePlot() {
 
 document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
 mlCtrlp.addEventListener("input", function() {document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value});
-document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter") {a = mlCtrla.value; mlFy = to_jscript_expr(a);; }});
-document.getElementById("mlCtrlA").addEventListener("keydown", function(e) {if (e.key === "Enter") {A = mlCtrlA.value; }});
-document.getElementById("mlCtrlB").addEventListener("keydown", function(e) {if (e.key === "Enter") {B = mlCtrlB.value; }});
-document.getElementById("mlCtrlC").addEventListener("keydown", function(e) {if (e.key === "Enter") {C = mlCtrlC.value; }});
-document.getElementById("mlCtrlD").addEventListener("keydown", function(e) {if (e.key === "Enter") {D = mlCtrlD.value; }});
-document.getElementById("mlCtrlb").addEventListener("keydown", function(e) {if (e.key === "Enter") {b = mlCtrlb.value; update_ranges(b, false, d);; }});
-document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter") {c = mlCtrlc.value; update_size(c);; }});
-document.getElementById("mlCtrld").addEventListener("change", function() {set_square_aspect_ratio(mlCtrld.checked);; d = this.checked});
 document.getElementById("mlCtrlg").addEventListener("change", function() {show_axes(mlCtrlg.checked);; g = this.checked});
+document.getElementById("mlCtrlm").addEventListener("change", function() {show_xaxis_ticklabels(mlCtrlm.checked); m = this.checked});
+document.getElementById("mlCtrln").addEventListener("change", function() {show_yaxis_ticklabels(mlCtrln.checked); n = this.checked});
+document.getElementById("mlCtrlu").addEventListener("change", function() {show_xgrid(mlCtrlu.checked); u = this.checked});
+document.getElementById("mlCtrlv").addEventListener("change", function() {show_ygrid(mlCtrlv.checked); v = this.checked});
+document.getElementById("mlCtrla").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {a = mlCtrla.value; mlFy = to_jscript_expr(a);; }});
+document.getElementById("mlCtrlA").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {A = mlCtrlA.value; }});
+document.getElementById("mlCtrlB").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {B = mlCtrlB.value; }});
+document.getElementById("mlCtrlC").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {C = mlCtrlC.value; }});
+document.getElementById("mlCtrlD").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {D = mlCtrlD.value; }});
+document.getElementById("mlCtrlb").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {b = mlCtrlb.value; update_ranges(b, false, d);; }});
+document.getElementById("mlCtrlc").addEventListener("keydown", function(e) {if (e.key === "Enter" || e.keyCode === 13) {c = mlCtrlc.value; update_size(c);; }});
+document.getElementById("mlCtrld").addEventListener("change", function() {set_square_aspect_ratio(mlCtrld.checked);; d = this.checked});
 document.getElementById("mlCtrli").addEventListener("change", function() {change_color(mlCtrli.value);; i = this.value});
 document.getElementById("mlCtrlj").addEventListener("change", function() {change_dash(mlCtrlj.value);; j = this.value});
 document.getElementById("mlCtrlk").addEventListener("change", function() {change_symbol(mlCtrlk.value);; k = this.value});
 document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
 mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value);; document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
-document.getElementById("mlCtrlm").addEventListener("change", function() {show_xaxis_ticklabels(mlCtrlm.checked); m = this.checked});
-document.getElementById("mlCtrln").addEventListener("change", function() {show_yaxis_ticklabels(mlCtrln.checked); n = this.checked});
-document.getElementById("mlCtrlu").addEventListener("change", function() {show_xgrid(mlCtrlu.checked); u = this.checked});
-document.getElementById("mlCtrlv").addEventListener("change", function() {show_ygrid(mlCtrlv.checked); v = this.checked});
 
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
