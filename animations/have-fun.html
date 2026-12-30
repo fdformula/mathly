@@ -37,12 +37,12 @@ input:focus {outline:none;}
 <input type="range" id="mlCtrlp" min="0" max="1" value="0" style='left:96px;top:60px;' step="0.01"></input><span id="mlCtrlpvalue" style="left:317px;top:60px;position:absolute">&nbsp;</span>
 <label for=mlCtrla style="top:90px;">Text:</label>
 <form id=mlForma><input type=text id=mlCtrla style="left:96px;top:90px;width:462px;" title="Hit Enter to confirm new input."></input></form>
-<span id=echo style="left:74px;top:120px;position:absolute">&nbsp;</span>
+<span id=mlEcho style="left:74px;top:120px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Have Fun!</h3>"}
 function displaytext(){return ""}
-function mlExtraTraces(){}
+function mlHandleTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 600, mlHeight = 250;
 
@@ -209,8 +209,11 @@ var mlxMin = 0, mlxMax = 100, mlxStep = 0.2;
 var mlyMin = -40, mlyMax = 128;
 var mlResolution = 500;
 
-var mlCtrlp = document.getElementById('mlCtrlp');
-var mlCtrla = document.getElementById('mlCtrla');
+var mlEchoer = null;
+const mlEcho = document.getElementById('mlEcho');
+
+const mlCtrlp = document.getElementById('mlCtrlp');
+const mlCtrla = document.getElementById('mlCtrla');
 mlCtrlp.value = 0;
 var p = 0;
 mlCtrla.value = 'Have Fun!';
@@ -259,47 +262,47 @@ function displaytext() {
   // ^^^^^ user's javascript ^^^^^
 
   mlTraces.push({x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)), mode:mlMode, line:{simplify:false, color:'white', width:1}, fill: 'none'});
-  mlTraces.push({x:[105 - mlGlobal[0]], y:[64 * ( 1 + f(0))], text:a.substring( 0,1), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Pink', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[1]], y:[64 * ( 1 + f(1))], text:a.substring( 1,2), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LimeGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[2]], y:[64 * ( 1 + f(2))], text:a.substring( 2,3), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'OliveDrab', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[3]], y:[64 * ( 1 + f(3))], text:a.substring( 3,4), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Gray', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[4]], y:[64 * ( 1 + f(4))], text:a.substring( 4,5), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkViolet', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[5]], y:[64 * ( 1 + f(5))], text:a.substring( 5,6), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'FireBrick', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[6]], y:[64 * ( 1 + f(6))], text:a.substring( 6,7), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'MediumSlateBlue', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[7]], y:[64 * ( 1 + f(7))], text:a.substring( 7,8), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Chartreuse', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[8]], y:[64 * ( 1 + f(8))], text:a.substring( 8,9), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkMagenta', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[9]], y:[64 * ( 1 + f(9))], text:a.substring( 9,10), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[10]], y:[64 * ( 1 + f(10))], text:a.substring( 10,11), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Silver', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[11]], y:[64 * ( 1 + f(11))], text:a.substring( 11,12), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightSalmon', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[12]], y:[64 * ( 1 + f(12))], text:a.substring( 12,13), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightPink', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[13]], y:[64 * ( 1 + f(13))], text:a.substring( 13,14), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'PeachPuff', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[14]], y:[64 * ( 1 + f(14))], text:a.substring( 14,15), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Black', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[15]], y:[64 * ( 1 + f(15))], text:a.substring( 15,16), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'CadetBlue', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[16]], y:[64 * ( 1 + f(16))], text:a.substring( 16,17), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Aquamarine', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[17]], y:[64 * ( 1 + f(17))], text:a.substring( 17,18), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Gainsboro', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[18]], y:[64 * ( 1 + f(18))], text:a.substring( 18,19), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Lime', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[19]], y:[64 * ( 1 + f(19))], text:a.substring( 19,20), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'MediumAquamarine', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[20]], y:[64 * ( 1 + f(20))], text:a.substring( 20,21), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkRed', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[21]], y:[64 * ( 1 + f(21))], text:a.substring( 21,22), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Cyan', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[22]], y:[64 * ( 1 + f(22))], text:a.substring( 22,23), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Pink', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[23]], y:[64 * ( 1 + f(23))], text:a.substring( 23,24), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'MediumSeaGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[24]], y:[64 * ( 1 + f(24))], text:a.substring( 24,25), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[25]], y:[64 * ( 1 + f(25))], text:a.substring( 25,26), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'MediumSeaGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[26]], y:[64 * ( 1 + f(26))], text:a.substring( 26,27), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Wheat', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[27]], y:[64 * ( 1 + f(27))], text:a.substring( 27,28), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Silver', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[28]], y:[64 * ( 1 + f(28))], text:a.substring( 28,29), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LimeGreen', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[29]], y:[64 * ( 1 + f(29))], text:a.substring( 29,30), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Cyan', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[30]], y:[64 * ( 1 + f(30))], text:a.substring( 30,31), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Green', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[31]], y:[64 * ( 1 + f(31))], text:a.substring( 31,32), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Aquamarine', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[32]], y:[64 * ( 1 + f(32))], text:a.substring( 32,33), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Gold', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[33]], y:[64 * ( 1 + f(33))], text:a.substring( 33,34), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'SaddleBrown', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[34]], y:[64 * ( 1 + f(34))], text:a.substring( 34,35), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Black', size:20.000000 }});
-  mlTraces.push({x:[105 - mlGlobal[35]], y:[64 * ( 1 + f(35))], text:a.substring( 35,36), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Teal', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[0]], y:[64 * ( 1 + f(0))], text:a.substring( 0,1), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Gray', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[1]], y:[64 * ( 1 + f(1))], text:a.substring( 1,2), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Navy', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[2]], y:[64 * ( 1 + f(2))], text:a.substring( 2,3), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'PeachPuff', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[3]], y:[64 * ( 1 + f(3))], text:a.substring( 3,4), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Crimson', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[4]], y:[64 * ( 1 + f(4))], text:a.substring( 4,5), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkOrange', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[5]], y:[64 * ( 1 + f(5))], text:a.substring( 5,6), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkSlateGray', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[6]], y:[64 * ( 1 + f(6))], text:a.substring( 6,7), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Gold', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[7]], y:[64 * ( 1 + f(7))], text:a.substring( 7,8), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkOrchid', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[8]], y:[64 * ( 1 + f(8))], text:a.substring( 8,9), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Blue', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[9]], y:[64 * ( 1 + f(9))], text:a.substring( 9,10), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightSalmon', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[10]], y:[64 * ( 1 + f(10))], text:a.substring( 10,11), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightSalmon', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[11]], y:[64 * ( 1 + f(11))], text:a.substring( 11,12), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Orchid', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[12]], y:[64 * ( 1 + f(12))], text:a.substring( 12,13), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Chartreuse', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[13]], y:[64 * ( 1 + f(13))], text:a.substring( 13,14), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'RoyalBlue', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[14]], y:[64 * ( 1 + f(14))], text:a.substring( 14,15), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Chartreuse', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[15]], y:[64 * ( 1 + f(15))], text:a.substring( 15,16), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkSlateGray', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[16]], y:[64 * ( 1 + f(16))], text:a.substring( 16,17), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'IndianRed', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[17]], y:[64 * ( 1 + f(17))], text:a.substring( 17,18), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'BurlyWood', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[18]], y:[64 * ( 1 + f(18))], text:a.substring( 18,19), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Green', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[19]], y:[64 * ( 1 + f(19))], text:a.substring( 19,20), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Olive', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[20]], y:[64 * ( 1 + f(20))], text:a.substring( 20,21), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkOliveGreen', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[21]], y:[64 * ( 1 + f(21))], text:a.substring( 21,22), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Aqua', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[22]], y:[64 * ( 1 + f(22))], text:a.substring( 22,23), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'SaddleBrown', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[23]], y:[64 * ( 1 + f(23))], text:a.substring( 23,24), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'BurlyWood', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[24]], y:[64 * ( 1 + f(24))], text:a.substring( 24,25), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'PaleGreen', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[25]], y:[64 * ( 1 + f(25))], text:a.substring( 25,26), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'DarkSalmon', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[26]], y:[64 * ( 1 + f(26))], text:a.substring( 26,27), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Aquamarine', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[27]], y:[64 * ( 1 + f(27))], text:a.substring( 27,28), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'ForestGreen', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[28]], y:[64 * ( 1 + f(28))], text:a.substring( 28,29), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'LightSalmon', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[29]], y:[64 * ( 1 + f(29))], text:a.substring( 29,30), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Khaki', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[30]], y:[64 * ( 1 + f(30))], text:a.substring( 30,31), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Coral', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[31]], y:[64 * ( 1 + f(31))], text:a.substring( 31,32), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'MediumBlue', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[32]], y:[64 * ( 1 + f(32))], text:a.substring( 32,33), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Chocolate', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[33]], y:[64 * ( 1 + f(33))], text:a.substring( 33,34), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'SteelBlue', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[34]], y:[64 * ( 1 + f(34))], text:a.substring( 34,35), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Maroon', size:20.000000 }});
+  mlTraces.push({x:[105 - mlGlobal[35]], y:[64 * ( 1 + f(35))], text:a.substring( 35,36), mode:'text', type:'scatter', textposition:'bottom center', name:'', textfont:{color:'Turquoise', size:20.000000 }});
   mlPlayButtnTxt();
-  mlExtraTraces();
+  mlHandleTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
-  document.getElementById('echo').innerHTML = displaytext();
+  mlEcho.innerHTML = displaytext()
 }
 
 mlUpdateTraces();
@@ -344,6 +347,7 @@ function mlAnimatePlot() {
 document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value;
 mlCtrlp.addEventListener("input", function() {document.getElementById("mlCtrlpvalue").innerHTML = mlCtrlp.value});
 document.getElementById("mlForma").addEventListener("submit", function(e) {e.preventDefault();a = mlCtrla.value; });
+mlEcho.addEventListener("click", function(e) {if (typeof mlEchoer === 'function') mlEcho.innerHTML = mlEchoer()});
 
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();

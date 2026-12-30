@@ -118,12 +118,12 @@ input:focus {outline:none;}
 	<option value=24>diamond-open-dot</option>
 </select>
 </div>
-<span id=echo style="left:74px;top:390px;position:absolute">&nbsp;</span>
+<span id=mlEcho style="left:74px;top:390px;position:absolute">&nbsp;</span>
 <script type="text/javascript">
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Graph of y = f(x)</h3>"}
 function displaytext(){return ""}
-function mlExtraTraces(){}
+function mlHandleTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 680, mlHeight = 544;
 
@@ -299,24 +299,27 @@ var mlxMin = -6, mlxMax = 6, mlxStep = 0.024;
 var mlyMin = -36, mlyMax = 36;
 var mlResolution = 500;
 
-var mlCtrlp = document.getElementById('mlCtrlp');
-var mlCtrlg = document.getElementById('mlCtrlg');
-var mlCtrlm = document.getElementById('mlCtrlm');
-var mlCtrln = document.getElementById('mlCtrln');
-var mlCtrlu = document.getElementById('mlCtrlu');
-var mlCtrlv = document.getElementById('mlCtrlv');
-var mlCtrla = document.getElementById('mlCtrla');
-var mlCtrlA = document.getElementById('mlCtrlA');
-var mlCtrlB = document.getElementById('mlCtrlB');
-var mlCtrlC = document.getElementById('mlCtrlC');
-var mlCtrlD = document.getElementById('mlCtrlD');
-var mlCtrlb = document.getElementById('mlCtrlb');
-var mlCtrlc = document.getElementById('mlCtrlc');
-var mlCtrld = document.getElementById('mlCtrld');
-var mlCtrli = document.getElementById('mlCtrli');
-var mlCtrlj = document.getElementById('mlCtrlj');
-var mlCtrlk = document.getElementById('mlCtrlk');
-var mlCtrll = document.getElementById('mlCtrll');
+var mlEchoer = null;
+const mlEcho = document.getElementById('mlEcho');
+
+const mlCtrlp = document.getElementById('mlCtrlp');
+const mlCtrlg = document.getElementById('mlCtrlg');
+const mlCtrlm = document.getElementById('mlCtrlm');
+const mlCtrln = document.getElementById('mlCtrln');
+const mlCtrlu = document.getElementById('mlCtrlu');
+const mlCtrlv = document.getElementById('mlCtrlv');
+const mlCtrla = document.getElementById('mlCtrla');
+const mlCtrlA = document.getElementById('mlCtrlA');
+const mlCtrlB = document.getElementById('mlCtrlB');
+const mlCtrlC = document.getElementById('mlCtrlC');
+const mlCtrlD = document.getElementById('mlCtrlD');
+const mlCtrlb = document.getElementById('mlCtrlb');
+const mlCtrlc = document.getElementById('mlCtrlc');
+const mlCtrld = document.getElementById('mlCtrld');
+const mlCtrli = document.getElementById('mlCtrli');
+const mlCtrlj = document.getElementById('mlCtrlj');
+const mlCtrlk = document.getElementById('mlCtrlk');
+const mlCtrll = document.getElementById('mlCtrll');
 mlCtrlp.value = 1;
 var p = 1;
 mlCtrlg.checked = true;
@@ -370,11 +373,13 @@ function mlUpdateTraces() {
   // vvvvv user's javascript vvvvv
   function displaytext() {
     const m = [
-      'Plot at most 5 functions. Add/delete // or -- and hit Enter to hide/show an extra curve.',
-      "Animate an extra function? Use X like x=[0,X] and x = [-X,X+pi].",
-      "X is the x value of the present point being plotted for the main function.",
-      "Higher resolution increases smoothness, but needs more computing power.",
-      "Color can be the name of a color or a color's hex code."
+      'Tips: Click this area to show tips.',
+      'Tips: Plot at most 5 functions.',
+      'Tips: Add/delete // or -- and hit Enter to hide/show an extra curve.',
+      "Tips: Animate an extra function? Use X as in x=[0,X] and x = [-X,X+pi].",
+      "Tips: X is the x value of the present point being plotted for the main function.",
+      "Tips: Higher resolution increases smoothness, but needs more computing power.",
+      "Tips: Color can be <a href='https://www.w3schools.com/tags/ref_colornames.asp' target=_blank>the HTML name of a color or its hex code</a>.",
     ];
     if (mlAutoPlayq) return m[0];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
@@ -383,7 +388,9 @@ function mlUpdateTraces() {
     if (first) mlGlobal1[0] = 1;
     return m[first? 0 : (mlGlobal[0] % m.length)]
   }
-  function mlExtraTraces() {
+  mlEchoer = displaytext;
+
+  function mlHandleTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
       if (hide)
@@ -430,10 +437,10 @@ function mlUpdateTraces() {
 
   mlTraces.push({x:x, y:x.map(x => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
   mlPlayButtnTxt();
-  mlExtraTraces();
+  mlHandleTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
-  document.getElementById('echo').innerHTML = displaytext();
+  mlEcho.innerHTML = displaytext()
 }
 
 mlUpdateTraces();
@@ -505,6 +512,7 @@ document.getElementById("mlCtrlj").addEventListener("change", function() {change
 document.getElementById("mlCtrlk").addEventListener("change", function() {change_symbol(mlCtrlk.value);; k = this.value});
 document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value;
 mlCtrll.addEventListener("input", function() {change_width(mlCtrll.value);; document.getElementById("mlCtrllvalue").innerHTML = mlCtrll.value});
+mlEcho.addEventListener("click", function(e) {if (typeof mlEchoer === 'function') mlEcho.innerHTML = mlEchoer()});
 
 Plotly.newPlot(mlDiv, mlTraces, mlLayout);
 mlAnimatePlot();
