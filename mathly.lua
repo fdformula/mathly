@@ -3035,7 +3035,7 @@ input:focus {outline:none;}
 			js = 1
 			file:write(
 				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input>\n')
+				'<form id=mlForm' .. c .. '><input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input></form>\n')
 		else
 			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
 <input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mlCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
@@ -3310,8 +3310,8 @@ var mlNewCs = [], mlOldCs = []])
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
 			file:write('document.getElementById("mlCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
-		elseif opts[cs[i]] and opts[cs[i]].textbox then
-			file:write('document.getElementById("mlCtrl' .. cs[i] .. '").addEventListener("keydown", function(e) {if (e.key === "Enter") {' .. cs[i] .. ' = mlCtrl' .. cs[i] .. '.value; ' .. evt .. '}});\n')
+		elseif opts[cs[i]] and opts[cs[i]].textbox then -- 13? for android & iphone
+			file:write('document.getElementById("mlForm' .. cs[i] .. '").addEventListener("submit", function(e) {e.preventDefault();' .. cs[i] .. ' = mlCtrl' .. cs[i] .. '.value; ' .. evt .. '});\n')
 		else
 			s = [[
 document.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value;
