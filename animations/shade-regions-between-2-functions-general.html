@@ -66,7 +66,7 @@ input:focus {outline:none;}
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Shading Regions between Two Functions</h3>"}
 function displaytext(){return ""}
-function mlHandleTraces(){}
+function mlExtraWorkOnTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 680, mlHeight = 544;
 
@@ -415,7 +415,7 @@ function mlUpdateTraces() {
     }
   }
 
-  function mlHandleTraces() {
+  function mlExtraWorkOnTraces() {
     // colors = {'#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'}
     if (mlGlobal2.length == 0) {mlGlobal2.push(0); mlGlobal2.push(0);}
     mlGlobal2[0] = curve(a, '#ff7f0e', l); // curve 0
@@ -434,7 +434,7 @@ function mlUpdateTraces() {
   }
   // ^^^^^ user's javascript ^^^^^
 
-  mlHandleTraces();
+  mlExtraWorkOnTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
   mlEcho.innerHTML = displaytext()

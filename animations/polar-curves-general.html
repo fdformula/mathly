@@ -123,7 +123,7 @@ input:focus {outline:none;}
 function initialize(){} // users can overwrite all 4
 function displaytitle(){return "<h3>Polar Curves: r = r(t)</h3>"}
 function displaytext(){return ""}
-function mlHandleTraces(){}
+function mlExtraWorkOnTraces(){}
 
 var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], mlGlobal3 = [], mlGlobal4 = [], mlGlobal5 = [], mlMode = "lines", mlWidth = 680, mlHeight = 544;
 
@@ -390,7 +390,7 @@ function mlUpdateTraces() {
   }
   mlEchoer = displaytext;
 
-  function mlHandleTraces() {
+  function mlExtraWorkOnTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
       if (hide)
@@ -438,7 +438,7 @@ function mlUpdateTraces() {
 
   mlTraces.push({x:t.map(t => eval(mlFx)), y:t.map(t => eval(mlFy)), mode:mlMode, line:{simplify:false}, fill: 'none'});
   mlPlayButtnTxt();
-  mlHandleTraces();
+  mlExtraWorkOnTraces();
 
   document.getElementById('title').innerHTML = displaytitle();
   mlEcho.innerHTML = displaytext()
