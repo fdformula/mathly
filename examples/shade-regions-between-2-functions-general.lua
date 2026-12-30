@@ -7,7 +7,7 @@ jcode = [[
       "Higher resolution increases smoothness, but needs more computing power.",
       "Color can be the name of a color or a color's hex code.",
       "A label text@(a, b) will place text at point (a, b). There are at most 18 labels.",
-      "A point red@(a, b) will place red point (a, b). There are at most 18 points."
+      "A point red@(a, b) will place red point (a, b). There are at most 18 points.",
     ];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
     mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
@@ -138,8 +138,8 @@ jcode = [[
 fstr = nil
 opts = {
   xrange = {-6, 6}, yrange = {-6, 6},
-  a = {textbox = true, default = 'y(x) = 0.1*x^2, x = [-6, 6], color=red, width=2, label=f(x)@(3.8,1.1), resolution = 200', label = 'Curve<sub>1</sub>'},
-  A = {textbox = true, default = 'y(x) = sqrt(8-x^2), x = [-sqrt(7.999), sqrt(7.999)], color=blue, width=2, label=g(x)@(1.7,3), resolution = 200', label = 'Curve<sub>2</sub>'},
+  a = {textbox = true, default = 'y(x) = 0.1*x^2, x = [-6, 6], color=red, width=2, label=f(x)@(3.8,1.1), resolution = 200', label = 'Function<sub>1</sub>'},
+  A = {textbox = true, default = 'y(x) = sqrt(8-x^2), x = [-sqrt(7.999), sqrt(7.999)], color=blue, width=2, label=g(x)@(1.7,3), resolution = 200, ', label = 'Function<sub>2</sub>'},
   B = {textbox = true, default = '// x = [-2.73, -1.5], color=orange', label = 'Region<sub>1</sub>'},
   C = {textbox = true, default = '// x = [-1, 1], color=lightgrey', label = 'Region<sub>2</sub>'},
   D = {textbox = true, default = '// x = [1.5, 2.73], color=yellow', label = 'Region<sub>3</sub>'},
@@ -154,9 +154,11 @@ opts = {
   n = {checkbox = true, default = true, label = 'Y ticks'},
   u = {checkbox = true, default = true, label = 'X grids'},
   v = {checkbox = true, default = true, label = 'Y grids'},
-  controls = 'aABCDEFbcgmnuvld',
+  w = {checkbox = true, default = false, label = 'Shade regions between function<sub>1</sub> and the x-axis'},
+  controls = 'aABCDEFbcgmnuvldw',
   javascript = jcode,
   javascript_slider_events = {
+    A = "if (w) {A = 'y(x)=0, width=1'; mlCtrlA.value = A}",
     b = "update_ranges(b, false, d)",
     c = "update_size(c)",
     d = "set_square_aspect_ratio(mlCtrld.checked)",
@@ -166,6 +168,7 @@ opts = {
     n = "show_yaxis_ticklabels(mlCtrln.checked)",
     u = "show_xgrid(mlCtrlu.checked)",
     v = "show_ygrid(mlCtrlv.checked)",
+    w = "if (mlCtrlw.checked) {if (mlGlobal3.length == 0) mlGlobal3.push(''); mlGlobal3[0] = mlCtrlA.value; A = 'y(x)=0, width=1'; mlCtrlA.value = A} else {A = mlGlobal3[0]; mlCtrlA.value = A}",
   },
   layout = {width = 680, height = 544, square = false, title = '<h3>Shading Regions between Two Functions</h3>'},
 }
