@@ -18,7 +18,7 @@ jcode = [[
   }
   mlEchoer = displaytext;
 
-  function mlHandleTraces() {
+  function mlExtraWorkOnTraces() {
     function polar_trace(txt, color) {
       const hide = /^\s*(\/\/|--)/.test(txt); // commented in Lua/JavaScript
       if (hide)
