@@ -114,7 +114,7 @@ use a string containing controls for <code>a</code> and/or <code>b</code>. See <
 This allows dynamic text. See <a href=../examples/explore-nk.lua target=_blank>exploring n<sup>k</sup></a> and <a href=../examples/explore-factorial.lua target=_blank>exploring n!</a>.<br><br></li>
 
 <li>Though it can be very rare, we can define a JavaScript function <code>initialize()</code> to do some operations before <code>animate(...)</code> or <code>manipulate(...)</code> plots a new frame.
-Because <code>displaytext()</code> is the last command for updating a frame, we can redefine the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
+Because <code>displaytext()</code> is the last command for updating a frame, we can define the function to finalize things if needed. It must return a string, usually an empty one. See <a href=../examples/have-fun.lua target=_blank>Have fun!</a>.<br><br></li>
 
 <li>We can define a JavaScript function <code>mlHandleTraces()</code> to handle traces, e.g., curves, points, and lines, for special needs. It is called after the main curve (in <code>fstr</code>) and
 other graphing objects in <code>enhancements</code> for, say, <code>animate(fstr, ...)</code>. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
@@ -123,7 +123,9 @@ and <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-gene
 &#x2713; Plotly.newPlot(..) and Plotly.react(..) can change the style, including colors, of traces. We had better just call Plotly.newPlot(..) once in the beginning with ALL possible traces
 collected in <code>mlTraces</code>. If we don't want to show a trace, simply set its property, visible, to false or arrange its data so that its graph is outside of the range.<br><br></li>
 
-<li>There is a (hidden) text window right above the image zone. We can define a function, displaytext(), that returns a text string to be shown in the window dynamically. The function is local, which is usually great.
+<li>There is a (hidden) text window right above the image zone. We can define a function, displaytext(), that returns a text string to be shown in the window dynamically. The function is local, which is usually great
+for displaying instant results like in <a href="..\examples\animating-a-definite-integral.lua" target=_blank>animating-a-definite-integral.lua</a>,
+<a href="..\examples\simpson-13-38-rules.lua" target=_blank>simpson-13-38-rules.lua</a>, and <a href="..\examples\standard-normal-distribution.lua" target=_blank>standard-normal-distribution.lua</a>.
 However, to use the window to show, say, tips for a MathLua app, we can assign a function for the purpose to a global variable, mlEchoer. See <a href=../examples/parametric-curves-general.lua target=_blank>parametric-curves-general.lua</a>
 and <a href=../examples/polar-curves-general.lua target=_blank>polar-curves-general.lua</a>. Clicking the text in this window causes one call of mlEchoer().<br><br></li>
 </ol></p>
@@ -471,6 +473,6 @@ manipulate(fstr, opts)
 <a href="../animations/polar-curves-general.html" target=_blank><img src=../animations/img/pog.png width=90></a></td></tr>
 </tbody></table>
 <hr>
-<h3>&rArr; <a href=../mathly.html target=_blank>MathLua Manual</a> &nbsp; &nbsp; &rArr; <a href=../mathlua.html target=_blank>Getting Started with MathLua</a> &nbsp; &nbsp; &rArr; <a href=https://mathlua.github.io target=_blank>MathLua.github.io</a></h3>
+1. <a href=../mathly.html target=_blank>MathLua Manual</a> &nbsp; 2. <a href=../mathlua.html target=_blank>Getting Started with MathLua</a> &nbsp; 3. <a href=../animations/index.html target=_blank>Gallery of Animations</a> &nbsp; 4. <a href=https://mathlua.github.io target=_blank>MathLua.github.io</a>
 </body>
 </html>
