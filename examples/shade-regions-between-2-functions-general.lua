@@ -3,13 +3,16 @@ jcode = [[
   function displaytext() {
     const msg = [
       'Tips: Click this area to show tips.',
-      'Tips: Shade at most 3 regions.',
+      'Tips: This app shades at most 3 regions.',
       'Tips: Add/delete // or -- and hit Enter to unshade/shade a region.',
-      'Tips: Each curve must be of a function y(x).',
+      'Tips: Each function must be defined/entered as y(x) = ...',
       "Tips: Higher resolution increases smoothness, but needs more computing power.",
       "Tips: Color can be <a href='https://www.w3schools.com/tags/ref_colornames.asp' target=_blank>the HTML name of a color or its hex code</a>.",
-      "Tips: A label text@(a, b) will place text at point (a, b). There are at most 18 labels.",
-      "Tips: A point red@(a, b) will place red point (a, b). There are at most 18 points.",
+      "Tips: There are at most 18 labels. Each is of the format: txt@(a,b)@size=9@color=red.",
+      "Tips: Label B@(a,b)@size=9@color=red places a red B centered at (a,b) with font size 9.",
+      "Tips: In the format of a label, @size and @color are optional.",
+      "Tips: With labels, @size and @color default to 10 and black, respectively.",
+      "Tips: Point red@(a,b) places a red point at (a,b). There are at most 18 points.",
     ];
     if (mlGlobal.length == 0) {mlGlobal.push(0); mlGlobal1.push(0);}
     mlGlobal[0]++; if (mlGlobal[0] > 100) mlGlobal[0] = 0;
@@ -40,7 +43,7 @@ jcode = [[
     if (v) {
       const px = eval(to_jscript_expr(v[2])), py = eval(to_jscript_expr(v[3]));
       var lbl = v[1].trim().replace(/\s+/, ' ');
-			mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},fill:'none',hoverinfo:'skip',visible:true});
+			mlTraces.push({x:[px],y:[py],text:'<i>'+lbl+'</i>',mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},fill:'none',hoverinfo:'skip',visible:true});
     }
 
     v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,;]+)/);
@@ -102,10 +105,23 @@ jcode = [[
           txt =  v[4];
           if (pointq)
     			  mlTraces.push({x:[px],y:[py],mode:'markers',marker:{color:lbl,size:size},hoverinfo:'skip',fill:'none',visible:true});
-    		  else
-    			  mlTraces.push({x:[px],y:[py],text:lbl,mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:'black',size:12},fill:'none',hoverinfo:'skip',visible:true});
+    		  else { // labels
+    		    var size = 10, color = 'black';
+    		    for (let i = 0; i <= 1; i++) {
+      		    if (/^\s*@/.test(txt)) {
+      		      v = txt.match(/^\s*@\s*color\s*=\s*([^,;@]+)(.*)$/)
+      		      if (v) {color = v[1]; txt = v[2]}
+        		    if (/^\s*@/.test(txt)) {
+        		      v = txt.match(/^\s*@\s*size\s*=\s*[+-]{0,1}([\.\d]+)(.*)$/)
+        		      if (v) {size = Number(v[1]); txt = v[2]}
+        		    }
+        		  }
+      		  }
+      		  v = txt.match(/^\s*[,;]+\s*(.+)$/); if (v) txt = v[1];
+    			  mlTraces.push({x:[px],y:[py],text:'<i>'+lbl+'</i>',mode:'text',type:'scatter',textposition:'bottom center',name:'',textfont:{color:color,size:size},fill:'none',hoverinfo:'skip',visible:true})
+          }
     			idx++;
-    			v = txt.match(/[,;]\s*(.*)$/);
+    			v = txt.match(/^\s*[,;]*\s*(.*)$/);
     			if (!v) break; txt = v[1]
         } else {
           if (idx == 0) alert('Poor format found in provided ' + (pointq? 'points' : 'labels.'));
@@ -141,13 +157,13 @@ jcode = [[
 fstr = nil
 opts = {
   xrange = {-6, 6}, yrange = {-6, 6},
-  a = {textbox = true, default = 'y(x) = 0.1*x^2, x = [-6, 6], color=red, width=2, label=f(x)@(3.8,1.1), resolution = 200', label = 'Function<sub>1</sub>'},
-  A = {textbox = true, default = 'y(x) = sqrt(8-x^2), x = [-sqrt(7.999), sqrt(7.999)], color=blue, width=2, label=g(x)@(1.7,3), resolution = 200, ', label = 'Function<sub>2</sub>'},
+  a = {textbox = true, default = 'y(x) = 0.1*x^2, x = [-6, 6], color=blue, width=2, label=f(x)@(3.8,1.1), resolution = 200', label = 'Function<sub>1</sub>'},
+  A = {textbox = true, default = 'y(x) = sqrt(8-x^2), x = [-sqrt(7.999), sqrt(7.999)], color=red, width=2, label=g(x)@(1.7,3), resolution = 200', label = 'Function<sub>2</sub>'},
   B = {textbox = true, default = '// x = [-2.73, -1.5], color=orange', label = 'Region<sub>1</sub>'},
   C = {textbox = true, default = '// x = [-1, 1], color=lightgrey', label = 'Region<sub>2</sub>'},
   D = {textbox = true, default = '// x = [1.5, 2.73], color=yellow', label = 'Region<sub>3</sub>'},
-  E = {textbox = true, default = '// A@(2.7, -0.2), B@(2.8,1.3), C@(-2.8,1.3), D@(-2.7, -0.2)', label = 'Labels'},
-  F = {textbox = true, default = '// size=9, red@(2.74, 0.73), green@(-2.73,0.72)', label = 'Points'},
+  E = {textbox = true, default = '// O@(-0.2,-0.1), A@(-2.8,1.25)@color=black, B@(2.8, 1.3)@size=10@color=black, Hello, the world!@(0,5)@size=18@color=green', label = 'Labels'},
+  F = {textbox = true, default = '// size=7, red@(2.74, 0.73), green@(-2.73,0.72)', label = 'Points'},
   b = {textbox = true, default = 'xrange=[-6, 6], yrange=[-6, 6], resolution=500', label = 'Ranges'},
   c = {textbox = true, default = 'width=680, height=544', label = 'Size'},
   d = {checkbox = true, default = false, label = 'Square'},
