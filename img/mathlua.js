@@ -7,7 +7,9 @@
 // **, sin, exp, pi, etc. translated to ^, Math.sin, and Math.PI, respectively
 function to_jscript_expr(s) {
   var p = [
-    ["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+    ["\\^", "**"],
+    ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+    ["arcsin", "ArcS"], ["arccos", "ArcC"], ["arctan", "ArcT"],
     "abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
     "pow", "random", "round", "sqrt", "trunc",
     ["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
