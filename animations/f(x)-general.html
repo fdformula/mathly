@@ -136,7 +136,9 @@ var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], m
 // **, sin, exp, pi, etc. translated to ^, Math.sin, and Math.PI, respectively
 function to_jscript_expr(s) {
   var p = [
-    ["\\^", "**"], ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+    ["\\^", "**"],
+    ["asin", "ArcS"], ["acos", "ArcC"], ["atan", "ArcT"],
+    ["arcsin", "ArcS"], ["arccos", "ArcC"], ["arctan", "ArcT"],
     "abs", "sin", "cos", "tan", "ceil", "exp", "floor", "log", "max", "min",
     "pow", "random", "round", "sqrt", "trunc",
     ["phi", "1.6180339887499"], ["eps", "Number.EPSILON"], ["pi", "Math.PI"],
@@ -399,7 +401,7 @@ function mlUpdateTraces() {
         var v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
         if (v) {
           const f = to_jscript_expr(v[1]);
-          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution, c = '';
           v = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
           if (v) {
             xa = eval(to_jscript_expr(v[2])); xb = eval(to_jscript_expr(v[3])); reso = mlResolution;
@@ -409,7 +411,6 @@ function mlUpdateTraces() {
           }
 
           v = txt.match(/\bcolor\s*=\s*([^,]+)/);
-          var c;
           if (v)
             c = v[1];
           else {
