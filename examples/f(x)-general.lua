@@ -27,7 +27,7 @@ jcode = [[
         var v = txt.match(/\by\s*\(\s*x\s*\)\s*=\s*([^,]+)/)
         if (v) {
           const f = to_jscript_expr(v[1]);
-          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution;
+          var xa = mlxMin, xb = mlxMax, xs = mlxStep, reso = mlResolution, c = '';
           v = txt.match(/\b(x|xrange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
           if (v) {
             xa = eval(to_jscript_expr(v[2])); xb = eval(to_jscript_expr(v[3])); reso = mlResolution;
@@ -37,7 +37,6 @@ jcode = [[
           }
 
           v = txt.match(/\bcolor\s*=\s*([^,]+)/);
-          var c;
           if (v)
             c = v[1];
           else {

@@ -28,7 +28,7 @@ jcode = [[
         if (v) {
           const str = '(' + to_jscript_expr(v[1]) + ')*';
           const fx = str + 'Math.cos(t)', fy = str + 'Math.sin(t)';
-          var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution;
+          var ta = mltMin, tb = mltMax, ts = mltStep, reso = mlResolution, c = '';
           v = txt.match(/\b(t|trange)\s*=\s*\[\s*(.+)\s*,\s*(.+)\s*\]/);
           if (v) {
             ta = eval(to_jscript_expr(v[2])); tb = eval(to_jscript_expr(v[3])); reso = mlResolution;
@@ -37,8 +37,6 @@ jcode = [[
             ts = (tb - ta) / reso
           }
           v = txt.match(/\bcolor\s*=\s*([^,]+)/);
-
-          var c;
           if (v)
             c = v[1];
           else {
