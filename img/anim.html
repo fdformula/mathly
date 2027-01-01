@@ -50,10 +50,13 @@ We can use <code>opts.controls</code> to control the order of controls displayed
 <li>When the value or status of a control is affected by the change of some other controls, we can use option <code>javascript_slider_events</code> to
 handle such kind of events. See example <a href=../examples/standard-normal-distribution.lua>standard-normal-distribution.lua</a>.<br><br>
 
-&#x2713; &nbsp; A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mlCtrl</code>. A control, say, <code>c</code> and its full name <code>mlCtrlc</code> are both accessible by JavaScript.
+&#x2713; &nbsp; A control is a slider, a list box, a check box, or a text box with a full name starting with <code>mlCtrl</code>. A control, say, <code>c</code> and its full name <code>mlCtrlc</code> are both accessible to user JavaScript code.
 We may change the value or status of a control like <code>mlCtrlc.value = 100</code> if control <code>c</code> is a slider, a list box, a text box, or <code>mlCtrlc.checked = true</code> if control <code>c</code> is a check box.
 <br><br>For any control <code>c</code>, though <code>c</code> and <code>mlCtrlc.value</code> (or <code>mlCtrlc.checked</code>) usually are the same, the latter always has the newest value.
 Besides, to change the status of a control, we must assign a new value to the latter.<br><br>
+
+Note: Users may click the value of a slider, except p (for Play), in the place right to the right end of the slider, edit its value, and hit Enter to confirm the change. For a control, say, a, mlCtrlaEcho is a global variable.
+We may read and reset its value through mlCtrlaEcho.innerHTML. See <a href="../examples/explore-C(n,k).lua" target=_blank>explore-C(n,k).lua</a>.<br><br>
 
 &#x2713; &nbsp; New input in a text box is accepted (or submitted) only when the Enter key is hit.<br><br>
 
