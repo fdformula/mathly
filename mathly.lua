@@ -2760,6 +2760,8 @@ local function _anmt_adjust_traces(traces)
 	end
 end
 
+local function _is_slider(c, opts) return not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
+
 local _anmt_cs_labels = {}
 local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y, T, X, and Y is a control
 	local t = #c == 1 and ((c >= 'a' and c <= 'z') or (c >= 'A' and c <= 'Z')) and
@@ -2962,8 +2964,6 @@ local function _anmt_layout_opts(axis, fmt, file) -- axis = layout.xaxis & yaxis
 	end
 end
 
-function _is_slider(c, opts) return not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
-
 function readfile(fn, msg)
 	local f = io.open(fn, "r")
 	if not f then print('Failed to find ' .. fn .. ". " .. (msg or '')); return '' end
@@ -3038,10 +3038,10 @@ input:focus {outline:none;}
 				'<form id=mlForm' .. c .. '><input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input></form>\n')
 		else
 			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
-<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><span id="mlCtrl%svalue" style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span>
+<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><form id="mlForm%s"><span id="mlCtrl%svalue" contenteditable=true style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span></form>
 ]]
 			local I = First[i]
-			s = fmt(s, c, top, _anmt_cs_labels[I], c, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), c, 285 + shift, top)
+			s = fmt(s, c, top, _anmt_cs_labels[I], c, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), c, c, 285 + shift, top)
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
@@ -3305,19 +3305,22 @@ var mlNewCs = [], mlOldCs = []])
 }
 
 ]])
-	for i = 1, #cs do -- slider event handlers
-		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[cs[i]]) or ''
+	for i = 1, #cs do -- event handlers
+		local c = cs[i]
+		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[c]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
-		if opts[cs[i]] and (opts[cs[i]].checkbox or opts[cs[i]].listbox) then
-			file:write('document.getElementById("mlCtrl' .. cs[i] .. '").addEventListener("change", function() {' .. evt .. cs[i] .. ' = this.' .. qq(opts[cs[i]].checkbox, 'checked', 'value') .. '});\n')
-		elseif opts[cs[i]] and opts[cs[i]].textbox then -- 13? for android & iphone
-			file:write('document.getElementById("mlForm' .. cs[i] .. '").addEventListener("submit", function(e) {e.preventDefault();' .. cs[i] .. ' = mlCtrl' .. cs[i] .. '.value; ' .. evt .. '});\n')
-		else
+		if opts[c] and (opts[c].checkbox or opts[c].listbox) then
+			file:write('document.getElementById("mlCtrl' .. c .. '").addEventListener("change", function() {' .. evt .. c .. ' = this.' .. qq(opts[c].checkbox, 'checked', 'value') .. '});\n')
+		elseif opts[c] and opts[c].textbox then -- 13? for android & iphone
+			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("submit", function(e) {e.preventDefault();' .. c .. ' = mlCtrl' .. c .. '.value; ' .. evt .. '});\n')
+		else -- slider
+			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("keydown", function(e) {if (e.key == "Enter") {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c .. 'value.textContent; mlCtrl' .. c .. '.value = ' .. c .. '; ' .. evt .. '}});\n')
+			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("submit", function(e) {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c .. 'value.textContent; mlCtrl' .. c .. '.value = ' .. c .. '; ' .. evt .. '});\n')
 			s = [[
 document.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value;
 mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value});
 ]]
-			file:write(fmt(s, cs[i], cs[i], cs[i], evt, cs[i], cs[i]))
+			file:write(fmt(s, c, c, c, evt, c, c))
 		end
 	end
 	file:write([[
