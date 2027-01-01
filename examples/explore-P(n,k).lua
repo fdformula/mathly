@@ -29,10 +29,11 @@ opts = {
   controls = 'nk',
   javascript = jscode,
   javascript_slider_events = {
-    k = "if (mlCtrlk.value > n) mlCtrlk.value = n",
+    n = "if (mlCtrln.value < k) {mlCtrlk.value = n; k = n; mlCtrlkEcho.innerHTML = n}",
+    k = "if (mlCtrlk.value > n) {mlCtrlk.value = n; k = n; mlCtrlkEcho.innerHTML = n}",
   },
   layout = {
-    width = 600, height = 300, square = false, title = '<h3>Exploring Permutation: <sub>n</sub>P<sub>k</sub></h3>',
+    width = 600, height = 220, square = false, title = '<h3>Exploring Permutation: <sub>n</sub>P<sub>k</sub></h3>',
     xaxis = { showgrid = false, zeroline = false, showticklabels = false },
     yaxis = { showgrid = false, zeroline = false, showticklabels = false }
   },
