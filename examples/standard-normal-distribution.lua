@@ -70,9 +70,9 @@ jcode = [[
       b = maxx;
     }
     mlCtrla.value = a;
-    document.getElementById("mlCtrlavalue").innerHTML = a;
+    mlCtrlaEcho.innerHTML = a;
     mlCtrlb.value = b;
-    document.getElementById("mlCtrlbvalue").innerHTML = b;
+    mlCtrlbEcho.innerHTML = b;
 
     var s = ''
     if (a < b) {
