@@ -41,13 +41,13 @@ function f(x) { return Math.sin(x**2); }
 
 function interval() {
   if (k <= 2) {
-    return [-1, 1, 0.620536603446762];
+    return [-1, 1, 0.62053660344676];
   } else if (k == 3) {
-    return [-Math.PI, Math.PI, 1.54530342538013];
+    return [-Math.PI, Math.PI, 1.5453034253801];
   } else if (k == 4) {
-    return [0, 2, 0.804776489343756];
+    return [0, 2, 0.80477648934376];
   } else {
-    return [-1, 3, 1.08383082861715];
+    return [-1, 3, 1.0838308286172];
   }
 }
 
@@ -63,7 +63,7 @@ function displaytext() {
   const d = interval();
   const v = integral(d[0], d[1]);
   console.log('v = ' + v.toFixed(14));
-  return 'Result: ' + v.toFixed(14) + ' (Exact value: ' + d[2] + '...)'
+  return '' + v.toFixed(14) + ' (Exact: ' + d[2] + ', Error: ' + Math.abs(v - d[2]).toExponential(4) + ')'
 }
 ]]
 
