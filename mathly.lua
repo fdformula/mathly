@@ -2768,7 +2768,7 @@ local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y,
 						not ismember(c, {'p', 't', 'x', 'y', 'T', 'X', 'Y'}) and
 						not ismember(c, cs)
 	if t then
-		if opts[c] ~= nil then
+		if opts[c] then
 			if type(opts[c]) ~= 'table' then error('Range of ' .. c .. ' is invalid.') end
 			local i = #cs + 1
 			cs[i] = c; _anmt_cs_labels[i] = opts[c].label or c; if opts[c].checkbox or opts[c].listbox then _anmt_cs_labels[i] = c end
@@ -2791,9 +2791,9 @@ end
 local mlFx, mlFy = nil, nil
 
 local function _cs_groups(cs, opts) -- check&listbox controls & others
-	local a, b, B = {}, {}, {}, {}
+	local a, b, B, c = {}, {}, {}, {}
 	for i = 1, #cs do
-		local c = cs[i]
+		c = cs[i]
 		if opts[c] and (opts[c].checkbox or opts[c].listbox) then a[#a + 1] = c else b[#b + 1] = c; B[#B + 1] = i end
 	end
 	return b, a, B
@@ -3030,18 +3030,18 @@ input:focus {outline:none;}
 	shift = 8 * shift
 
 	for i = 1, #first do
-		c, s = first[i], ''
+		c, s = first[i], ''; local m, f = 'mlCtrl' .. c, 'mlForm' ..  c
 		if opts[c] and opts[c].textbox then
 			js = 1
 			file:write(
-				'<label for=mlCtrl' .. c .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
-				'<form id=mlForm' .. c .. '><input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input></form>\n')
+				'<label for=' .. m .. ' style="top:' .. top .. 'px;">' .. (opts[c].label or c) .. ':</label>\n' ..
+				'<form id=' .. f .. '><input type=text id=' .. m .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to submit input."></input></form>\n')
 		else
-			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
-<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><form id="mlForm%s"><span id="mlCtrl%sEcho" contenteditable=true style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span></form>
+			s = [[<label for="%s" style='top:%dpx;'>%s:</label>
+<input type="range" id="%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><form id="%s"><span id="%sEcho" contenteditable=true style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span></form>
 ]]
 			local I = First[i]
-			s = fmt(s, c, top, _anmt_cs_labels[I], c, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), c, c, 285 + shift, top)
+			s = fmt(s, m, top, _anmt_cs_labels[I], m, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), f, m, 285 + shift, top)
 		end
 		if i == 1 and _anmt_animateq then
 			file:write(fmt([[
@@ -3094,8 +3094,8 @@ var x = [], t = [], X, Y, T, p, mlGlobal = [], mlGlobal1 = [], mlGlobal2 = [], m
 		file:write(s)
 	end
 	for i = qq(_anmt_animateq, 2, 1), #cs do
-		local c = cs[i]
-		if opts[c] and _is_slider(c, opts) then
+		c = cs[i]
+		if _is_slider(c, opts) then
 			file:write(fmt([[
 function ml%sNext(x) {
   x = %s + x*ml%sStep;
@@ -3161,23 +3161,25 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		";\nvar mlResolution = " .. resolution .. ";\n\nvar mlEchoer = null;\nconst mlEcho = document.getElementById('mlEcho');\n\n")
 
 	for i = 1, #cs do
-	  c =cs[i]
-		file:write("const mlCtrl" .. c .. " = document.getElementById('mlCtrl" .. c .. "');\n")
-		if _is_slider(c, opts) then file:write("const mlCtrl" .. c .. "Echo = document.getElementById('mlCtrl" .. c .. "Echo');\n") end
+	  c = "mlCtrl" .. cs[i]
+		file:write("const " .. c .. " = document.getElementById('" .. c .. "');\n")
+		if _is_slider(cs[i], opts) then file:write("const " .. c .. "Echo = document.getElementById('" .. c .. "Echo');\n") end
 	end
 
 	for i = 1, #cs do -- values of controls
-		local c, v = cs[i], rs[i].default;
+		c = cs[i]; local v, m = rs[i].default, 'mlCtrl' .. c
+		file:write("var " .. c .. " = ")
 		if (opts[c] and opts[c].checkbox) then
 			v = v or false
-			file:write(fmt("mlCtrl%s.checked = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
+			file:write(tostring(v) .. "; " .. m .. ".checked")
 		elseif (opts[c] and opts[c].textbox) then
 			v = v or ''
-			file:write(fmt("mlCtrl%s.value = '%s';\nvar %s = '%s';\n", c, tostring(v), c, v))
+			file:write("'" .. v .. "'; " .. m .. ".value")
 		else
 			v = v or (opts[c] and opts[c].listbox and 1) or rs[i][1]
-			file:write(fmt("mlCtrl%s.value = %s;\nvar %s = %s;\n", c, tostring(v), c, tostring(v)))
+			file:write(v .. "; " .. m .. ".value")
 		end
+		file:write(" = " .. c .. ";\n")
 	end
 
 	do
@@ -3195,8 +3197,9 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 	file:write(s)
 
 	for i = 1, #cs do
-		if opts[cs[i]] and _is_slider(cs[i], opts) then
-			file:write("const ml" .. cs[i].. "Min = " .. tostring(rs[i][1]) .. ", ml" .. cs[i].. "Max = " .. tostring(rs[i][2]) .. ", ml" .. cs[i] .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
+	  c = cs[i]
+		if _is_slider(c, opts) then
+			file:write("const ml" .. c.. "Min = " .. tostring(rs[i][1]) .. ", ml" .. c.. "Max = " .. tostring(rs[i][2]) .. ", ml" .. c .. "Step = " .. tostring(rs[i][3] or 1) .. ';\n')
 		end
 	end
 	file:write("\nfunction mlUpdateTraces() {\n  initialize();\n  mlTraces = [];\n")
@@ -3253,7 +3256,7 @@ var mlNewCs = [], mlOldCs = []])
 	end
 
 	for i = 1, #cs do -- values of controls
-		local c = cs[i]
+		c = cs[i]
 		if opts[c] == nil or opts[c].textbox == nil then
 			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mlCtrl' .. c .. '.checked', 'Number(mlCtrl' .. c .. '.value)') .. ';\n')
 		end
@@ -3308,26 +3311,26 @@ var mlNewCs = [], mlOldCs = []])
 
 ]])
 	for i = 1, #cs do -- event handlers
-		local c = cs[i]
+		c = cs[i]; local m, f = 'mlCtrl' .. c, 'mlForm' .. c
 		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[c]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[c] and (opts[c].checkbox or opts[c].listbox) then
-			file:write('mlCtrl' .. c .. '.addEventListener("change", function() {' .. evt .. c .. ' = this.' .. qq(opts[c].checkbox, 'checked', 'value') .. '});\n')
+			file:write(m .. '.addEventListener("change", function() {' .. evt .. c .. ' = this.' .. qq(opts[c].checkbox, 'checked', 'value') .. '});\n')
 		elseif opts[c] and opts[c].textbox then -- 13? for android & iphone
-			file:write('mlForm' .. c .. '.addEventListener("submit", function(e) {e.preventDefault();' .. c .. ' = mlCtrl' .. c .. '.value; ' .. evt .. '});\n')
+			file:write(f .. '.addEventListener("submit", function(e) {e.preventDefault();' .. c .. ' = ' .. m .. '.value; ' .. evt .. '});\n')
 		else -- slider
-			local code = 'function mlCtrl' .. c .. 'f(e) {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c ..
+			local code = 'function ' .. m .. 'f(e) {e.preventDefault(); ' .. c .. ' = ' .. m ..
 				'Echo.innerHTML; if (Number(' .. c .. ') < ml' .. c ..'Min) ' .. c .. ' = ml' .. c .. 'Min; else if (Number(' .. c .. ') > ml' .. c .. 'Max) ' ..
-				c .. ' = ml' .. c .. 'Max; mlCtrl' .. c .. '.value = ' .. c ..
-				'; mlCtrl' .. c .. 'Echo.innerHTML = ' .. c .. '; ' .. evt .. '}'
-			file:write(code)
-			file:write(';\nmlForm' .. c .. '.addEventListener("keydown", function(e) {if (e.key === "Enter") mlCtrl' .. c .. 'f(e)});\n')
-			file:write('mlForm' .. c .. '.addEventListener("submit", function(e) {mlCtrl' .. c .. 'f(e)});\n')
+				c .. ' = ml' .. c .. 'Max; ' .. m .. '.value = ' .. c ..
+				'; ' .. m .. 'Echo.innerHTML = ' .. c .. '; ' .. evt .. '}'
+			file:write(code .. ';\n')
+			file:write(f .. '.addEventListener("keydown", function(e) {if (e.key === "Enter") ' .. m .. 'f(e)});\n')
+			file:write(f .. '.addEventListener("submit", function(e) {' .. m .. 'f(e)});\n')
 			s = [[
-mlCtrl%sEcho.innerHTML = mlCtrl%s.value;
-mlCtrl%s.addEventListener("input", function() {%smlCtrl%sEcho.innerHTML = mlCtrl%s.value});
+%sEcho.innerHTML = %s.value;
+%s.addEventListener("input", function() {%s%sEcho.innerHTML = %s.value});
 ]]
-			file:write(fmt(s, c, c, c, evt, c, c))
+			file:write(fmt(s, m, m, m, evt, m, m))
 		end
 	end
 	file:write([[
