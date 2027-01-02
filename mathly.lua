@@ -2760,7 +2760,7 @@ local function _anmt_adjust_traces(traces)
 	end
 end
 
-local function _is_slider(c, opts) return not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
+local function _is_slider(c, opts) return opts[c] and not (opts[c].listbox or opts[c].checkbox or opts[c].textbox) end
 
 local _anmt_cs_labels = {}
 local function _anmt_new_control(c, cs, rs, opts) -- each a-zA-Z but p, t, x, y, T, X, and Y is a control
@@ -3038,7 +3038,7 @@ input:focus {outline:none;}
 				'<form id=mlForm' .. c .. '><input type=text id=mlCtrl' .. c .. ' style="left:' .. (64 + shift) .. 'px;top:' .. top .. 'px;width:462px;" title="Hit Enter to confirm new input."></input></form>\n')
 		else
 			s = [[<label for="mlCtrl%s" style='top:%dpx;'>%s:</label>
-<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><form id="mlForm%s"><span id="mlCtrl%svalue" contenteditable=true style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span></form>
+<input type="range" id="mlCtrl%s" min="%s" max="%s" value="%s" style='left:%dpx;top:%dpx;' step="%s"></input><form id="mlForm%s"><span id="mlCtrl%sEcho" contenteditable=true style="left:%dpx;top:%dpx;position:absolute">&nbsp;</span></form>
 ]]
 			local I = First[i]
 			s = fmt(s, c, top, _anmt_cs_labels[I], c, tostring(rs[I][1]), tostring(rs[I][2]), tostring(rs[I][1]), 64 + shift, top, tostring(rs[I][3]), c, c, 285 + shift, top)
@@ -3105,7 +3105,7 @@ function ml%sNext(x) {
     x = ml%sMin;
   x = Math.round(x * 1000) / 1000;
   mlCtrl%s.value = x;
-  document.getElementById("mlCtrl%svalue").innerHTML = x
+  mlCtrl%sEcho.innerHTML = x
 }
 ]], c, c, c, c, c, c, c, c, c))
 		end
@@ -3161,7 +3161,9 @@ var mlCtrlpstep = ]] .. tostring(rs[1][3]) .. ";\n")
 		";\nvar mlResolution = " .. resolution .. ";\n\nvar mlEchoer = null;\nconst mlEcho = document.getElementById('mlEcho');\n\n")
 
 	for i = 1, #cs do
-		file:write("const mlCtrl" .. cs[i] .. " = document.getElementById('mlCtrl" .. cs[i] .. "');\n")
+	  c =cs[i]
+		file:write("const mlCtrl" .. c .. " = document.getElementById('mlCtrl" .. c .. "');\n")
+		if _is_slider(c, opts) then file:write("const mlCtrl" .. c .. "Echo = document.getElementById('mlCtrl" .. c .. "Echo');\n") end
 	end
 
 	for i = 1, #cs do -- values of controls
@@ -3244,7 +3246,7 @@ var mlNewCs = [], mlOldCs = []])
     let x = String(Number(mlCtrlp.value) + mlCtrlpstep);
     mlCtrlp.value = String(x);
     if (x > 1) mlCtrlp.value = '0';
-    document.getElementById("mlCtrlpvalue").innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
+    mlCtrlpEcho.innerHTML = '' + Math.round(mlCtrlp.value*100) + '%'
   }
 ]]
 		file:write(s)
@@ -3254,7 +3256,7 @@ var mlNewCs = [], mlOldCs = []])
 		local c = cs[i]
 		if opts[c] == nil or opts[c].textbox == nil then
 			file:write('  ' .. c .. ' = ' .. qq(opts[c] and opts[c].checkbox, 'mlCtrl' .. c .. '.checked', 'Number(mlCtrl' .. c .. '.value)') .. ';\n')
-		end -- why Number()? Values of sliders in JScript are strings
+		end
 	end
 
 	if _anmt_animateq then
@@ -3310,15 +3312,20 @@ var mlNewCs = [], mlOldCs = []])
 		local evt = (opts.javascript_slider_events and opts.javascript_slider_events[c]) or ''
 		if evt ~= '' then evt = evt .. '; ' end
 		if opts[c] and (opts[c].checkbox or opts[c].listbox) then
-			file:write('document.getElementById("mlCtrl' .. c .. '").addEventListener("change", function() {' .. evt .. c .. ' = this.' .. qq(opts[c].checkbox, 'checked', 'value') .. '});\n')
+			file:write('mlCtrl' .. c .. '.addEventListener("change", function() {' .. evt .. c .. ' = this.' .. qq(opts[c].checkbox, 'checked', 'value') .. '});\n')
 		elseif opts[c] and opts[c].textbox then -- 13? for android & iphone
-			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("submit", function(e) {e.preventDefault();' .. c .. ' = mlCtrl' .. c .. '.value; ' .. evt .. '});\n')
+			file:write('mlForm' .. c .. '.addEventListener("submit", function(e) {e.preventDefault();' .. c .. ' = mlCtrl' .. c .. '.value; ' .. evt .. '});\n')
 		else -- slider
-			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("keydown", function(e) {if (e.key == "Enter") {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c .. 'value.textContent; mlCtrl' .. c .. '.value = ' .. c .. '; ' .. evt .. '}});\n')
-			file:write('document.getElementById("mlForm' .. c .. '").addEventListener("submit", function(e) {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c .. 'value.textContent; mlCtrl' .. c .. '.value = ' .. c .. '; ' .. evt .. '});\n')
+			local code = 'function mlCtrl' .. c .. 'f(e) {e.preventDefault(); ' .. c .. ' = mlCtrl' .. c ..
+				'Echo.innerHTML; if (Number(' .. c .. ') < ml' .. c ..'Min) ' .. c .. ' = ml' .. c .. 'Min; else if (Number(' .. c .. ') > ml' .. c .. 'Max) ' ..
+				c .. ' = ml' .. c .. 'Max; mlCtrl' .. c .. '.value = ' .. c ..
+				'; mlCtrl' .. c .. 'Echo.innerHTML = ' .. c .. '; ' .. evt .. '}'
+			file:write(code)
+			file:write(';\nmlForm' .. c .. '.addEventListener("keydown", function(e) {if (e.key === "Enter") mlCtrl' .. c .. 'f(e)});\n')
+			file:write('mlForm' .. c .. '.addEventListener("submit", function(e) {mlCtrl' .. c .. 'f(e)});\n')
 			s = [[
-document.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value;
-mlCtrl%s.addEventListener("input", function() {%sdocument.getElementById("mlCtrl%svalue").innerHTML = mlCtrl%s.value});
+mlCtrl%sEcho.innerHTML = mlCtrl%s.value;
+mlCtrl%s.addEventListener("input", function() {%smlCtrl%sEcho.innerHTML = mlCtrl%s.value});
 ]]
 			file:write(fmt(s, c, c, c, evt, c, c))
 		end
